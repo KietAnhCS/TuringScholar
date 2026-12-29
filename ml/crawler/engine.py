@@ -101,7 +101,7 @@ class Engine:
                     await close()
         if self._gate:
             self._gate.close()
-            self._gate.close_clients()
+            getattr(self._gate, "close_clients", lambda: None)()  # Python 3.13 and later
         self._browser = self._playwright = self._client = self._gate = None
 
     async def fetch(self, url: str, mode: str = "http", etag: str = "", last_modified: str = "") -> Page:

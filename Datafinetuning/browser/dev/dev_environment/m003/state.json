@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m003",
+  "current_time": "2027-08-12T08:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Áo khoác gió nam nhiều màu",
+    "url": "https://cuahang.example/ao-khoac-gio"
+   }
+  ],
+  "active_tab": 0
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m455",
+  "current_time": "2027-09-24T00:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Lịch tập gym cho người mới",
+    "url": "https://thehinh.example/lich-tap"
+   }
+  ],
+  "active_tab": 0
+ }
+}

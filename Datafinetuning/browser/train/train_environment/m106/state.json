@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m106",
+  "current_time": "2027-11-18T18:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Ôn tập hình học lớp 9",
+    "url": "https://hocbai.example/hinh-hoc-9"
+   }
+  ],
+  "active_tab": 0
+ }
+}

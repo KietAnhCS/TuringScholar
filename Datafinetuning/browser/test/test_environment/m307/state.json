@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m307",
+  "current_time": "2027-09-03T03:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Giày thể thao nữ - Cửa hàng Bước Chân",
+    "url": "https://buocchan.example/giay-nu"
+   }
+  ],
+  "active_tab": 0
+ }
+}

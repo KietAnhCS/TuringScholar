@@ -1,0 +1,5 @@
+# The image together with the articles and their index, for a provider where you only choose an image:
+#   docker build -f services/assistant/Dockerfile.data -t TEN/vnsearch-assistant:v1 services/search/data
+# Keep it in a PRIVATE repository: the articles belong to the newspapers.
+FROM vnsearch-assistant
+COPY --chown=app . /data

@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m178",
+  "current_time": "2027-10-31T09:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Lịch chiếu phim cuối tuần",
+    "url": "https://rapphim.example/lich-chieu"
+   }
+  ],
+  "active_tab": 0
+ }
+}

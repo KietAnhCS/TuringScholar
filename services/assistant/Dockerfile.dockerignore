@@ -1,0 +1,18 @@
+# Only code goes into the image: no models, no crawled articles, no competition data, no .env.
+*
+!services/search/Cargo.toml
+!services/search/Cargo.lock
+!services/search/src
+!services/search/resources
+!services/assistant/common
+!services/assistant/laptop
+!services/assistant/modules
+!services/assistant/scripts
+!services/assistant/start.sh
+!services/assistant/Caddyfile
+!ml/semantic
+!ml/crawler
+ml/crawler/data
+**/__pycache__
+**/tests
+**/.env*

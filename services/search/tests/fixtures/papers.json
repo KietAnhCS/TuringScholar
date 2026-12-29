@@ -1,0 +1,1198 @@
+[
+ {
+  "url": "https://doi.org/10.48550/arxiv.2505.09388",
+  "title": "Qwen3 Technical Report",
+  "metaDescription": "In this work, we present Qwen3, the latest version of the Qwen model family. Qwen3 comprises a series of large language models (LLMs) designed to advance performance, efficiency, and multilingual capabilities. The Qwen3 series includes models of both dense and Mixture-of-Expert (MoE) architectures, with parameter…",
+  "bodyText": "In this work, we present Qwen3, the latest version of the Qwen model family. Qwen3 comprises a series of large language models (LLMs) designed to advance performance, efficiency, and multilingual capabilities. The Qwen3 series includes models of both dense and Mixture-of-Expert (MoE) architectures, with parameter scales ranging from 0.6 to 235 billion. A key innovation in Qwen3 is the integration of thinking mode (for complex, multi-step reasoning) and non-thinking mode (for rapid, context-driven responses) into a unified framework. This eliminates the need to switch between different models--such as chat-optimized models (e.g., GPT-4o) and dedicated reasoning models (e.g., QwQ-32B)--and enables dynamic mode switching based on user queries or chat templates. Meanwhile, Qwen3 introduces a thinking budget mechanism, allowing users to allocate computational resources adaptively during inference, thereby balancing latency and performance based on task complexity. Moreover, by leveraging the knowledge from the flagship models, we significantly reduce the computational resources required to build smaller-scale models, while ensuring their highly competitive performance. Empirical evaluations demonstrate that Qwen3 achieves state-of-the-art results across diverse benchmarks, including tasks in code generation, mathematical reasoning, agent tasks, etc., competitive against larger MoE models and proprietary models. Compared to its predecessor Qwen2.5, Qwen3 expands multilingual support from 29 to 119 languages and dialects, enhancing global accessibility through improved cross-lingual understanding and generation capabilities. To facilitate reproducibility and community-driven research and development, all Qwen3 models are publicly accessible under Apache 2.0.\nAn Yang, Aochong Oliver Li, Baosong Yang, Beichen Zhang, Binyuan Hui, Bo Zheng, B. X. Yu, Chang Gao, C. Huang, Chenxu Lv, Chujie Zheng, Dayiheng Liu · arXiv",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:32:55Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "An Yang",
+    "Aochong Oliver Li",
+    "Baosong Yang",
+    "Beichen Zhang",
+    "Binyuan Hui",
+    "Bo Zheng",
+    "B. X. Yu",
+    "Chang Gao",
+    "C. Huang",
+    "Chenxu Lv",
+    "Chujie Zheng",
+    "Dayiheng Liu",
+    "Zhou, Fan",
+    "Fei Huang",
+    "H Feng",
+    "Hao Ge",
+    "Haoran Wei",
+    "Lin Huan",
+    "Jialong Tang",
+    "Jian Yang"
+   ],
+   "venue": "arXiv",
+   "citations": 22936,
+   "pdfUrl": "https://arxiv.org/pdf/2505.09388",
+   "venueType": "repository",
+   "issn": [
+    "2331-8422"
+   ],
+   "sourceId": "S4306400194",
+   "publisher": "arXiv"
+  },
+  "publishedAt": "2025-05-14T00:00:00Z",
+  "docId": 645
+ },
+ {
+  "url": "https://doi.org/10.48550/arxiv.2309.16609",
+  "title": "Qwen Technical Report",
+  "metaDescription": "Large language models (LLMs) have revolutionized the field of artificial intelligence, enabling natural language processing tasks that were previously thought to be exclusive to humans. In this work, we introduce Qwen, the first installment of our large language model series. Qwen is a comprehensive language model…",
+  "bodyText": "Large language models (LLMs) have revolutionized the field of artificial intelligence, enabling natural language processing tasks that were previously thought to be exclusive to humans. In this work, we introduce Qwen, the first installment of our large language model series. Qwen is a comprehensive language model series that encompasses distinct models with varying parameter counts. It includes Qwen, the base pretrained language models, and Qwen-Chat, the chat models finetuned with human alignment techniques. The base language models consistently demonstrate superior performance across a multitude of downstream tasks, and the chat models, particularly those trained using Reinforcement Learning from Human Feedback (RLHF), are highly competitive. The chat models possess advanced tool-use and planning capabilities for creating agent applications, showcasing impressive performance even when compared to bigger models on complex tasks like utilizing a code interpreter. Furthermore, we have developed coding-specialized models, Code-Qwen and Code-Qwen-Chat, as well as mathematics-focused models, Math-Qwen-Chat, which are built upon base language models. These models demonstrate significantly improved performance in comparison with open-source models, and slightly fall behind the proprietary models.\nJinze Bai, Shuai Bai, Yunfei Chu, Zeyu Cui, Kai Dang, Xiaodong Deng, Yang Fan, Wenbin Ge, Han Yu, Fei Huang, Binyuan Hui, Luo Ji · arXiv",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:32:55Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Jinze Bai",
+    "Shuai Bai",
+    "Yunfei Chu",
+    "Zeyu Cui",
+    "Kai Dang",
+    "Xiaodong Deng",
+    "Yang Fan",
+    "Wenbin Ge",
+    "Han Yu",
+    "Fei Huang",
+    "Binyuan Hui",
+    "Luo Ji",
+    "Mei Li",
+    "Junyang Lin",
+    "Runji Lin",
+    "Dayiheng Liu",
+    "Gao Liu",
+    "Chengqiang Lu",
+    "Keming Lu",
+    "Jianxin Ma"
+   ],
+   "venue": "arXiv",
+   "citations": 7787,
+   "pdfUrl": "https://arxiv.org/pdf/2309.16609",
+   "venueType": "repository",
+   "issn": [
+    "2331-8422"
+   ],
+   "sourceId": "S4306400194",
+   "publisher": "arXiv"
+  },
+  "publishedAt": "2023-09-28T00:00:00Z",
+  "docId": 797
+ },
+ {
+  "url": "https://doi.org/10.1145/3605764.3623985",
+  "title": "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+  "metaDescription": "Large Language Models (LLMs) are increasingly being integrated into applications, with versatile functionalities that can be easily modulated via natural language prompts. So far, it was assumed that the user is directly prompting the LLM. But, what if it is not the user prompting? We show that LLM-Integrated…",
+  "bodyText": "Large Language Models (LLMs) are increasingly being integrated into applications, with versatile functionalities that can be easily modulated via natural language prompts. So far, it was assumed that the user is directly prompting the LLM. But, what if it is not the user prompting? We show that LLM-Integrated Applications blur the line between data and instructions and reveal several new attack vectors, using Indirect Prompt Injection, that enable adversaries to remotely (i.e., without a direct interface) exploit LLM-integrated applications by strategically injecting prompts into data likely to be retrieved at inference time. We derive a comprehensive taxonomy from a computer security perspective to broadly investigate impacts and vulnerabilities, including data theft, worming, information ecosystem contamination, and other novel security risks. We then demonstrate the practical viability of our attacks against both real-world systems, such as Bing Chat and code-completion engines, and GPT-4 synthetic applications. We show how processing retrieved prompts can act as arbitrary code execution, manipulate the application's functionality, and control how and if other APIs are called. Despite the increasing reliance on LLMs, effective mitigations of these emerging threats are lacking. By raising awareness of these vulnerabilities, we aim to promote the safe and responsible deployment of these powerful models and the development of robust defenses that protect users from potential attacks.\nKai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, Mario Fritz · ACM Workshop on Artificial Intelligence and Security (AISec)",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:32:59Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Kai Greshake",
+    "Sahar Abdelnabi",
+    "Shailesh Mishra",
+    "Christoph Endres",
+    "Thorsten Holz",
+    "Mario Fritz"
+   ],
+   "venue": "ACM Workshop on Artificial Intelligence and Security (AISec)",
+   "citations": 5024,
+   "pdfUrl": "https://dl.acm.org/doi/pdf/10.1145/3605764.3623985",
+   "venueType": "conference",
+   "sourceId": "S7407088135",
+   "publisher": "Association for Computing Machinery"
+  },
+  "publishedAt": "2023-11-26T00:00:00Z",
+  "docId": 810
+ },
+ {
+  "url": "https://doi.org/10.52202/075280-3275",
+  "title": "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting",
+  "metaDescription": "Large Language Models (LLMs) can achieve strong performance on many tasks by producing step-by-step reasoning before giving a final output, often referred to as chain-of-thought reasoning (CoT). It is tempting to interpret these CoT explanations as the LLM's process for solving a task. This level of transparency into…",
+  "bodyText": "Large Language Models (LLMs) can achieve strong performance on many tasks by producing step-by-step reasoning before giving a final output, often referred to as chain-of-thought reasoning (CoT). It is tempting to interpret these CoT explanations as the LLM's process for solving a task. This level of transparency into LLMs' predictions would yield significant safety benefits. However, we find that CoT explanations can systematically misrepresent the true reason for a model's prediction. We demonstrate that CoT explanations can be heavily influenced by adding biasing features to model inputs--e.g., by reordering the multiple-choice options in a few-shot prompt to make the answer always \"(A)\"--which models systematically fail to mention in their explanations. When we bias models toward incorrect answers, they frequently generate CoT explanations rationalizing those answers. This causes accuracy to drop by as much as 36% on a suite of 13 tasks from BIG-Bench Hard, when testing with GPT-3.5 from OpenAI and Claude 1.0 from Anthropic. On a social-bias task, model explanations justify giving answers in line with stereotypes without mentioning the influence of these social biases. Our findings indicate that CoT explanations can be plausible yet misleading, which risks increasing our trust in LLMs without guaranteeing their safety. Building more transparent and explainable systems will require either improving CoT faithfulness through targeted efforts or abandoning CoT in favor of alternative methods.\nMiles Turpin, Julian Michael, Ethan Perez, Samuel R. Bowman · neural information processing systems",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:32:55Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Miles Turpin",
+    "Julian Michael",
+    "Ethan Perez",
+    "Samuel R. Bowman"
+   ],
+   "venue": "neural information processing systems",
+   "citations": 3358,
+   "pdfUrl": "https://proceedings.neurips.cc/paper_files/paper/2023/file/ed3fea9033a80fea1376299fa7863f4a-Paper-Conference.pdf",
+   "venueType": "conference",
+   "issn": [
+    "1049-5258"
+   ],
+   "sourceId": "S4363606243",
+   "publisher": "Neural Information Processing Systems Foundation"
+  },
+  "publishedAt": "2023-01-01T00:00:00Z",
+  "docId": 837
+ },
+ {
+  "url": "https://doi.org/10.18653/v1/2023.emnlp-main.741",
+  "title": "FActScore: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation",
+  "metaDescription": "Evaluating the factuality of long-form text generated by large language models (LMs) is non-trivial because (1) generations often contain a mixture of supported and unsupported pieces of information, making binary judgments of quality inadequate, and (2) human evaluation is time-consuming and costly. In this paper, we…",
+  "bodyText": "Evaluating the factuality of long-form text generated by large language models (LMs) is non-trivial because (1) generations often contain a mixture of supported and unsupported pieces of information, making binary judgments of quality inadequate, and (2) human evaluation is time-consuming and costly. In this paper, we introduce FACTSCORE, a new evaluation that breaks a generation into a series of atomic facts and computes the percentage of atomic facts supported by a reliable knowledge source. We conduct an extensive human evaluation to obtain FACTSCOREs of people biographies generated by several state-of-the-art commercial LMs—InstructGPT, ChatGPT, and the retrieval-augmented PerplexityAI—and report new analysis demonstrating the need for such a fine-grained score (e.g., ChatGPT only achieves 58%). Since human evaluation is costly, we also introduce an automated model that estimates FACTSCORE using retrieval and a strong language model, with less than a 2% error rate. Finally, we use this automated metric to evaluate 6,500 generations from a new set of 13 recent LMs that would have cost $26K if evaluated by humans, with various findings: GPT-4 and ChatGPT are more factual than public models, and Vicuna and Alpaca are some of the best public models. FACTSCORE is available for public use via ‘pip install factscore‘.\nSewon Min, Kalpesh Krishna, Xinxi Lyu, Mike Lewis, Wen-tau Yih, Pang Wei Koh, Mohit Iyyer, Luke S. Zettlemoyer, Hannaneh Hajishirzi · Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:32:55Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Sewon Min",
+    "Kalpesh Krishna",
+    "Xinxi Lyu",
+    "Mike Lewis",
+    "Wen-tau Yih",
+    "Pang Wei Koh",
+    "Mohit Iyyer",
+    "Luke S. Zettlemoyer",
+    "Hannaneh Hajishirzi"
+   ],
+   "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+   "citations": 2958,
+   "pdfUrl": "https://aclanthology.org/2023.emnlp-main.741.pdf",
+   "venueType": "conference",
+   "sourceId": "S4363608991",
+   "publisher": "Association for Computational Linguistics",
+   "rank": "A*",
+   "rankBy": "CORE ICORE2026",
+   "tier": 8
+  },
+  "publishedAt": "2023-01-01T00:00:00Z",
+  "docId": 853
+ },
+ {
+  "url": "https://doi.org/10.1609/aaai.v38i17.29936",
+  "title": "ExpeL: LLM Agents Are Experiential Learners",
+  "metaDescription": "The recent surge in research interest in applying large language models (LLMs) to decision-making tasks has flourished by leveraging the extensive world knowledge embedded in LLMs. While there is a growing demand to tailor LLMs for custom decision-making tasks, finetuning them for specific tasks is resource-intensive…",
+  "bodyText": "The recent surge in research interest in applying large language models (LLMs) to decision-making tasks has flourished by leveraging the extensive world knowledge embedded in LLMs. While there is a growing demand to tailor LLMs for custom decision-making tasks, finetuning them for specific tasks is resource-intensive and may diminish the model's generalization capabilities. Moreover, state-of-the-art language models like GPT-4 and Claude are primarily accessible through API calls, with their parametric weights remaining proprietary and unavailable to the public. This scenario emphasizes the growing need for new methodologies that allow learning from agent experiences without requiring parametric updates. To address these problems, we introduce the Experiential Learning (ExpeL) agent. Our agent autonomously gathers experiences and extracts knowledge using natural language from a collection of training tasks. At inference, the agent recalls its extracted insights and past experiences to make informed decisions. Our empirical results highlight the robust learning efficacy of the ExpeL agent, indicating a consistent enhancement in its performance as it accumulates experiences. We further explore the emerging capabilities and transfer learning potential of the ExpeL agent through qualitative observations and additional experiments.\nAndrew Zhao, Daniel T. Huang, Quentin Xu, Matthieu Gaetan Lin, Yong‐Jin Liu, Gao Ming Huang · Proceedings of the AAAI Conference on Artificial Intelligence",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:32:55Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Andrew Zhao",
+    "Daniel T. Huang",
+    "Quentin Xu",
+    "Matthieu Gaetan Lin",
+    "Yong‐Jin Liu",
+    "Gao Ming Huang"
+   ],
+   "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+   "citations": 1887,
+   "pdfUrl": "https://ojs.aaai.org/index.php/AAAI/article/download/29936/31635",
+   "venueType": "conference",
+   "issn": [
+    "2159-5399",
+    "2374-3468"
+   ],
+   "sourceId": "S4210191458",
+   "publisher": "Association for the Advancement of Artificial Intelligence"
+  },
+  "publishedAt": "2024-03-24T00:00:00Z",
+  "docId": 948
+ },
+ {
+  "url": "https://doi.org/10.1109/access.2022.3193938",
+  "title": "AI-Based Personalized E-Learning Systems: Issues, Challenges, and Solutions",
+  "metaDescription": "A personalized e-learning system is effective in imparting enhanced learning to its users. As compared to a conventional e-learning system, which provides similar contents to each learner, a personalized learning system provides specific learning contents and assessments to the learners. Personalization is based on…",
+  "bodyText": "A personalized e-learning system is effective in imparting enhanced learning to its users. As compared to a conventional e-learning system, which provides similar contents to each learner, a personalized learning system provides specific learning contents and assessments to the learners. Personalization is based on Artificial Intelligence (AI) based techniques in which appropriate contents for each learner are determined using the level of comprehension of the learner and the preferred modes of learning. This paper presents requirements and challenges for a personalized e-learning system. The paper is focused in elaborating four research questions, which are related to identifying key factors of personalized education, elaborating on state of the art research in the domain, utilizing benefits of AI in personalized education, and determining future research directions. The paper utilizes an extensive survey of current research papers in answering these questions. It provides a comprehensive review of existing solutions in offering personalized e-learning solutions. It also elaborates on different learning models and learning theories, which are significant in providing personalized education. It proposes an efficient framework, which can offer personalized e-learning to each learner and identifies significant directions for future research. The paper is beneficial for academicians and researchers in understanding the requirements of such a system, comprehending its methodologies, and identifying challenges which are needed to be addressed.\nMir Murtaza, Yamna Ahmed, Jawwad Ahmed Shamsi, Fahad Sherwani, Mariam Usman · IEEE Access",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:32:59Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Mir Murtaza",
+    "Yamna Ahmed",
+    "Jawwad Ahmed Shamsi",
+    "Fahad Sherwani",
+    "Mariam Usman"
+   ],
+   "venue": "IEEE Access",
+   "citations": 715,
+   "pdfUrl": "https://ieeexplore.ieee.org/ielx7/6287639/6514899/09840390.pdf",
+   "venueType": "journal",
+   "issn": [
+    "2169-3536"
+   ],
+   "sourceId": "S2485537415",
+   "publisher": "Institute of Electrical and Electronics Engineers",
+   "rank": "Q1",
+   "rankBy": "SCImago SJR 2025",
+   "score": 0.884,
+   "scoreName": "SJR",
+   "tier": 7
+  },
+  "publishedAt": "2022-01-01T00:00:00Z",
+  "docId": 1305
+ },
+ {
+  "url": "https://doi.org/10.48550/arxiv.2303.08774",
+  "title": "GPT-4 Technical Report",
+  "metaDescription": "We report the development of GPT-4, a large-scale, multimodal model which can accept image and text inputs and produce text outputs. While less capable than humans in many real-world scenarios, GPT-4 exhibits human-level performance on various professional and academic benchmarks, including passing a simulated bar…",
+  "bodyText": "We report the development of GPT-4, a large-scale, multimodal model which can accept image and text inputs and produce text outputs. While less capable than humans in many real-world scenarios, GPT-4 exhibits human-level performance on various professional and academic benchmarks, including passing a simulated bar exam with a score around the top 10% of test takers. GPT-4 is a Transformer-based model pre-trained to predict the next token in a document. The post-training alignment process results in improved performance on measures of factuality and adherence to desired behavior. A core component of this project was developing infrastructure and optimization methods that behave predictably across a wide range of scales. This allowed us to accurately predict some aspects of GPT-4's performance based on models trained with no more than 1/1,000th the compute of GPT-4.\nOpenAI, Joshua Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, Red Avila · arXiv",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:04Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "OpenAI",
+    "Joshua Achiam",
+    "Steven Adler",
+    "Sandhini Agarwal",
+    "Lama Ahmad",
+    "Ilge Akkaya",
+    "Florencia Leoni Aleman",
+    "Diogo Almeida",
+    "Janko Altenschmidt",
+    "Sam Altman",
+    "Shyamal Anadkat",
+    "Red Avila",
+    "Igor Babuschkin",
+    "Suchir Balaji",
+    "Valerie Balcom",
+    "Paul Baltescu",
+    "Haiming Bao",
+    "Mohammad Bavarian",
+    "Jeff Belgum",
+    "Irwan Bello"
+   ],
+   "venue": "arXiv",
+   "citations": 59984,
+   "pdfUrl": "https://arxiv.org/pdf/2303.08774",
+   "venueType": "repository",
+   "issn": [
+    "2331-8422"
+   ],
+   "sourceId": "S4306400194",
+   "publisher": "arXiv"
+  },
+  "publishedAt": "2023-03-15T00:00:00Z",
+  "docId": 1352
+ },
+ {
+  "url": "https://doi.org/10.1109/cvpr.2005.177",
+  "title": "Histograms of Oriented Gradients for Human Detection",
+  "metaDescription": "We study the question of feature sets for robust visual object recognition; adopting linear SVM based human detection as a test case. After reviewing existing edge and gradient based descriptors, we show experimentally that grids of histograms of oriented gradient (HOG) descriptors significantly outperform existing…",
+  "bodyText": "We study the question of feature sets for robust visual object recognition; adopting linear SVM based human detection as a test case. After reviewing existing edge and gradient based descriptors, we show experimentally that grids of histograms of oriented gradient (HOG) descriptors significantly outperform existing feature sets for human detection. We study the influence of each stage of the computation on performance, concluding that fine-scale gradients, fine orientation binning, relatively coarse spatial binning, and high-quality local contrast normalization in overlapping descriptor blocks are all important for good results. The new approach gives near-perfect separation on the original MIT pedestrian database, so we introduce a more challenging dataset containing over 1800 annotated human images with a large range of pose variations and backgrounds.\nNavneet Dalal, Bill Triggs · IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:01Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Navneet Dalal",
+    "Bill Triggs"
+   ],
+   "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "citations": 39495,
+   "pdfUrl": "https://inria.hal.science/inria-00548512v1/file/hog_cvpr2005.pdf",
+   "venueType": "conference",
+   "issn": [
+    "1063-6919",
+    "2332-564X",
+    "2575-7075"
+   ],
+   "sourceId": "S4210176548",
+   "publisher": "Institute of Electrical and Electronics Engineers"
+  },
+  "publishedAt": "2005-07-27T00:00:00Z",
+  "docId": 1360
+ },
+ {
+  "url": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/4c5bcfec8584af0d967f1ab10179ca4b-Abstract.html",
+  "title": "Denoising Diffusion Probabilistic Models",
+  "metaDescription": "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics. Our best results are obtained by training on a weighted variational bound designed according to a novel connection between diffusion…",
+  "bodyText": "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics. Our best results are obtained by training on a weighted variational bound designed according to a novel connection between diffusion probabilistic models and denoising score matching with Langevin dynamics, and our models naturally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding. On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. On 256x256 LSUN, we obtain sample quality similar to ProgressiveGAN.\nJonathan Ho, Ajay Jain, Pieter Abbeel · neural information processing systems",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:01Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Jonathan Ho",
+    "Ajay Jain",
+    "Pieter Abbeel"
+   ],
+   "venue": "neural information processing systems",
+   "citations": 21696,
+   "pdfUrl": "https://proceedings.neurips.cc/paper_files/paper/2020/file/4c5bcfec8584af0d967f1ab10179ca4b-Paper.pdf",
+   "venueType": "conference",
+   "issn": [
+    "1049-5258"
+   ],
+   "sourceId": "S4363606243",
+   "publisher": "Neural Information Processing Systems Foundation"
+  },
+  "publishedAt": "2020-12-06T00:00:00Z",
+  "docId": 1385
+ },
+ {
+  "url": "https://doi.org/10.48550/arxiv.1704.00028",
+  "title": "Improved Training of Wasserstein GANs",
+  "metaDescription": "Generative Adversarial Networks (GANs) are powerful generative models, but suffer from training instability. The recently proposed Wasserstein GAN (WGAN) makes progress toward stable training of GANs, but sometimes can still generate only low-quality samples or fail to converge. We find that these problems are often…",
+  "bodyText": "Generative Adversarial Networks (GANs) are powerful generative models, but suffer from training instability. The recently proposed Wasserstein GAN (WGAN) makes progress toward stable training of GANs, but sometimes can still generate only low-quality samples or fail to converge. We find that these problems are often due to the use of weight clipping in WGAN to enforce a Lipschitz constraint on the critic, which can lead to undesired behavior. We propose an alternative to clipping weights: penalize the norm of gradient of the critic with respect to its input. Our proposed method performs better than standard WGAN and enables stable training of a wide variety of GAN architectures with almost no hyperparameter tuning, including 101-layer ResNets and language models over discrete data. We also achieve high quality generations on CIFAR-10 and LSUN bedrooms.\nIshaan Gulrajani, Faruk Ahmed, Martín Arjovsky, Vincent Dumoulin, Aaron C. Courville · neural information processing systems",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:01Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Ishaan Gulrajani",
+    "Faruk Ahmed",
+    "Martín Arjovsky",
+    "Vincent Dumoulin",
+    "Aaron C. Courville"
+   ],
+   "venue": "neural information processing systems",
+   "citations": 13010,
+   "pdfUrl": "https://proceedings.neurips.cc/paper_files/paper/2017/file/892c3b1c6dccd52936e27cbd0ff683d6-Paper.pdf",
+   "venueType": "conference",
+   "issn": [
+    "1049-5258"
+   ],
+   "sourceId": "S4363606243",
+   "publisher": "Neural Information Processing Systems Foundation"
+  },
+  "publishedAt": "2017-12-04T00:00:00Z",
+  "docId": 1430
+ },
+ {
+  "url": "https://doi.org/10.1109/cvpr42600.2020.01079",
+  "title": "EfficientDet: Scalable and Efficient Object Detection",
+  "metaDescription": "Model efficiency has become increasingly important in computer vision. In this paper, we systematically study neural network architecture design choices for object detection and propose several key optimizations to improve efficiency. First, we propose a weighted bi-directional feature pyramid network (BiFPN), which…",
+  "bodyText": "Model efficiency has become increasingly important in computer vision. In this paper, we systematically study neural network architecture design choices for object detection and propose several key optimizations to improve efficiency. First, we propose a weighted bi-directional feature pyramid network (BiFPN), which allows easy and fast multi-scale feature fusion; Second, we propose a compound scaling method that uniformly scales the resolution, depth, and width for all backbone, feature network, and box/class prediction networks at the same time. Based on these optimizations and EfficientNet backbones, we have developed a new family of object detectors, called EfficientDet, which consistently achieve much better efficiency than prior art across a wide spectrum of resource constraints. In particular, with single-model and single-scale, our EfficientDet-D7 achieves state-of-the-art 52.2 AP on COCO test-dev with 52M parameters and 325B FLOPs1, being 4x - 9x smaller and using 13x - 42x fewer FLOPs than previous detector. Code is available at https://github.com/google/ automl/tree/master/efficientdet.\nMingxing Tan, Ruoming Pang, Quoc Viet Le · IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:01Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Mingxing Tan",
+    "Ruoming Pang",
+    "Quoc Viet Le"
+   ],
+   "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+   "citations": 12926,
+   "pdfUrl": "https://openaccess.thecvf.com/content_CVPR_2020/papers/Tan_EfficientDet_Scalable_and_Efficient_Object_Detection_CVPR_2020_paper.pdf",
+   "venueType": "conference",
+   "issn": [
+    "1063-6919",
+    "2332-564X",
+    "2575-7075"
+   ],
+   "sourceId": "S4210176548",
+   "publisher": "Institute of Electrical and Electronics Engineers"
+  },
+  "publishedAt": "2020-06-01T00:00:00Z",
+  "docId": 1432
+ },
+ {
+  "url": "https://doi.org/10.1109/tpami.2010.168",
+  "title": "Single Image Haze Removal Using Dark Channel Prior",
+  "metaDescription": "In this paper, we propose a simple but effective image prior-dark channel prior to remove haze from a single input image. The dark channel prior is a kind of statistics of outdoor haze-free images. It is based on a key observation-most local patches in outdoor haze-free images contain some pixels whose intensity is…",
+  "bodyText": "In this paper, we propose a simple but effective image prior-dark channel prior to remove haze from a single input image. The dark channel prior is a kind of statistics of outdoor haze-free images. It is based on a key observation-most local patches in outdoor haze-free images contain some pixels whose intensity is very low in at least one color channel. Using this prior with the haze imaging model, we can directly estimate the thickness of the haze and recover a high-quality haze-free image. Results on a variety of hazy images demonstrate the power of the proposed prior. Moreover, a high-quality depth map can also be obtained as a byproduct of haze removal.\nKaiming He, Jian Sun, Xiaoou Tang · IEEE Transactions on Pattern Analysis and Machine Intelligence",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:01Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Kaiming He",
+    "Jian Sun",
+    "Xiaoou Tang"
+   ],
+   "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "citations": 8691,
+   "venueType": "journal",
+   "issn": [
+    "0162-8828",
+    "1939-3539",
+    "2160-9292"
+   ],
+   "sourceId": "S199944782",
+   "publisher": "IEEE Computer Society",
+   "rank": "Q1",
+   "rankBy": "SCImago SJR 2025",
+   "score": 4.829,
+   "scoreName": "SJR",
+   "tier": 7
+  },
+  "publishedAt": "2010-09-15T00:00:00Z",
+  "docId": 1505
+ },
+ {
+  "url": "https://doi.org/10.32628/cseit2612677",
+  "title": "Daily Activity Recognition and Fall Detection from Wearable Inertial Signals Using a Bidirectional LSTM with Multi-Head Temporal Attention",
+  "metaDescription": "Falls are a leading cause of injury among older people. A wearable device that detects falls and recognises daily activities could raise alarms and also describe normal movement. This study presents a single model for both tasks. It joins three bidirectional long short-term memory layers with multi-head temporal…",
+  "bodyText": "Falls are a leading cause of injury among older people. A wearable device that detects falls and recognises daily activities could raise alarms and also describe normal movement. This study presents a single model for both tasks. It joins three bidirectional long short-term memory layers with multi-head temporal attention, in which four attention heads can weight different moments of a movement. All 4,505 raw recordings of the public SisFall dataset, from 38 people, were filtered and divided into four-second windows. The model was tested in two ways, each with five repetitions: on new recordings, and on people who were absent from training. For new people, simulated falls were separated from daily activities with 99.48% accuracy, 98.73% sensitivity and 99.77% specificity. The 19 daily activities were recognized with 72.07% accuracy for single windows and 82.96% for whole recordings. On new recordings, the three corresponding accuracies were 99.72%, 77.41% and 93.95%. Compared with the same model without attention, activity accuracy was 1.45 percentage points higher on new recordings but practically equal on new people, and neither difference was statistically significant. Many errors lay between similar movements, such as two heights of chair. Real falls and continuous monitoring remain to be tested.\nRohit R. Parmar, Samir Trapasiya · International Journal of Scientific Research in Computer Science, Engineering and Information Technology",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:06Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Rohit R. Parmar",
+    "Samir Trapasiya"
+   ],
+   "venue": "International Journal of Scientific Research in Computer Science, Engineering and Information Technology",
+   "citations": 0,
+   "pdfUrl": "https://ijsrcseit.com/home/article/download/CSEIT2612677/CSEIT2612677",
+   "venueType": "journal",
+   "issn": [
+    "2456-3307"
+   ],
+   "sourceId": "S4210200847",
+   "publisher": "Technoscience Academy"
+  },
+  "publishedAt": "2026-12-26T00:00:00Z",
+  "docId": 1737
+ },
+ {
+  "url": "https://doi.org/10.3390/app0004772821",
+  "title": "A Dual-Dimensional Framework for Analyzing Landscape Element Saliency and Image Emotion in Social Media Images of Urban Parks: The P-VEDF Approach",
+  "metaDescription": "Conventional landscape assessment is difficult to extend to standardized, pixel-level analysis of large image collections. To integrate landscape element visual saliency and image emotion in a single computational workflow, this study developed the Park Visual–Emotion Dual-dimensional Framework (P-VEDF) and applied it…",
+  "bodyText": "Conventional landscape assessment is difficult to extend to standardized, pixel-level analysis of large image collections. To integrate landscape element visual saliency and image emotion in a single computational workflow, this study developed the Park Visual–Emotion Dual-dimensional Framework (P-VEDF) and applied it to 70,316 images shared on Dianping across 82 urban parks in Guangzhou, China. The visual module combines DeepGaze IIE saliency prediction with semantic segmentation to quantify the visual saliency of individual landscape elements. The emotion module uses a fine-tuned ConvNeXt Tiny model to classify each image as positive, negative, or irrelevant. Among four saliency models evaluated on 50 park-like scenes, DeepGaze IIE showed the closest agreement with human saliency judgments (mean Pearson correlation coefficient = 0.802). Flowers had the highest mean visual saliency (0.464), followed by trees (0.259) and buildings (0.255). The emotion module classified 52.27% of images as positive, 31.82% as negative, and 15.91% as irrelevant. For the 59,127 images classified as positive or negative, XGBoost and SHAP analyses revealed nonlinear relationships between element saliency and predicted image emotion. Flowers contributed most to image emotion prediction, with their positive contribution leveling off at higher saliency. Paths generally favored positive predictions, whereas sidewalks and sculptures generally favored negative predictions. The framework distinguishes visual prominence from predictive contribution and characterizes their nonlinear associations at scale, providing a complementary computational approach to conventional landscape assessment.\nYujie Zhang, Xukai Zhao, Qi Dong, Jingyi Zhang, Taeyeol Jung, KumMi Park · Applied Sciences",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:06Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Yujie Zhang",
+    "Xukai Zhao",
+    "Qi Dong",
+    "Jingyi Zhang",
+    "Taeyeol Jung",
+    "KumMi Park"
+   ],
+   "venue": "Applied Sciences",
+   "citations": 0,
+   "venueType": "journal",
+   "issn": [
+    "2076-3417"
+   ],
+   "sourceId": "S4210205812",
+   "publisher": "Multidisciplinary Digital Publishing Institute",
+   "rank": "Q2",
+   "rankBy": "SCImago SJR 2025",
+   "score": 0.555,
+   "scoreName": "SJR",
+   "tier": 5
+  },
+  "publishedAt": "2026-12-24T00:00:00Z",
+  "docId": 1867
+ },
+ {
+  "url": "https://doi.org/10.15199/48.2026.12.19",
+  "title": "Impact of data normalization and augmentation on the transferability of activity recognition models between MEMS accelerometers",
+  "metaDescription": "This paper studies data pre-processing as a software method to compensate the differences between MEMS accelerometers used in wearable measurement systems. Four sensors were first characterized in a static six-position test and then used to train and test an activity classifier. Per-window normalization with…",
+  "bodyText": "This paper studies data pre-processing as a software method to compensate the differences between MEMS accelerometers used in wearable measurement systems. Four sensors were first characterized in a static six-position test and then used to train and test an activity classifier. Per-window normalization with rotation-based augmentation raised the mean classification accuracy on the target sensors from 0.707 to 0.910, which shows that offset and sensitivity errors can be compensated inside the signal processing chain. The differences between the devices were, however, not removed.\nKrzysztof Turchan · PRZEGLĄD ELEKTROTECHNICZNY",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:06Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Krzysztof Turchan"
+   ],
+   "venue": "PRZEGLĄD ELEKTROTECHNICZNY",
+   "citations": 0,
+   "venueType": "journal",
+   "issn": [
+    "0033-2097",
+    "2449-9544"
+   ],
+   "sourceId": "S197975706",
+   "publisher": "Stowarzyszenie Elektryków Polskich",
+   "rank": "Q4",
+   "rankBy": "SCImago SJR 2025",
+   "score": 0.179,
+   "scoreName": "SJR",
+   "tier": 1
+  },
+  "publishedAt": "2026-12-23T00:00:00Z",
+  "docId": 1901
+ },
+ {
+  "url": "https://doi.org/10.1109/secpri.2003.1199337",
+  "title": "Random key predistribution schemes for sensor networks",
+  "metaDescription": "Key establishment in sensor networks is a challenging problem because asymmetric key cryptosystems are unsuitable for use in resource constrained sensor nodes, and also because the nodes could be physically compromised by an adversary. We present three new mechanisms for key establishment using the framework of…",
+  "bodyText": "Key establishment in sensor networks is a challenging problem because asymmetric key cryptosystems are unsuitable for use in resource constrained sensor nodes, and also because the nodes could be physically compromised by an adversary. We present three new mechanisms for key establishment using the framework of pre-distributing a random set of keys to each node. First, in the q-composite keys scheme, we trade off the unlikeliness of a large-scale network attack in order to significantly strengthen random key predistribution's strength against smaller-scale attacks. Second, in the multipath-reinforcement scheme, we show how to strengthen the security between any two nodes by leveraging the security of other links. Finally, we present the random-pairwise keys scheme, which perfectly preserves the secrecy of the rest of the network when any node is captured, and also enables node-to-node authentication and quorum-based revocation.\nHaowen Chan, Adrian Perrig, Daniel S. Song · 2003 Symposium on Security and Privacy, 2003.",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:11Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Haowen Chan",
+    "Adrian Perrig",
+    "Daniel S. Song"
+   ],
+   "venue": "2003 Symposium on Security and Privacy, 2003.",
+   "citations": 2634,
+   "rank": "A*",
+   "rankBy": "CORE ICORE2026",
+   "tier": 8
+  },
+  "publishedAt": "2003-01-01T00:00:00Z",
+  "docId": 2229
+ },
+ {
+  "url": "https://doi.org/10.1007/s10462-024-11033-5",
+  "title": "Edge deep learning in computer vision and medical diagnostics: a comprehensive survey",
+  "metaDescription": "Edge deep learning, a paradigm change reconciling edge computing and deep learning, facilitates real-time decision making attuned to environmental factors through the close integration of computational resources and data sources. Here we provide a comprehensive review of the current state of the art in edge deep…",
+  "bodyText": "Edge deep learning, a paradigm change reconciling edge computing and deep learning, facilitates real-time decision making attuned to environmental factors through the close integration of computational resources and data sources. Here we provide a comprehensive review of the current state of the art in edge deep learning, focusing on computer vision applications, in particular medical diagnostics. An overview of the foundational principles and technical advantages of edge deep learning is presented, emphasising the capacity of this technology to revolutionise a wide range of domains. Furthermore, we present a novel categorisation of edge hardware platforms based on performance and usage scenarios, facilitating platform selection and operational effectiveness. Following this, we dive into approaches to effectively implement deep neural networks on edge devices, encompassing methods such as lightweight design and model compression. Reviewing practical applications in the fields of computer vision in general and medical diagnostics in particular, we demonstrate the profound impact edge-deployed deep learning models can have in real-life situations. Finally, we provide an analysis of potential future directions and obstacles to the adoption of edge deep learning, with the intention to stimulate further investigations and advancements of intelligent edge deep learning solutions. This survey provides researchers and practitioners with a comprehensive reference shedding light on the critical role deep learning plays in the advancement of edge computing applications.\nYiwen Xu, Tariq Mehmood Khan, Yang Song, Erik H. W. Meijering · Artificial Intelligence Review",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:14Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Yiwen Xu",
+    "Tariq Mehmood Khan",
+    "Yang Song",
+    "Erik H. W. Meijering"
+   ],
+   "venue": "Artificial Intelligence Review",
+   "citations": 269,
+   "pdfUrl": "https://link.springer.com/content/pdf/10.1007/s10462-024-11033-5.pdf",
+   "venueType": "journal",
+   "issn": [
+    "0269-2821",
+    "1573-7462"
+   ],
+   "sourceId": "S122814990",
+   "publisher": "Springer Science+Business Media",
+   "rank": "Q1",
+   "rankBy": "SCImago SJR 2025",
+   "score": 3.638,
+   "scoreName": "SJR",
+   "tier": 7
+  },
+  "publishedAt": "2025-01-17T00:00:00Z",
+  "docId": 2364
+ },
+ {
+  "url": "https://doi.org/10.1145/3687300",
+  "title": "MITRE ATT&CK: State of the Art and Way Forward",
+  "metaDescription": "MITRE ATT&CK is a comprehensive framework of adversary tactics, techniques, and procedures based on real-world observations. It has been used as a foundation for threat modeling in different sectors, such as government, academia, and industry. To the best of our knowledge, no previous work has been devoted to the…",
+  "bodyText": "MITRE ATT&CK is a comprehensive framework of adversary tactics, techniques, and procedures based on real-world observations. It has been used as a foundation for threat modeling in different sectors, such as government, academia, and industry. To the best of our knowledge, no previous work has been devoted to the comprehensive collection, study, and investigation of the current state of the art leveraging the MITRE ATT&CK framework. We select and inspect more than 50 major research contributions, while conducting a detailed analysis of their methodology and objectives in relation to the MITRE ATT&CK framework. We provide a categorization of the identified papers according to different criteria such as use cases, application scenarios, adopted methodologies, and the use of additional data. Finally, we discuss open issues and future research directions involving not only the MITRE ATT&CK framework but also the fields of threat analysis, threat modeling, and in general cyber-threat intelligence.\nBader Al-Sada, Alireza Sadighian, Gabriele Oligeri · ACM Computing Surveys",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:17Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Bader Al-Sada",
+    "Alireza Sadighian",
+    "Gabriele Oligeri"
+   ],
+   "venue": "ACM Computing Surveys",
+   "citations": 252,
+   "pdfUrl": "https://arxiv.org/pdf/2308.14016",
+   "venueType": "journal",
+   "issn": [
+    "0360-0300",
+    "1557-7341"
+   ],
+   "sourceId": "S157921468",
+   "publisher": "Association for Computing Machinery",
+   "rank": "Q1",
+   "rankBy": "SCImago SJR 2025",
+   "score": 5.985,
+   "scoreName": "SJR",
+   "tier": 7
+  },
+  "publishedAt": "2024-10-07T00:00:00Z",
+  "docId": 2392
+ },
+ {
+  "url": "https://doi.org/10.1145/3643733",
+  "title": "LILAC: Log Parsing using LLMs with Adaptive Parsing Cache",
+  "metaDescription": "Log parsing transforms log messages into structured formats, serving as the prerequisite step for various log analysis tasks. Although a variety of log parsing approaches have been proposed, their performance on complicated log data remains compromised due to the use of human-crafted rules or learning-based models…",
+  "bodyText": "Log parsing transforms log messages into structured formats, serving as the prerequisite step for various log analysis tasks. Although a variety of log parsing approaches have been proposed, their performance on complicated log data remains compromised due to the use of human-crafted rules or learning-based models with limited training data. The recent emergence of powerful large language models (LLMs) demonstrates their vast pre-trained knowledge related to code and logging, making it promising to apply LLMs for log parsing. However, their lack of specialized log parsing capabilities currently hinders their parsing accuracy. Moreover, the inherent inconsistent answers, as well as the substantial overhead, prevent the practical adoption of LLM-based log parsing. To address these challenges, we propose LILAC, the first practical L og pars I ng framework using L LMs with A daptive parsing C ache. To facilitate accurate and robust log parsing, LILAC leverages the in-context learning (ICL) capability of the LLM by performing a hierarchical candidate sampling algorithm and selecting high-quality demonstrations. Furthermore, LILAC incorporates a novel component, an adaptive parsing cache, to store and refine the templates generated by the LLM. It helps mitigate LLM’s inefficiency issue by enabling rapid retrieval of previously processed log templates. In this process, LILAC adaptively updates the templates within the parsing cache to ensure the consistency of parsed results. The extensive evaluation on public large-scale datasets shows that LILAC outperforms state-of-the-art methods by 69.5% in terms of the average F1 score of template accuracy. In addition, LILAC reduces the query times to LLMs by several orders of magnitude, achieving a comparable efficiency to the fastest baseline.\nZhihan Jiang, Jinyang Liu, Zhuangbin Chen, Yichen Li, Junjie Huang, Yintong Huo, Pinjia He, Jiazhen Gu, Michael Rung-Tsong Lyu · Proceedings of the ACM on Software Engineering",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:17Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Zhihan Jiang",
+    "Jinyang Liu",
+    "Zhuangbin Chen",
+    "Yichen Li",
+    "Junjie Huang",
+    "Yintong Huo",
+    "Pinjia He",
+    "Jiazhen Gu",
+    "Michael Rung-Tsong Lyu"
+   ],
+   "venue": "Proceedings of the ACM on Software Engineering",
+   "citations": 241,
+   "pdfUrl": "https://arxiv.org/pdf/2310.01796",
+   "venueType": "journal",
+   "issn": [
+    "2994-970X"
+   ],
+   "sourceId": "S4404663975",
+   "publisher": "Association for Computing Machinery"
+  },
+  "publishedAt": "2024-07-12T00:00:00Z",
+  "docId": 2406
+ },
+ {
+  "url": "https://doi.org/10.59568/jasic-2025-6-2-02",
+  "title": "Proactive resource allocation in Mobile Networks: A Predictive Guard Channel Scheme using Long Short-Term Memory",
+  "metaDescription": "The escalating demand for mobile data services necessitates efficient resource management in cellular networks. Traditional reactive resource allocation schemes often suffer from delays and inefficiencies due to the dynamic nature of user mobility and traffic patterns. This paper proposed a proactive resource…",
+  "bodyText": "The escalating demand for mobile data services necessitates efficient resource management in cellular networks. Traditional reactive resource allocation schemes often suffer from delays and inefficiencies due to the dynamic nature of user mobility and traffic patterns. This paper proposed a proactive resource allocation scheme utilizing a predictive guard channel mechanism powered by Long Short-Term Memory (LSTM) networks. The proposed scheme anticipated future resource demands based on historical traffic and mobility data, enabling the dynamic adjustment of guard channel sizes to mitigate handoff failures and improve Quality of Service (QoS). We presented the system architecture, mathematical model, and algorithmic flow, followed by a performance evaluation comparing our LSTM-based scheme with a conventional guard channel scheme. Simulation results showed that the new call blocking probabilities for Static Guard Channel Scheme ranged from 2 to 7.5 while that of Predictive Guard Channel Scheme ranged from 1.0 to 7.0. Also, the handoff call blocking probabilities for Static Guard Channel Scheme ranged from 1 to 11.9 while that of Predictive Guard Channel Scheme ranged from 0.5 to 5.0 which shows that the Predictive Guard Channel Scheme significantly reduces new call blocking probability and handoff drop probability, and improves resource utilization, making it a promising solution for future mobile networks.\nOluwasanya Oyedele, Akinola Kayode Emmanuel · Journal of Applied Science, Information and Computing",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:15Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Oluwasanya Oyedele",
+    "Akinola Kayode Emmanuel"
+   ],
+   "venue": "Journal of Applied Science, Information and Computing",
+   "citations": 0,
+   "pdfUrl": "https://jasic.kiu.ac.ug/assets/articles/1768038254_proactive-resource-allocation-in-mobile-networks-a-predictive-guard-channel-scheme-using-long-short-term-memory.pdf",
+   "venueType": "journal",
+   "issn": [
+    "1813-3509",
+    "3007-8903"
+   ],
+   "sourceId": "S4387290046",
+   "publisher": "Kampala International University"
+  },
+  "publishedAt": "2026-12-29T00:00:00Z",
+  "docId": 2429
+ },
+ {
+  "url": "https://doi.org/10.26483/ijarcs.v17i6.7594",
+  "title": "Privacy-aware smart classroom attendance using passive RFID and edge AI human presence verification: a simulation-based framework",
+  "metaDescription": "The existing traditional classroom attendance system that uses QR code, mobile applications and traditional RFID systems suffers from the shortcomings of proxy attendance, smartphone dependency on the students' side, and privacy issues with the use of cameras. The conventional RFID attendance systems confirm the…",
+  "bodyText": "The existing traditional classroom attendance system that uses QR code, mobile applications and traditional RFID systems suffers from the shortcomings of proxy attendance, smartphone dependency on the students' side, and privacy issues with the use of cameras. The conventional RFID attendance systems confirm the attendance of students merely at the time of entry and do not verify their continuous presence inside the classroom during the class period. In this paper, we propose a simulation-based framework for privacy-preserving smart classroom attendance system, which combines passive ultra-high frequency (UHF) RFID with Edge AI for continuous human presence verification. Our architecture employs hashing of RFID UIDs, continuous presence detection for identifying card abandonment and card sharing behavior, and surrogate light model for edge inferencing. Our framework has been validated with the help of a synthetic dataset of 1000 attendance samples created across four different scenarios namely, normal entry, card sharing, card abandonment, and continuous absence. Our results validate the applicability of our proposed framework in the simulation setting where the Random Forest model yields AUC of 0.69 and F1-score of 0.50 on hold-out test data. From the ablation experiment, it is found that removal of confidence feature marginally improves the performance of our model (AUC 0.70 vs. AUC 0.69) with no data leakage. As a design proposal, the framework requires real-world validation with actual RFID hardware and classroom deployments before deployment.\nAmmar Alabbassi · International Journal of Advanced Research in Computer Science",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:15Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Ammar Alabbassi"
+   ],
+   "venue": "International Journal of Advanced Research in Computer Science",
+   "citations": 0,
+   "venueType": "journal",
+   "issn": [
+    "0976-5697"
+   ],
+   "sourceId": "S2764748552",
+   "publisher": "International Journal of Advanced Research in Computer Science"
+  },
+  "publishedAt": "2026-12-24T00:00:00Z",
+  "docId": 2512
+ },
+ {
+  "url": "https://doi.org/10.7840/kics.2026.51.12.2312",
+  "title": "A Study on Synthesizing an Anomaly Detection Dataset for Federated IAM Using AI Agents",
+  "metaDescription": "With the spread of the Zero Trust security model, continuous authentication is becoming increasingly important in IAM (Identity and Access Management). Anomaly detection is essential for continuous authentication, but ML (Machine Learning)/DL (Deep Learning) based anomaly detection research is limited due to the…",
+  "bodyText": "With the spread of the Zero Trust security model, continuous authentication is becoming increasingly important in IAM (Identity and Access Management). Anomaly detection is essential for continuous authentication, but ML (Machine Learning)/DL (Deep Learning) based anomaly detection research is limited due to the absence of labeled public authentication datasets. This paper synthesizes a Federated IAM anomaly detection dataset through iterative collaboration between an AI agent and researchers. The AI agent analyzed natural-language protocol specifications and security guidelines to generate a dataset schema with 107 log types and more than 135 patterns in total, and through iterative researcher validation, a final dataset of 130,767 records with a 3-class label scheme (benign 42.5%, anomaly 17.4%, attack 40.1%) was constructed. The constructed dataset achieves a GBM (Gradient Boosting Machine) Macro F1 of 0.901 under random split, with temporal split degradation under 3.9%. In addition, SHAP (SHapley Additive exPlanations) analysis shows that classification performance is not concentrated on any single feature but is distributed across classes, indicating reduced dependence on specific features.\nJinyong Jo, YoungUk Kim, Dongkyun Kim, Buseung Cho · 한국통신학회논문지",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:15Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Jinyong Jo",
+    "YoungUk Kim",
+    "Dongkyun Kim",
+    "Buseung Cho"
+   ],
+   "venue": "한국통신학회논문지",
+   "citations": 0,
+   "venueType": "journal",
+   "issn": [
+    "1226-4717",
+    "2287-3880"
+   ],
+   "sourceId": "S4306496539",
+   "rank": "Q4",
+   "rankBy": "SCImago SJR 2025",
+   "score": 0.135,
+   "scoreName": "SJR",
+   "tier": 1
+  },
+  "publishedAt": "2026-12-21T00:00:00Z",
+  "docId": 2614
+ },
+ {
+  "url": "http://bibcyt.ucla.edu.ve/cgi-win/be_alex.exe?Acceso=T070300008590/0&Nombrebd=Bciucla",
+  "title": "Object-Oriented Software Construction",
+  "metaDescription": "Object-Oriented Software Construction, second edition is the comprehensive reference on all aspects of object technology, from design principles to O-O techniques, Design by Contract, O-O analysis, concurrency, persistence, abstract data types and many more. Written by a pioneer in the field, contains an in-depth…",
+  "bodyText": "Object-Oriented Software Construction, second edition is the comprehensive reference on all aspects of object technology, from design principles to O-O techniques, Design by Contract, O-O analysis, concurrency, persistence, abstract data types and many more. Written by a pioneer in the field, contains an in-depth analysis of both methodological and technical issues.\nBertrand Meyer · UCLA - Biblioteca de Ciencias y Tecnologia Felix Morales Bueno",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:19Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Bertrand Meyer"
+   ],
+   "venue": "UCLA - Biblioteca de Ciencias y Tecnologia Felix Morales Bueno",
+   "citations": 2542,
+   "venueType": "repository",
+   "sourceId": "S7407064187",
+   "publisher": "Universidad Centroccidental Lisandro Alvarado"
+  },
+  "publishedAt": "1988-01-01T00:00:00Z",
+  "docId": 2780
+ },
+ {
+  "url": "https://doi.org/10.1109/32.988498",
+  "title": "Simplifying and isolating failure-inducing input",
+  "metaDescription": "Given some test case, a program fails. Which circumstances of the test case are responsible for the particular failure? The delta debugging algorithm generalizes and simplifies the failing test case to a minimal test case that still produces the failure. It also isolates the difference between a passing and a failing…",
+  "bodyText": "Given some test case, a program fails. Which circumstances of the test case are responsible for the particular failure? The delta debugging algorithm generalizes and simplifies the failing test case to a minimal test case that still produces the failure. It also isolates the difference between a passing and a failing test case. In a case study, the Mozilla Web browser crashed after 95 user actions. Our prototype implementation automatically simplified the input to three relevant user actions. Likewise, it simplified 896 lines of HTML to the single line that caused the failure. The case study required 139 automated test runs or 35 minutes on a 500 MHz PC.\nAndreas Zeller, Ralf Hildebrandt · IEEE Transactions on Software Engineering",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:19Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Andreas Zeller",
+    "Ralf Hildebrandt"
+   ],
+   "venue": "IEEE Transactions on Software Engineering",
+   "citations": 1404,
+   "venueType": "journal",
+   "issn": [
+    "0098-5589",
+    "1939-3520",
+    "2326-3881"
+   ],
+   "sourceId": "S8351582",
+   "publisher": "IEEE Computer Society",
+   "rank": "Q1",
+   "rankBy": "SCImago SJR 2025",
+   "score": 1.568,
+   "scoreName": "SJR",
+   "tier": 7
+  },
+  "publishedAt": "2002-02-01T00:00:00Z",
+  "docId": 2871
+ },
+ {
+  "url": "https://ci.nii.ac.jp/ncid/BA4872830X",
+  "title": "Design and use of software architectures : adopting and evolving a product-line approach",
+  "metaDescription": "1. Software Architecture and Product Lines. I. THE DESIGNING OF SOFTWARE ARCHITECTURES. 2. Design of Software Architectures. 3. Software Architectural Design: Case Studies. 4. Functionality-Based Architectural Design. 5. Assessing Software Architectures. 6. Transformation of Software Architectures. II. SOFTWARE…",
+  "bodyText": "1. Software Architecture and Product Lines. I. THE DESIGNING OF SOFTWARE ARCHITECTURES. 2. Design of Software Architectures. 3. Software Architectural Design: Case Studies. 4. Functionality-Based Architectural Design. 5. Assessing Software Architectures. 6. Transformation of Software Architectures. II. SOFTWARE PRODUCT LINES. 7. Software Product Lines: An Introduction. 8. Software Product Lines: Case Studies. 9. Designing a Product-Line Architecture. 10. Developing Components: Traditional. 11. Developing Components: Object-Oriented Frameworks. 12. Family-Based System Development. 13. Evolving Product-Line Assets. 14. Organizing for Software Product Lines. 15. Industrial Experiences. References. Index.\nJan Bosch · Addison-Wesley eBooks",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:19Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Jan Bosch"
+   ],
+   "venue": "Addison-Wesley eBooks",
+   "citations": 1273,
+   "venueType": "ebook platform",
+   "sourceId": "S4306462774"
+  },
+  "publishedAt": "2000-01-01T00:00:00Z",
+  "docId": 2896
+ },
+ {
+  "url": "https://doi.org/10.3390/info11040193",
+  "title": "Machine Learning in Python: Main Developments and Technology Trends in Data Science, Machine Learning, and Artificial Intelligence",
+  "metaDescription": "Smarter applications are making better use of the insights gleaned from data, having an impact on every industry and research discipline. At the core of this revolution lies the tools and the methods that are driving it, from processing the massive piles of data generated each day to learning from and taking useful…",
+  "bodyText": "Smarter applications are making better use of the insights gleaned from data, having an impact on every industry and research discipline. At the core of this revolution lies the tools and the methods that are driving it, from processing the massive piles of data generated each day to learning from and taking useful action. Deep neural networks, along with advancements in classical machine learning and scalable general-purpose graphics processing unit (GPU) computing, have become critical components of artificial intelligence, enabling many of these astounding breakthroughs and lowering the barrier to adoption. Python continues to be the most preferred language for scientific computing, data science, and machine learning, boosting both performance and productivity by enabling the use of low-level libraries and clean high-level APIs. This survey offers insight into the field of machine learning with Python, taking a tour through important topics to identify some of the core hardware and software paradigms that have enabled it. We cover widely-used libraries and concepts, collected together for holistic comparison, with the goal of educating the reader and driving the field of Python machine learning forward.\nSebastian Raschka, Joshua M. Patterson, Corey J. Nolet · Information",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:19Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Sebastian Raschka",
+    "Joshua M. Patterson",
+    "Corey J. Nolet"
+   ],
+   "venue": "Information",
+   "citations": 1264,
+   "pdfUrl": "https://www.mdpi.com/2078-2489/11/4/193/pdf?version=1587379966",
+   "venueType": "journal",
+   "issn": [
+    "2078-2489"
+   ],
+   "sourceId": "S4210219776",
+   "publisher": "Multidisciplinary Digital Publishing Institute",
+   "rank": "Q2",
+   "rankBy": "SCImago SJR 2025",
+   "score": 0.805,
+   "scoreName": "SJR",
+   "tier": 5
+  },
+  "publishedAt": "2020-04-04T00:00:00Z",
+  "docId": 2898
+ },
+ {
+  "url": "https://doi.org/10.1145/3502719",
+  "title": "String Diagram Rewrite Theory I: Rewriting with Frobenius Structure",
+  "metaDescription": "String diagrams are a powerful and intuitive graphical syntax, originating in theoretical physics and later formalised in the context of symmetric monoidal categories. In recent years, they have found application in the modelling of various computational structures, in fields as diverse as Computer Science, Physics,…",
+  "bodyText": "String diagrams are a powerful and intuitive graphical syntax, originating in theoretical physics and later formalised in the context of symmetric monoidal categories. In recent years, they have found application in the modelling of various computational structures, in fields as diverse as Computer Science, Physics, Control Theory, Linguistics, and Biology. In several of these proposals, transformations of systems are modelled as rewrite rules of diagrams. These developments require a mathematical foundation for string diagram rewriting: whereas rewrite theory for terms is well-understood, the two-dimensional nature of string diagrams poses quite a few additional challenges. This work systematises and expands a series of recent conference papers, laying down such a foundation. As a first step, we focus on the case of rewrite systems for string diagrammatic theories that feature a Frobenius algebra. This common structure provides a more permissive notion of composition than the usual one available in monoidal categories, and has found many applications in areas such as concurrency, quantum theory, and electrical circuits. Notably, this structure provides an exact correspondence between the syntactic notion of string diagrams modulo Frobenius structure and the combinatorial structure of hypergraphs. Our work introduces a combinatorial interpretation of string diagram rewriting modulo Frobenius structures in terms of double-pushout hypergraph rewriting. We prove this interpretation to be sound and complete and we also show that the approach can be generalised to rewriting modulo multiple Frobenius structures. As a proof of concept, we show how to derive from these results a termination strategy for Interacting Bialgebras, an important rewrite theory in the study of quantum circuits and signal flow graphs.\nFilippo Bonchi, Fabio Gadducci, Aleks Kissinger, Paweł Sobociński, Fabio Zanasi · Journal of the ACM",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:25Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Filippo Bonchi",
+    "Fabio Gadducci",
+    "Aleks Kissinger",
+    "Paweł Sobociński",
+    "Fabio Zanasi"
+   ],
+   "venue": "Journal of the ACM",
+   "citations": 99,
+   "pdfUrl": "https://arxiv.org/pdf/2012.01847",
+   "venueType": "journal",
+   "issn": [
+    "0004-5411",
+    "1557-735X"
+   ],
+   "sourceId": "S118992489",
+   "publisher": "Association for Computing Machinery",
+   "rank": "Q1",
+   "rankBy": "SCImago SJR 2025",
+   "score": 1.372,
+   "scoreName": "SJR",
+   "tier": 7
+  },
+  "publishedAt": "2022-03-10T00:00:00Z",
+  "docId": 3379
+ },
+ {
+  "url": "https://doi.org/10.1145/371920.372071",
+  "title": "Item-based collaborative filtering recommendation algorithms",
+  "metaDescription": "Recommender systems apply knowledge discovery techniques to the problem of making personalized recommendations for information, products or services during a live i n teraction. These systems, especially the k-nearest neighborcollaborative ltering based ones, are achieving widespread success on the Web. The tremendous…",
+  "bodyText": "Recommender systems apply knowledge discovery techniques to the problem of making personalized recommendations for information, products or services during a live i n teraction. These systems, especially the k-nearest neighborcollaborative ltering based ones, are achieving widespread success on the Web. The tremendous growth in the amount o f a vailable information and the number of visitors to Web sites in recent y ears poses some key challenges for recommender systems. These are: producing high quality recommendations, performing many recommendations per second for millions of users and items and achieving high coverage in the face of data sparsity. In traditional collaborative ltering systems the amount o f work increases with the number of participants in the system. New recommender system technologies are needed that can quickly produce high quality recommendations, even for very large-scale problems. To address these issues we have explored item-based collaborative ltering techniques. Item-based techniques rst analyze the user-item matrix to identify relationships between dierent items, and then use these relationships to indirectly compute recommendations for users. In this paper we analyze dierent item-based recommendation generation algorithms. We l o o k i n to dierent t e c hniques for computing item-item similarities (e.g., item-item correlation vs. cosine similarities between item vectors) and dierent t e c hniques for obtaining recommendations from them (e.g., weighted sum vs. regression model). Finally, we e xperimentally evaluate our results and compare them to the basic k-nearest neighbor approach. Our experiments suggest that item-based algorithms provide dramatically better performance than user-based algorithms, while at the same time providing better quality than the best available userbased algorithms.\nBadrul M. Sarwar, George Karypis, Joseph A. Konstan, John Riedl · International World Wide Web Conference (WWW)",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:27Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Badrul M. Sarwar",
+    "George Karypis",
+    "Joseph A. Konstan",
+    "John Riedl"
+   ],
+   "venue": "International World Wide Web Conference (WWW)",
+   "citations": 11150,
+   "pdfUrl": "https://dl.acm.org/doi/pdf/10.1145/371920.372071",
+   "venueType": "conference",
+   "sourceId": "S7407088480",
+   "publisher": "Association for Computing Machinery",
+   "rank": "A*",
+   "rankBy": "CORE ICORE2026",
+   "tier": 8
+  },
+  "publishedAt": "2001-04-01T00:00:00Z",
+  "docId": 3410
+ },
+ {
+  "url": "https://doi.org/10.1080/00207543.2018.1533261",
+  "title": "Blockchain technology and its relationships to sustainable supply chain management",
+  "metaDescription": "Globalisation of supply chains makes their management and control more difficult. Blockchain technology, as a distributed digital ledger technology which ensures transparency, traceability, and security, is showing promise for easing some global supply chain management problems. In this paper, blockchain technology…",
+  "bodyText": "Globalisation of supply chains makes their management and control more difficult. Blockchain technology, as a distributed digital ledger technology which ensures transparency, traceability, and security, is showing promise for easing some global supply chain management problems. In this paper, blockchain technology and smart contracts are critically examined with potential application to supply chain management. Local and global government, community, and consumer pressures to meet sustainability goals prompt us to further investigate how blockchain can address and aid supply chain sustainability. Part of this critical examination is how blockchains, a potentially disruptive technology that is early in its evolution, can overcome many potential barriers. Four blockchain technology adoption barriers categories are introduced; inter-organisational, intra-organisational, technical, and external barriers. True blockchain-led transformation of business and supply chain is still in progress and in its early stages; we propose future research propositions and directions that can provide insights into overcoming barriers and adoption of blockchain technology for supply chain management.\nSara Saberi, Mahtab Kouhizadeh, Joseph Sarkis, Lejia Shen · International Journal of Production Research",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:27Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Sara Saberi",
+    "Mahtab Kouhizadeh",
+    "Joseph Sarkis",
+    "Lejia Shen"
+   ],
+   "venue": "International Journal of Production Research",
+   "citations": 6008,
+   "venueType": "journal",
+   "issn": [
+    "0020-7543",
+    "1366-588X"
+   ],
+   "sourceId": "S65690446",
+   "publisher": "Taylor & Francis",
+   "rank": "Q1",
+   "rankBy": "SCImago SJR 2025",
+   "score": 2.215,
+   "scoreName": "SJR",
+   "tier": 7
+  },
+  "publishedAt": "2018-10-17T00:00:00Z",
+  "docId": 3440
+ },
+ {
+  "url": "https://doi.org/10.1145/792550.792552",
+  "title": "A taxonomy of web search",
+  "metaDescription": "Classic IR (information retrieval) is inherently predicated on users searching for information, the so-called \"information need\". But the need behind a web search is often not informational -- it might be navigational (give me the url of the site I want to reach) or transactional (show me sites where I can perform a…",
+  "bodyText": "Classic IR (information retrieval) is inherently predicated on users searching for information, the so-called \"information need\". But the need behind a web search is often not informational -- it might be navigational (give me the url of the site I want to reach) or transactional (show me sites where I can perform a certain transaction, e.g. shop, download a file, or find a map). We explore this taxonomy of web searches and discuss how global search engines evolved to deal with web-specific needs.\nAndrei Broder · ACM SIGIR Forum",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:27Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Andrei Broder"
+   ],
+   "venue": "ACM SIGIR Forum",
+   "citations": 2603,
+   "venueType": "journal",
+   "issn": [
+    "0163-5840",
+    "1558-0229"
+   ],
+   "sourceId": "S6756005",
+   "publisher": "Association for Computing Machinery",
+   "rankBy": "SCImago SJR 2025"
+  },
+  "publishedAt": "2002-09-01T00:00:00Z",
+  "docId": 3566
+ },
+ {
+  "url": "https://doi.org/10.48550/arxiv.2502.13138",
+  "title": "AIDE: AI-Driven Exploration in the Space of Code",
+  "metaDescription": "Machine learning, the foundation of modern artificial intelligence, has driven innovations that have fundamentally transformed the world. Yet, behind advancements lies a complex and often tedious process requiring labor and compute intensive iteration and experimentation. Engineers and scientists developing machine…",
+  "bodyText": "Machine learning, the foundation of modern artificial intelligence, has driven innovations that have fundamentally transformed the world. Yet, behind advancements lies a complex and often tedious process requiring labor and compute intensive iteration and experimentation. Engineers and scientists developing machine learning models spend much of their time on trial-and-error tasks instead of conceptualizing innovative solutions or research hypotheses. To address this challenge, we introduce AI-Driven Exploration (AIDE), a machine learning engineering agent powered by large language models (LLMs). AIDE frames machine learning engineering as a code optimization problem, and formulates trial-and-error as a tree search in the space of potential solutions. By strategically reusing and refining promising solutions, AIDE effectively trades computational resources for enhanced performance, achieving state-of-the-art results on multiple machine learning engineering benchmarks, including our Kaggle evaluations, OpenAI MLE-Bench and METRs RE-Bench.\nZhengyao Jiang, Dominik Schmidt, D. Srikanth, Dixing Xu, Ian Kaplan, Deniss Jacenko, Yuxiang Wu · arXiv",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:29Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Zhengyao Jiang",
+    "Dominik Schmidt",
+    "D. Srikanth",
+    "Dixing Xu",
+    "Ian Kaplan",
+    "Deniss Jacenko",
+    "Yuxiang Wu"
+   ],
+   "venue": "arXiv",
+   "citations": 420,
+   "pdfUrl": "https://arxiv.org/pdf/2502.13138",
+   "venueType": "repository",
+   "issn": [
+    "2331-8422"
+   ],
+   "sourceId": "S4306400194",
+   "publisher": "arXiv"
+  },
+  "publishedAt": "2025-02-18T00:00:00Z",
+  "docId": 3738
+ },
+ {
+  "url": "https://arxiv.org/abs/2612.44011",
+  "title": "Science Intelligence Index: Measuring How AI Agents Discover, Test, and Improve Scientific Programs",
+  "metaDescription": "Can language model agents discover patterns through their own experiments and turn them into programs that work on unseen data, without human guidance during a run? The Science Intelligence Index (SII) compares ten agents on 124 scientific and engineering tasks across 39 fields. Agents can test programs on practice…",
+  "bodyText": "Can language model agents discover patterns through their own experiments and turn them into programs that work on unseen data, without human guidance during a run? The Science Intelligence Index (SII) compares ten agents on 124 scientific and engineering tasks across 39 fields. Agents can test programs on practice data for up to four hours. We independently scored 25,886 intermediate versions and 1,240 final submissions on sealed data. Across 360 ideas identified by comparing runs, the largest gap in adoption between the top and bottom three agents arose when the task gave no hint of the idea (48 percentage points). Even among ideas the agents tried, the top three implemented 80% in full and the bottom three 46%. Some useful patterns reflected how the data were made. Removing 17 tasks flagged for such patterns reduced the 20-point lead of GPT 6.3 Astra over Claude Opus 5.6 to a near tie. These results show how the design of an experiment and the way an agent implements its findings can matter even when two agents notice the same pattern.\nHejia Geng, Zesen Huang · arXiv",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:38Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Hejia Geng",
+    "Zesen Huang"
+   ],
+   "venue": "arXiv",
+   "pdfUrl": "https://arxiv.org/pdf/2612.44011"
+  },
+  "publishedAt": "2026-12-27T23:05:53Z",
+  "docId": 4062
+ },
+ {
+  "url": "https://arxiv.org/abs/2612.43788",
+  "title": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+  "metaDescription": "Reliable evaluation is central to self-improving agents. However, evaluation noise makes it difficult to distinguish genuine improvements from random fluctuations. Existing validation strategies often rely on predefined acceptance criteria or fixed evaluation budgets. Yet evaluation noise varies widely across models…",
+  "bodyText": "Reliable evaluation is central to self-improving agents. However, evaluation noise makes it difficult to distinguish genuine improvements from random fluctuations. Existing validation strategies often rely on predefined acceptance criteria or fixed evaluation budgets. Yet evaluation noise varies widely across models and benchmarks. Even within the same setting, some candidates require far more evaluation tasks than others to reach a reliable decision. Motivated by these observations, we propose Ruler-SI, a plug-in validation framework that adaptively allocates evaluation budgets based on observed score differences and evaluation noise. Ruler-SI rejects unpromising candidates early and uses a learned gate to stop comparisons when further evaluation is unlikely to change the decision, reserving more budget for closer comparisons. Across four optimizers, four benchmarks, and two backbone models, Ruler-SI reduces evaluation tokens by 35% while achieving test-set gains comparable to those of native validation. At matched budgets, it retains more of the potential performance gains, outperforming fixed-budget evaluation by 21 percentage points and prior statistical tests by at least 31 percentage points. The project page is available at https://zmli6.github.io/project/ruler-si/.\nZiming Li, Jiatan Huang, Xiaoguang Guo, Xiao-ming Wu, Zehong Wang, Yanfang Ye, Chuxu Zhang · arXiv",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:41Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Ziming Li",
+    "Jiatan Huang",
+    "Xiaoguang Guo",
+    "Xiao-ming Wu",
+    "Zehong Wang",
+    "Yanfang Ye",
+    "Chuxu Zhang"
+   ],
+   "venue": "arXiv",
+   "pdfUrl": "https://arxiv.org/pdf/2612.43788"
+  },
+  "publishedAt": "2026-12-27T16:53:04Z",
+  "docId": 4083
+ },
+ {
+  "url": "https://arxiv.org/abs/2612.43682",
+  "title": "You Can't Read My Mind: Non-interactive Secure Autoregressive LLM Inference",
+  "metaDescription": "Large Language Models (LLMs) excel at autoregressive generation but typically require server-side deployment, raising the risk of sensitive-data leakage. Fully Homomorphic Encryption (FHE) enables secure LLM inference directly over ciphertexts. However, autoregressive inference under FHE remains underexplored and…",
+  "bodyText": "Large Language Models (LLMs) excel at autoregressive generation but typically require server-side deployment, raising the risk of sensitive-data leakage. Fully Homomorphic Encryption (FHE) enables secure LLM inference directly over ciphertexts. However, autoregressive inference under FHE remains underexplored and faces challenges in both efficiency and generation quality. Token-by-token generation requires expensive vocabulary-wide operations, while approximate token selection over the vocabulary introduces semantic errors and unintended mixtures of token embeddings. These operations recur at every decoding step, making their computational costs and approximation errors a bottleneck to practical inference under FHE. To address these challenges, we propose TELEX, a non-interactive framework for secure autoregressive LLM inference. We introduce a novel inference flow: the server performs reasoning over ciphertexts, while a lightweight client model generates the answer locally using the returned reasoning latents. This design keeps vocabulary-dependent operations outside FHE evaluation. Fixed-length reasoning in encrypted latent space further reduces encrypted decoding from an average of 26.7 steps to 5 on GSM8K-Aug. To accelerate the decoding stage under FHE, we introduce a layout-compatible KV-cache decoding algorithm that efficiently reuses the prefill KV-cache without packing-format conversion. We implement TELEX as an end-to-end system that achieves near-lossless generation quality and substantial efficiency gains. TELEX achieves an $85.91\\times$ per-step decoding speedup compared to MOAI. On a single H200 GPU, we report an amortized time of 49.9 seconds per query for the decoding stage and an end-to-end time of 14.8 minutes per query. TELEX is the first open-source system to support end-to-end, non-interactive autoregressive LLM inference under FHE.\nJiahao Zhong, Xiangning Wang, Linru Zhang, Yongsen Zheng, Yujing Sun, Ziyao Liu, Huaxiong Wang, Kwok-Yan Lam · arXiv",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:50Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Jiahao Zhong",
+    "Xiangning Wang",
+    "Linru Zhang",
+    "Yongsen Zheng",
+    "Yujing Sun",
+    "Ziyao Liu",
+    "Huaxiong Wang",
+    "Kwok-Yan Lam"
+   ],
+   "venue": "arXiv",
+   "pdfUrl": "https://arxiv.org/pdf/2612.43682"
+  },
+  "publishedAt": "2026-12-27T15:18:11Z",
+  "docId": 4089
+ },
+ {
+  "url": "https://arxiv.org/abs/2612.43684",
+  "title": "Privacy-Preserving Adaptive-Regularized Federated Latent Factorization of Tensors for Large-Scale Dynamic Weighted Directed Networks",
+  "metaDescription": "Large-scale dynamic weighted directed networks (DWDNs) encode time-varying interactions in recommender systems, Web services, and online social networks. Latent factorization of tensors (LFT) represents a DWDN as a high-dimensional incomplete tensor and recovers its latent structure through low-rank factors.…",
+  "bodyText": "Large-scale dynamic weighted directed networks (DWDNs) encode time-varying interactions in recommender systems, Web services, and online social networks. Latent factorization of tensors (LFT) represents a DWDN as a high-dimensional incomplete tensor and recovers its latent structure through low-rank factors. Conventional LFT requires distributed interaction data to be collected centrally, which can expose private information. Federated learning (FL) provides an alternative by keeping raw data with their owners and coordinating only model updates. Federated LFT applies this paradigm by retaining local factors at clients while coordinating shared factors through a server. However, its uniform regularization coefficient does not account for differences in the amount of training data supporting individual factors. We therefore propose adaptive-regularized federated latent factorization of tensors (AR-FedLFT). AR-FedLFT retains the basic federated LFT architecture and replaces uniform regularization with bounded, data-density-aware penalties. Factors supported by fewer observations receive stronger regularization, while clipping prevents excessive shrinkage. In reported comparisons on Yelp, CDs, Network6a, and Network7a, AR-FedLFT obtains lower RMSE and MAE values than seven representative federated recommendation baselines on all four datasets. These results indicate that AR-FedLFT is a competitive, low-overhead approach to privacy-oriented representation learning in large-scale DWDNs.\nYaqian Zhan, Jialan He, Tianzhu Chen · arXiv",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:41Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Yaqian Zhan",
+    "Jialan He",
+    "Tianzhu Chen"
+   ],
+   "venue": "arXiv",
+   "pdfUrl": "https://arxiv.org/pdf/2612.43684"
+  },
+  "publishedAt": "2026-12-27T15:18:51Z",
+  "docId": 4306
+ },
+ {
+  "url": "https://arxiv.org/abs/2612.38304",
+  "title": "Overview of the NTCIR-19 R2C2 (RAG Responses: Confident and Correct?) Task",
+  "metaDescription": "This paper provides an overview of the NTCIR-19 R2C2 (RAG Responses: Confident and Correct) task, a new pilot task that evaluates the confidence scores of responses returned by RAG (Retrieval-Augmented Generation) systems. The task hosted two subtasks: PR (Passage Retrieval) and AC (Answering with Confidence). Eight…",
+  "bodyText": "This paper provides an overview of the NTCIR-19 R2C2 (RAG Responses: Confident and Correct) task, a new pilot task that evaluates the confidence scores of responses returned by RAG (Retrieval-Augmented Generation) systems. The task hosted two subtasks: PR (Passage Retrieval) and AC (Answering with Confidence). Eight teams participated in the task; the results represent efforts from seven countries.\nSijie Tao, Hanpei Fang, Atsuya Ishikawa, Nuo Chen, Ziliang Zhao, Yujia Zhou, Young-In Song, Tetsuya Sakai · arXiv",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:33:57Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Sijie Tao",
+    "Hanpei Fang",
+    "Atsuya Ishikawa",
+    "Nuo Chen",
+    "Ziliang Zhao",
+    "Yujia Zhou",
+    "Young-In Song",
+    "Tetsuya Sakai"
+   ],
+   "venue": "arXiv",
+   "pdfUrl": "https://arxiv.org/pdf/2612.38304"
+  },
+  "publishedAt": "2026-12-23T04:34:27Z",
+  "docId": 4766
+ },
+ {
+  "url": "https://arxiv.org/abs/2612.37184",
+  "title": "Fast Distributed $(Δ+1)$-Coloring with Near-Linear Total Communication",
+  "metaDescription": "Fast randomized algorithms for $(Δ+1)$-coloring in the CONGEST model send messages over essentially every edge, so on a graph with $m$ edges their total communication is $Ω(m)$, which can be $Θ(nΔ)$. We show that this is unnecessary. In the $KT_1$ variant of CONGEST with shared randomness, every $n$-vertex graph can…",
+  "bodyText": "Fast randomized algorithms for $(Δ+1)$-coloring in the CONGEST model send messages over essentially every edge, so on a graph with $m$ edges their total communication is $Ω(m)$, which can be $Θ(nΔ)$. We show that this is unnecessary. In the $KT_1$ variant of CONGEST with shared randomness, every $n$-vertex graph can be $(Δ+1)$-colored with high probability using $\\widetilde{O}(n)$ bits in total. The algorithm runs in $O(\\log^* n)$ rounds when $Δ\\ge\\log^{2+δ}n$ for a constant $δ>0$, and in $O(\\log^3\\log n)$ rounds otherwise, matching the algorithms of Halldorsson, Nolin, and Tonoyan, which communicate on all edges. This strengthens the answer, implicit in the distributed palette sparsification of Flin et al., to the coloring question of Pai, Pandurangan, Pemmaraju, and Robinson in the shared-randomness setting. Our contribution is the range $Δ\\ge C_\\star\\log^5 n$ for a sufficiently large constant $C_\\star$, where the graph can have $Θ(n^2)$ edges; for smaller $Δ$ the graph has $\\widetilde{O}(n)$ edges and existing algorithms already transmit $\\widetilde{O}(n)$ bits. For large $Δ$, we compute an almost-clique decomposition with $O(n\\log n)$ messages, let each cluster leader learn its full membership list and install two-hop routes through distinct relays, and restrict every color trial to edges on which color lists sampled with shared randomness intersect. Unlike distributed palette sparsification, our algorithm also communicates outside the sparsified graph, while keeping the total communication near-linear.\nMagnús M. Halldórsson, Amirhossein Janfaza · arXiv",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:34:04Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Magnús M. Halldórsson",
+    "Amirhossein Janfaza"
+   ],
+   "venue": "arXiv",
+   "pdfUrl": "https://arxiv.org/pdf/2612.37184"
+  },
+  "publishedAt": "2026-12-22T14:38:31Z",
+  "docId": 5091
+ },
+ {
+  "url": "https://arxiv.org/abs/2612.37091",
+  "title": "Dedicated Results Without Dedicated GPUs: Whole-GPU Sharing with Dresha",
+  "metaDescription": "The rise of large language models (LLMs) has made GPUs scarce. Two classes of workloads compete for them. Resident workloads include LLM inference and training, and burst tests include kernel tuning and smoke tests. Burst tests require accurate timing, correct results and fault isolation, so each test runs alone on a…",
+  "bodyText": "The rise of large language models (LLMs) has made GPUs scarce. Two classes of workloads compete for them. Resident workloads include LLM inference and training, and burst tests include kernel tuning and smoke tests. Burst tests require accurate timing, correct results and fault isolation, so each test runs alone on a dedicated GPU. Tests must also start promptly, so teams reserve many GPUs, which remain mostly idle. To avoid this waste, tests could share GPUs with each other and with resident workloads, and even harvest their idle bubbles and unused memory. However, existing sharing mechanisms distort test results or severely slow down resident workloads. We present Dresha, a GPU-sharing layer between applications and the GPU driver that modifies neither. With stream-boundary switching, Dresha hands over the whole GPU between kernels or in idle bubbles without losing state, providing millisecond-scale exclusive windows with dedicated-GPU performance. An elastic isolation domain confines each test's faults to a private context and virtualizes reserved memory for on-demand, in-place reassignment. Finally, an SLO-aware co-scheduler budgets every window against each workload's target, keeping services within their SLOs. In our evaluation, test timings stay within 1% of dedicated GPUs at the median and resident workloads meet their targets.\nYicheng Xing, Dahu Feng, Luping Shi, Rong Zhao · arXiv",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:34:04Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Yicheng Xing",
+    "Dahu Feng",
+    "Luping Shi",
+    "Rong Zhao"
+   ],
+   "venue": "arXiv",
+   "pdfUrl": "https://arxiv.org/pdf/2612.37091"
+  },
+  "publishedAt": "2026-12-22T13:55:54Z",
+  "docId": 5094
+ },
+ {
+  "url": "https://arxiv.org/abs/2612.29906",
+  "title": "The Hub Is Not a Neutral Relay: What Commercial Matter Ecosystems Do With Administrative Authority",
+  "metaDescription": "Matter places every hub a user pairs inside the device's trust boundary: the hub holds fabric credentials and issues authenticated commands, so for a lock it can open a door. Certification tests conformance; it does not ask whether a hub should hold that power, and nothing requires a hub to give it up. We ask what…",
+  "bodyText": "Matter places every hub a user pairs inside the device's trust boundary: the hub holds fabric credentials and issues authenticated commands, so for a lock it can open a door. Certification tests conformance; it does not ask whether a hub should hold that power, and nothing requires a hub to give it up. We ask what commercial ecosystems do with that authority, and whether a device can keep full interoperability with the hub outside its trust boundary, at a cost acceptable on constrained silicon. The specification's interfaces answer only half of the first. A controller can read who its co-administrators are, but not what they may do: the device withholds their privilege and authentication mode. Reading the device's own storage instead, we measure two ecosystems, which differ in whether a removal is delivered at all. One defers it and applies it about forty seconds after the device is reachable again. The other holds two fabrics under separate certificate roots, only one of which its application ever names. Removed while the device was unreachable, once through each of its two removal options, it revoked neither fabric; both were still present when we last looked, at 71.8 hours. Removed while reachable, it revoked the named fabric and kept the unnamed one in all four trials. In the two trials we checked, the unnamed fabric still held full administrative privilege, though we never saw it used. Either way, the application reported the device removed. Authority also survives a complete change of Thread network, relayed by a border router belonging to a different administrator, so network isolation does not reduce privilege. We give the device a control path alongside the standard clusters rather than replacing them; a hub can delay commands on it but not forge them. It costs 20,212 bytes of flash and 3,584 bytes of RAM on an nRF52840 already 79.8% full, and about 40 ms per command.\nKevin Desai · arXiv",
+  "outlinks": [],
+  "crawledAt": "2026-12-29T07:34:08Z",
+  "language": "en",
+  "info": {
+   "kind": "paper",
+   "authors": [
+    "Kevin Desai"
+   ],
+   "venue": "arXiv",
+   "pdfUrl": "https://arxiv.org/pdf/2612.29906"
+  },
+  "publishedAt": "2026-12-17T01:48:34Z",
+  "docId": 5228
+ }
+]

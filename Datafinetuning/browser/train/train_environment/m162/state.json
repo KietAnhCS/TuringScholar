@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m162",
+  "current_time": "2027-03-29T07:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Python tutorial for beginners",
+    "url": "https://docs.example/python/tutorial"
+   }
+  ],
+  "active_tab": 0
+ }
+}

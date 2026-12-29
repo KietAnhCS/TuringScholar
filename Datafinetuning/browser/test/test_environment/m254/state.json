@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m254",
+  "current_time": "2027-07-06T04:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Google Maps",
+    "url": "https://www.google.com/maps"
+   }
+  ],
+  "active_tab": 0
+ }
+}

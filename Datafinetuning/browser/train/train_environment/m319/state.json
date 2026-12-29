@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m319",
+  "current_time": "2026-07-13T08:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Phòng khám Đa khoa Bình An",
+    "url": "https://phongkham.example/"
+   }
+  ],
+  "active_tab": 0
+ }
+}

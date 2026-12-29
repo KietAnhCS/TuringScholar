@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m356",
+  "current_time": "2027-02-04T21:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Cách nấu bún bò Huế",
+    "url": "https://nauan.example/bun-bo-hue"
+   }
+  ],
+  "active_tab": 0
+ }
+}

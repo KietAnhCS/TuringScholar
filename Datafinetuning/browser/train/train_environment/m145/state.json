@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m145",
+  "current_time": "2027-12-23T07:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Việc làm thêm cho sinh viên",
+    "url": "https://vieclam.example/lam-them"
+   }
+  ],
+  "active_tab": 0
+ }
+}

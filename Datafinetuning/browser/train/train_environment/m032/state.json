@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m032",
+  "current_time": "2026-10-04T11:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Getting started with Rust",
+    "url": "https://docs.example/rust/getting-started"
+   }
+  ],
+  "active_tab": 0
+ }
+}

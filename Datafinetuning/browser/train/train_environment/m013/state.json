@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m013",
+  "current_time": "2026-09-16T12:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Uống nước thế nào cho đúng",
+    "url": "https://songkhoe.example/uong-nuoc"
+   }
+  ],
+  "active_tab": 0
+ }
+}

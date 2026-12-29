@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m316",
+  "current_time": "2026-09-06T02:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Thông tin tuyển sinh lớp 10",
+    "url": "https://thpt.example/tuyen-sinh"
+   }
+  ],
+  "active_tab": 0
+ }
+}

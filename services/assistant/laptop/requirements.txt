@@ -1,0 +1,14 @@
+# First: pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu126
+transformers==5.17.0
+peft==0.21.2
+accelerate
+bitsandbytes
+sherpa-onnx==2.0.1
+underthesea==8.3.0
+soundfile==0.12.1
+huggingface_hub
+pyyaml
+tzdata
+httpx
+vieneu==3.9.1
+psutil

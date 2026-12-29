@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m103",
+  "current_time": "2026-10-26T21:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Diễn đàn sửa máy tính",
+    "url": "https://diendan.example/sua-may"
+   }
+  ],
+  "active_tab": 0
+ }
+}

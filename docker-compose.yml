@@ -1,0 +1,28 @@
+# Chay:  start.bat   (hoac: docker compose up -d --build)
+# Tat:   stop.bat    (hoac: docker compose down)
+name: vnsearch-rs
+
+services:
+  backend:
+    build: ./services/search
+    ports:
+      - "127.0.0.1:8080:8080" # API tim kiem, chi may nay
+    volumes:
+      - ./services/search/data:/app/data
+    environment:
+      # ml/semantic/serve.py chay tren may that, khong nam trong container.
+      APP_SEMANTIC_URL: http://host.docker.internal:8091
+      # Qwen cua tro ly: doi cau tim sang tu khoa tieng Anh va loc bai dung chu de (laptop/judge.py).
+      APP_JUDGE_URL: http://host.docker.internal:8094
+      # Bài báo khoa học do scholar.bat thu thập.
+      APP_CRAWLER_DATA_PATH: data/scholar/documents.json
+      APP_INDEX_PATH: data/scholar/index.json
+      APP_VECTORS_PATH: data/scholar/vectors-bge-m3.json
+      APP_PASSAGE_VECTORS_PATH: data/scholar/passages-bge-m3.json
+      # Câu hỏi tiếng Việt với bài tiếng Anh giống nhau ít hơn hai bài tiếng Việt.
+      APP_SEMANTIC_MIN_SIMILARITY: "0.47"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/localhost/8080'"]
+      interval: 5s
+      timeout: 3s
+      retries: 40

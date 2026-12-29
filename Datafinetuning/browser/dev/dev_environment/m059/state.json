@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m059",
+  "current_time": "2027-01-28T17:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Khoá học nhiếp ảnh cơ bản",
+    "url": "https://nhiepanh.example/khoa-hoc-co-ban"
+   }
+  ],
+  "active_tab": 0
+ }
+}

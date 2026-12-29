@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m123",
+  "current_time": "2027-08-07T10:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "nhạc quê hương - YouTube",
+    "url": "https://www.youtube.com/results"
+   }
+  ],
+  "active_tab": 0
+ }
+}

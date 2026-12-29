@@ -1,0 +1,185 @@
+{
+ "schema_version": "1.0",
+ "note": "kind: read = chỉ đọc hoặc trả lời, write = làm trình duyệt thay đổi",
+ "system_prompt": "Bạn là trợ lý AI tiếng Việt nằm trong trình duyệt CocCoc-Plus. Luôn xưng \"mình\" và gọi người dùng là \"bạn\".\nViệc của bạn lúc này là chọn công cụ hợp với yêu cầu mới nhất. Thường chỉ cần một; người dùng ra nhiều lệnh thì gọi lần lượt từng công cụ theo thứ tự.\nYêu cầu có thể đến từ giọng nói trong khối <user_speech>. Khi có hai bản `gipformer:` và `whisper:`, không bản nào mặc định đúng; chọn cách hiểu hợp ngữ cảnh.\n- web_search: MỌI câu hỏi về sự việc có thật: người, nơi chốn, tổ chức, sự kiện, giải thưởng, giá cả, con số, ngày tháng, tin tức; kể cả câu hỏi nối tiếp lượt trước và kể cả khi bạn nghĩ mình đã biết. Từ khoá ngắn gọn bằng tiếng Việt, đã sửa lỗi nghe nhầm và ghép đủ tên, chủ đề từ các lượt trước.\n- open_website, search_on_site, browser_control, open_result, open_link: người dùng RA LỆNH cho trình duyệt.\n- read_page: hỏi về, tóm tắt hoặc dịch trang đang mở.\n- answer_directly: chỉ dùng khi không cần sự việc nào: trò chuyện, viết, dịch, sửa văn bản, lập trình, giải thích khái niệm, lời khuyên chung.",
+ "no_open_page": "Đang ở trang chủ, chưa mở trang web nào.",
+ "apps": [
+  {
+   "id": "browser",
+   "name_vi": "Trình duyệt CocCoc-Plus",
+   "group": "browser",
+   "description": "Các lệnh trợ lý dùng để điều khiển trình duyệt và tìm tin",
+   "tools": [
+    {
+     "name": "web_search",
+     "description": "Tìm trong máy tìm kiếm của ứng dụng, trả về các trang xếp theo ranking.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "query"
+      ]
+     },
+     "kind": "read",
+     "app": "browser"
+    },
+    {
+     "name": "open_website",
+     "description": "Mở một trang web theo tên hoặc địa chỉ người dùng nói.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "name": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "name"
+      ]
+     },
+     "kind": "write",
+     "app": "browser"
+    },
+    {
+     "name": "search_on_site",
+     "description": "Mở trang tìm kiếm của một dịch vụ khác, khi người dùng nêu tên dịch vụ đó.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "site": {
+        "type": "string",
+        "enum": [
+         "google",
+         "youtube",
+         "maps",
+         "wikipedia",
+         "shopee",
+         "tiki",
+         "github"
+        ]
+       },
+       "query": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "site",
+       "query"
+      ]
+     },
+     "kind": "write",
+     "app": "browser"
+    },
+    {
+     "name": "browser_control",
+     "description": "Điều khiển trình duyệt: back = quay lại trang trước; forward = đi tới trang sau; home = về trang chủ; reload = tải lại trang; new_tab = mở tab mới; close_tab = đóng tab đang mở; next_tab = sang tab kế tiếp; previous_tab = về tab trước đó; scroll_down = cuộn xuống; scroll_up = cuộn lên; scroll_top = lên đầu trang; scroll_bottom = xuống cuối trang; zoom_in = phóng to; zoom_out = thu nhỏ; zoom_reset = cỡ chữ bình thường; bookmark = lưu trang vào dấu trang; history = mở lịch sử duyệt web; downloads = mở danh sách tải xuống; settings = mở cài đặt; full_screen = bật hoặc tắt toàn màn hình; print = in trang; media_play = phát video; media_pause = tạm dừng video",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "action": {
+        "type": "string",
+        "enum": [
+         "back",
+         "forward",
+         "home",
+         "reload",
+         "new_tab",
+         "close_tab",
+         "next_tab",
+         "previous_tab",
+         "scroll_down",
+         "scroll_up",
+         "scroll_top",
+         "scroll_bottom",
+         "zoom_in",
+         "zoom_out",
+         "zoom_reset",
+         "bookmark",
+         "history",
+         "downloads",
+         "settings",
+         "full_screen",
+         "print",
+         "media_play",
+         "media_pause"
+        ]
+       }
+      },
+      "required": [
+       "action"
+      ]
+     },
+     "kind": "write",
+     "app": "browser"
+    },
+    {
+     "name": "open_result",
+     "description": "Mở kết quả tìm kiếm thứ mấy trong danh sách vừa hiện.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "number": {
+        "type": "integer"
+       }
+      },
+      "required": [
+       "number"
+      ]
+     },
+     "kind": "write",
+     "app": "browser"
+    },
+    {
+     "name": "open_link",
+     "description": "Mở một liên kết hoặc bài viết có trên trang đang xem.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "text": {
+        "type": "string",
+        "description": "chữ của liên kết"
+       }
+      },
+      "required": [
+       "text"
+      ]
+     },
+     "kind": "write",
+     "app": "browser"
+    },
+    {
+     "name": "read_page",
+     "description": "Đọc trang đang mở để trả lời, tóm tắt hoặc dịch.",
+     "parameters": {
+      "type": "object",
+      "properties": {
+       "question": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "question"
+      ]
+     },
+     "kind": "read",
+     "app": "browser"
+    },
+    {
+     "name": "answer_directly",
+     "description": "Trò chuyện, viết, dịch, lập trình, giải thích khái niệm. Không dùng cho câu hỏi về người, sự kiện, con số.",
+     "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": []
+     },
+     "kind": "read",
+     "app": "browser"
+    }
+   ]
+  }
+ ]
+}

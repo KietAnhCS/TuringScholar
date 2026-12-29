@@ -1,0 +1,3 @@
+{"id": "m092", "tool_calls": [{"name": "browser_control", "arguments": {"action": "back"}}]}
+{"id": "m416", "tool_calls": [{"name": "web_search", "arguments": {"query": "giá vàng"}}]}
+{"id": "m421", "tool_calls": [{"name": "answer_directly", "arguments": {}}]}

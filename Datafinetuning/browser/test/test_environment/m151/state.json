@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m151",
+  "current_time": "2027-01-09T11:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Đặt vé xe khách",
+    "url": "https://vexe.example/dat-ve"
+   }
+  ],
+  "active_tab": 0
+ }
+}

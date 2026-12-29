@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m443",
+  "current_time": "2027-04-21T10:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Truyện cổ tích đọc trực tuyến",
+    "url": "https://thuvien.example/truyen-co-tich"
+   }
+  ],
+  "active_tab": 0
+ }
+}

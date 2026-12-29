@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m171",
+  "current_time": "2027-07-13T20:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Nhà sách trực tuyến Ánh Trăng",
+    "url": "https://nhasach.example/"
+   }
+  ],
+  "active_tab": 0
+ }
+}

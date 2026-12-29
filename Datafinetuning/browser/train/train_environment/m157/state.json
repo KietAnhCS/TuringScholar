@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m157",
+  "current_time": "2027-05-04T05:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Hướng dẫn mở thẻ ngân hàng",
+    "url": "https://nganhang.example/mo-the"
+   }
+  ],
+  "active_tab": 0
+ }
+}

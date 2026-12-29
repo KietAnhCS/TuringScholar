@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m446",
+  "current_time": "2026-11-01T00:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "So sánh điện thoại tầm trung",
+    "url": "https://dienthoai.example/so-sanh"
+   }
+  ],
+  "active_tab": 0
+ }
+}

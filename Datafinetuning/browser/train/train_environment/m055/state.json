@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m055",
+  "current_time": "2027-12-18T14:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Trang nhất - Báo điện tử",
+    "url": "https://baodientu.example/"
+   }
+  ],
+  "active_tab": 0
+ }
+}

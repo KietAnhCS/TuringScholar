@@ -1,0 +1,42 @@
+{
+  "identifier": "chrome",
+  "description": "Chỉ vỏ giao diện (webview chrome-*). KHÔNG thêm \"windows\" và KHÔNG thêm mẫu khớp tab-*.",
+  "webviews": [
+    "chrome-*"
+  ],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-browser-list-tabs",
+    "allow-browser-new-tab",
+    "allow-browser-close-tab",
+    "allow-browser-switch-tab",
+    "allow-browser-navigate",
+    "allow-browser-reload",
+    "allow-browser-print",
+    "allow-browser-set-zoom",
+    "allow-browser-find-in-page",
+    "allow-browser-stop-find-in-page",
+    "allow-browser-read-page",
+    "allow-browser-page-action",
+    "allow-browser-set-panel-width",
+    "allow-browser-set-overlay",
+    "allow-downloads-list",
+    "allow-downloads-pause",
+    "allow-downloads-resume",
+    "allow-downloads-cancel",
+    "allow-downloads-open",
+    "allow-downloads-show-in-folder",
+    "allow-downloads-remove",
+    "allow-downloads-clear-finished",
+    "allow-downloads-default-directory",
+    "allow-win-minimize",
+    "allow-win-close",
+    "allow-win-toggle-full-screen",
+    "allow-win-drag-start",
+    "allow-win-drag-end",
+    "allow-win-new-window",
+    "allow-win-is-maximized",
+    "allow-win-toggle-maximize"
+  ]
+}

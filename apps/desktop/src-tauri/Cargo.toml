@@ -1,0 +1,28 @@
+[package]
+name = "vnsearch-browser"
+version = "1.0.0"
+edition = "2024"
+
+[lib]
+name = "vnsearch_browser_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["unstable"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Mở tệp đã tải / hiện trong thư mục (downloads.rs)
+open = "5"
+
+[target.'cfg(windows)'.dependencies]
+# Phải trùng phiên bản mà wry dùng: find-in-page, phím tắt, tải xuống.
+webview2-com = "0.39"
+windows-core = "0.62"
+
+[profile.release]
+strip = true
+lto = true
+codegen-units = 1

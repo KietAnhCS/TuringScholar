@@ -1,0 +1,42 @@
+# Build
+services/search/target/
+target/
+apps/desktop/node_modules/
+node_modules/
+apps/desktop/dist/
+*.tsbuildinfo
+
+# Kho bai va chi muc: sinh lai bang scholar.bat
+services/search/data/
+
+# Mo hinh
+services/assistant/weights/
+services/assistant/outputs/
+
+# IDE / OS
+.idea/
+.vscode/
+.claude/settings.local.json
+.DS_Store
+Thumbs.db
+
+# Python cache
+.pytest_cache/
+__pycache__/
+
+# Bi mat
+.env
+.env.*
+
+# File trung gian khi build LaTeX
+docs/*.aux
+docs/*.log
+docs/*.toc
+docs/*.out
+
+backups/
+*.bak
+
+# Competition data must not be shared; only the self-made samples belong here
+/Datafinetuning/*
+!/Datafinetuning/browser/

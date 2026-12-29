@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m168",
+  "current_time": "2026-09-04T15:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Hướng dẫn kê khai thuế cá nhân",
+    "url": "https://thue.example/ke-khai"
+   }
+  ],
+  "active_tab": 0
+ }
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-browser-find-in-page"
+description = "Enables the browser_find_in_page command without any pre-configured scope."
+commands.allow = ["browser_find_in_page"]
+
+[[permission]]
+identifier = "deny-browser-find-in-page"
+description = "Denies the browser_find_in_page command without any pre-configured scope."
+commands.deny = ["browser_find_in_page"]

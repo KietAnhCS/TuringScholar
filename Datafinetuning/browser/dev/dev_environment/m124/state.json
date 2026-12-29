@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m124",
+  "current_time": "2027-05-20T12:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Cho thuê phòng trọ gần trường",
+    "url": "https://phongtro.example/cho-thue"
+   }
+  ],
+  "active_tab": 0
+ }
+}

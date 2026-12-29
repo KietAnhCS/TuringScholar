@@ -1,0 +1,4 @@
+VietnameseTokenizer(MaxWeightDP, maxSyllables=4, dict=49793 (40390 tu ghep), stopwords=91)
+máy_tính may_tinh 0;xách_tay xach_tay 1;giá gia 2;rẻ re 3;đánh_giá danh_gia 4;mẫu mau 5;máy_tính may_tinh 6;xách_tay xach_tay 7;máy_tính may_tinh 8;xách_tay xach_tay 9;cấu_hình cau_hinh 10;mạnh manh 11;phù_hợp phu_hop 12;sinh_viên sinh_vien 13;dân dan 14;văn_phòng van_phong 15;
+công_thức cong_thuc 0;nấu_ăn nau_an 1;ngon ngon 2;hướng_dẫn huong_dan 3;nấu_ăn nau_an 4;hướng_dẫn huong_dan 5;nấu_ăn nau_an 6;ngon ngon 7;ngày ngay 8;gia_đình gia_dinh 9;đơn_giản don_gian 10;dễ de 11;làm lam 12;
+tin_tức tin_tuc 0;công_nghệ cong_nghe 1;mới moi 2;nhất nhat 3;cập_nhật cap_nhat 4;công_nghệ cong_nghe 5;công_nghệ cong_nghe 6;trí_tuệ_nhân_tạo tri_tue_nhan_tao 7;phát_triển phat_trien 8;nhanh_chóng nhanh_chong 9;năm nam 10;nay nay 11;

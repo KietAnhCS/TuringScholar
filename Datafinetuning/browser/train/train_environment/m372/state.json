@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m372",
+  "current_time": "2027-02-22T00:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "How to brew coffee at home",
+    "url": "https://coffee.example/brew"
+   }
+  ],
+  "active_tab": 0
+ }
+}

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-browser-print"
+description = "Enables the browser_print command without any pre-configured scope."
+commands.allow = ["browser_print"]
+
+[[permission]]
+identifier = "deny-browser-print"
+description = "Denies the browser_print command without any pre-configured scope."
+commands.deny = ["browser_print"]

@@ -1,0 +1,44 @@
+# The only door of the image. Without the key nobody reaches the search engine or the GPU.
+# SITE=ai.example.com makes Caddy get an HTTPS certificate itself (ports 80 and 443 open, DNS record set). Without it, it
+# speaks plain HTTP on port 8000, for a provider or a proxy that adds HTTPS in front.
+{
+	admin off
+}
+
+{$SITE::8000} {
+	request_body {
+		max_size 3MB
+	}
+
+	# Only the shell of the desktop browser may call this from a page.
+	@shell header_regexp origin Origin ^(http://tauri\.localhost|tauri://localhost|http://localhost:5173)$
+	@preflight method OPTIONS
+	handle @preflight {
+		header @shell {
+			Access-Control-Allow-Origin {re.origin.1}
+			Access-Control-Allow-Headers "Content-Type, X-Assistant-Key"
+			Access-Control-Allow-Methods "GET, POST"
+			Access-Control-Max-Age 600
+			Vary Origin
+		}
+		respond 204
+	}
+
+	@stranger not header X-Assistant-Key {$ASSISTANT_KEY}
+	handle @stranger {
+		header @shell Access-Control-Allow-Origin {re.origin.1}
+		respond "The key is missing or wrong." 403
+	}
+
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8080
+	}
+	@assistant path /chat /chat/stream /voices
+	handle @assistant {
+		reverse_proxy 127.0.0.1:8090 {
+			header_up -X-Assistant-Key
+			flush_interval -1
+		}
+	}
+	respond 404
+}

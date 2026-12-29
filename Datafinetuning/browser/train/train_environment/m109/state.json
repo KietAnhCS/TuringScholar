@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m109",
+  "current_time": "2027-06-07T05:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Đánh giá xe máy điện đi trong phố",
+    "url": "https://xeco.example/xe-may-dien"
+   }
+  ],
+  "active_tab": 0
+ }
+}

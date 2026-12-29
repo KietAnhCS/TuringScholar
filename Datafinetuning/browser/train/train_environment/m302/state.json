@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m302",
+  "current_time": "2027-12-09T13:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Tin trong ngày - Báo Sông Hồng",
+    "url": "https://baosonghong.example/"
+   }
+  ],
+  "active_tab": 0
+ }
+}

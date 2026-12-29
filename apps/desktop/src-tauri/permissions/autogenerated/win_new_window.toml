@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-win-new-window"
+description = "Enables the win_new_window command without any pre-configured scope."
+commands.allow = ["win_new_window"]
+
+[[permission]]
+identifier = "deny-win-new-window"
+description = "Denies the win_new_window command without any pre-configured scope."
+commands.deny = ["win_new_window"]

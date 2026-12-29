@@ -1,0 +1,15 @@
+{
+ "_meta": {
+  "question_id": "m323",
+  "current_time": "2027-08-24T04:00:00"
+ },
+ "browser": {
+  "tabs": [
+   {
+    "title": "Khách sạn view biển Nha Trang",
+    "url": "https://khachsan.example/nha-trang"
+   }
+  ],
+  "active_tab": 0
+ }
+}

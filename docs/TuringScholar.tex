@@ -1,0 +1,1980 @@
+% TuringScholar -- tài liệu dự án. Build: xelatex TuringScholar.tex (chạy 3 lần).
+\documentclass[11pt,a4paper]{report}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor}
+\usepackage{booktabs,longtable,array,tabularx,xurl}
+\usepackage{enumitem}
+\usepackage{fancyvrb,float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,shapes.geometric,backgrounds}
+\usepackage{algorithm,algpseudocode}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[unicode,hidelinks]{hyperref}
+
+\definecolor{chinh}{HTML}{1F6F5C}
+\titleformat{\chapter}[display]{\normalfont\bfseries\color{chinh}}{\Large Chương \thechapter}{4pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{-10pt}{22pt}
+\titleformat{\section}{\normalfont\Large\bfseries\color{chinh}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.8em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{0.8em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\fancyhead[L]{\small TuringScholar}
+\fancyhead[R]{\small\thepage}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=1.6em}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\tablename}{Bảng}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\arraystretch}{1.18}
+\floatname{algorithm}{Thuật toán}
+\newtheorem{dinhnghia}{Định nghĩa}[chapter]
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\ma}[1]{\texttt{\small #1}}
+\tikzset{
+  o/.style={draw, rounded corners=3pt, align=center, font=\small, inner sep=5pt, minimum height=8mm},
+  t/.style={-{Stealth[length=2.2mm]}, thick},
+  nhan/.style={font=\scriptsize, align=center}
+}
+% Tham số của bước lọc theo chủ đề, đọc từ mã.
+\newcommand{\pool}{40}
+\newcommand{\judgetimeout}{6}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[chinh] (current page.north west) rectangle ([yshift=-11cm]current page.north east);
+  \node[anchor=north west, text=white, align=left] at ([xshift=2.4cm,yshift=-3.6cm]current page.north west)
+    {{\fontsize{42}{48}\selectfont\bfseries TuringScholar}\\[10pt]
+     {\Large Tìm bài báo khoa học và hội nghị,}\\[3pt]{\Large kèm trợ lý chạy trên máy}};
+  \node[anchor=north west, align=left] at ([xshift=2.4cm,yshift=-13cm]current page.north west)
+    {{\large\bfseries Tài liệu thiết kế}\\[8pt] Kiến trúc hệ thống, dữ liệu, crawler, khai phá dữ liệu,\\
+     máy tìm kiếm, kiến trúc AI, harness, ứng dụng\\[50pt] Ngày 29 tháng 12 năm 2026};
+\end{tikzpicture}
+\end{titlepage}
+
+\tableofcontents
+
+% =========================================================================
+\chapter{Giới thiệu}
+
+TuringScholar là ứng dụng trên máy tính Windows để tìm bài báo khoa học theo kiểu Google Scholar và tra hội nghị,
+tạp chí. Kèm theo là một trợ lý nhận câu hỏi bằng chữ hoặc giọng nói tiếng Việt. Các mô hình đều chạy trên máy,
+không gửi câu hỏi tới dịch vụ AI nào bên ngoài.
+
+Kho bài tập trung vào công nghệ thông tin, xây dựng kết hợp trí tuệ nhân tạo (AI), và AI ứng dụng cho ngành khác.
+
+\section{Người dùng làm được gì}
+\begin{itemize}
+  \item Tìm bài báo; lọc theo năm, hạng (A*, A, B, Q1--Q3), có PDF; xếp theo hạng, độ liên quan, số trích dẫn hoặc ngày.
+  \item Đọc kết quả 10 bài một trang, mở thẳng PDF, lưu bài, chép trích dẫn, chép bảng kết quả để dán vào Excel.
+  \item Xem hội nghị nhóm đang theo dõi, sắp theo hạn nộp bài.
+  \item Tra hạng một tạp chí hoặc hội nghị.
+  \item Hỏi trợ lý: yêu cầu tìm bài, hỏi nội dung nghiên cứu, hỏi hạn nộp bài, hoặc ra lệnh cho trình duyệt.
+\end{itemize}
+
+\section{Dự án không làm gì}
+\begin{itemize}
+  \item Không lấy dữ liệu từ Google Scholar, IEEE Xplore hay Scopus: các nơi này không cho thu thập tự động hoặc cần
+        khoá riêng. Dữ liệu đến từ nguồn mở (Chương~\ref{ch:crawler}).
+  \item Không thu thập tin tức. Kho chỉ có bài báo khoa học.
+  \item Không lưu toàn văn bài báo: kho giữ tiêu đề, tóm tắt, tác giả, nơi đăng và đường dẫn.
+\end{itemize}
+
+\section{Cách đọc tài liệu}
+Chương~\ref{ch:hethong} cho cái nhìn toàn hệ thống. Chương~\ref{ch:dulieu}--\ref{ch:khaipha} nói về dữ liệu: lưu
+thế nào, lấy ở đâu, xử lý ra sao. Chương~\ref{ch:timkiem} là máy tìm kiếm. Chương~\ref{ch:ai} và~\ref{ch:harness}
+là phần AI: mô hình nào, và lớp mã bao quanh mô hình để nó trả lời đúng, không bịa. Các chương sau về ứng dụng,
+huấn luyện, cài đặt và kiểm thử.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+Từ hay gặp & Nghĩa là gì \\
+\midrule
+Crawler & Chương trình tự tải dữ liệu từ các nguồn trên mạng \\
+Chỉ mục ngược & Bảng ghi sẵn, với mỗi từ, những bài nào chứa từ đó \\
+BM25F & Công thức chấm điểm theo từ khoá, coi trọng tiêu đề hơn thân bài \\
+Embedding, vector & Đổi câu chữ thành dãy số; câu gần nghĩa thì dãy số gần nhau \\
+Token & Mảnh chữ mà mô hình ngôn ngữ đọc và viết \\
+LoRA & Phần bổ sung nhỏ gắn vào mô hình lớn để nó giỏi thêm một việc \\
+RAG & Tìm tài liệu trước rồi mới viết câu trả lời dựa trên tài liệu đó \\
+Harness & Phần mã quyết định mô hình được thấy gì, làm gì, và kết quả được kiểm ra sao \\
+VRAM & Bộ nhớ của card đồ hoạ; máy của dự án có 8~GB \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% =========================================================================
+\chapter{Kiến trúc hệ thống}\label{ch:hethong}
+
+Chương này trả lời ba câu: hệ thống gồm những phần nào, chúng nói chuyện với nhau ra sao, và chạy chúng thế nào.
+
+\section{Các phần}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=9mm and 14mm]
+  \node[o] (nguon) {Nguồn mở\\OpenAlex, DBLP,\\ACL, arXiv, hội nghị};
+  \node[o, right=of nguon] (crawl) {Crawler\\Python\\\ma{ml/scholar}};
+  \node[o, right=of crawl] (kho) {Kho dữ liệu\\\ma{documents.json}\\vector, bảng hạng};
+  \node[o, below=16mm of kho] (may) {Máy tìm kiếm\\Rust, cổng 8080};
+  \node[o, left=of may] (app) {Ứng dụng\\Tauri + React};
+  \node[o, left=of app] (tro) {Trợ lý\\Python, cổng 8090\\lọc chủ đề 8094};
+  \node[o, below=14mm of tro] (llm) {llama.cpp 8092\\Qwen3.5-4B};
+  \node[o, below=14mm of may] (vec) {Vector câu hỏi\\cổng 8091\\bge-m3};
+  \draw[t] (nguon) -- (crawl);
+  \draw[t] (crawl) -- (kho);
+  \draw[t] (kho) -- (may);
+  \draw[t] (app) -- node[nhan, above] {tìm} (may);
+  \draw[t] (app) -- node[nhan, above] {hỏi} (tro);
+  \draw[t] ([xshift=4mm]tro.north) -- ++(0,6mm) -| node[nhan, pos=0.25, above] {tìm bài} ([xshift=-6mm]may.north);
+  \draw[t, dashed] ([xshift=-8mm]may.south) -- ++(0,-6mm) -| node[nhan, pos=0.25, below] {bài nào đúng chủ đề?} ([xshift=8mm]tro.south);
+  \draw[t] ([xshift=-8mm]tro.south) -- ([xshift=-8mm]llm.north);
+  \draw[t] (may) -- (vec);
+\end{tikzpicture}
+\caption{Các phần của TuringScholar và chiều gọi giữa chúng. Nét đứt: máy tìm kiếm hỏi trợ lý (câu từ khoá thường).}
+\end{figure}
+
+\begin{tabularx}{\linewidth}{@{}L{3.6cm} L{3.1cm} Y@{}}
+\toprule
+Thư mục & Công nghệ & Việc \\
+\midrule
+\path{ml/scholar} & Python & Thu thập, lọc, gộp trùng, xếp hạng, ghi kho \\
+\path{ml/crawler} & Python & Bộ tải trang lịch sự (robots.txt, giãn cách) dùng cho trang hội nghị \\
+\path{ml/semantic} & Python & Tạo vector cho bài và cho câu hỏi \\
+\path{services/search} & Rust (axum) & Lập chỉ mục, xếp hạng, lọc, API. Chạy trong Docker \\
+\path{services/assistant} & Python, llama.cpp & Nghe, hiểu lệnh, tìm, lọc chủ đề, đọc và trả lời, đọc to \\
+\path{apps/desktop} & Tauri 2, React 19 & Giao diện và các chức năng trình duyệt \\
+\bottomrule
+\end{tabularx}
+
+Mỗi phần thiếu đi thì phần còn lại vẫn chạy:
+\begin{itemize}
+  \item Không có dịch vụ vector (8091): máy tìm kiếm chỉ tìm theo từ khoá.
+  \item Không có trợ lý (8090, 8094): ứng dụng vẫn tìm bài bình thường; không có bước đổi câu sang tiếng Anh và lọc chủ đề,
+        máy dùng thứ tự dự phòng (Mục~\ref{sec:loc-chu-de}).
+  \item Không có Internet: mọi thứ trừ crawler và việc mở trang web vẫn chạy, vì kho và mô hình nằm trên máy.
+\end{itemize}
+
+\section{Tiến trình và cổng}
+
+\begin{longtable}{@{}L{4.2cm} l L{8.6cm}@{}}
+\toprule
+Tiến trình & Cổng & Ghi chú \\
+\midrule
+\endhead
+\path{server} (Rust) & 8080 & Trong Docker, Compose chỉ công bố ra \path{127.0.0.1}. \\
+\path{search_server.py} & 8090 & Trợ lý, chạy thẳng trên Windows, xử lý lần lượt từng yêu cầu (chỉ có một GPU). \\
+luồng lọc chủ đề (\path{judge.py}) & 8094 & Nằm trong tiến trình trợ lý, có luồng riêng để máy tìm kiếm hỏi được ngay cả khi trợ lý đang bận một lượt. \\
+\path{ml/semantic/serve.py} & 8091 & Vector câu hỏi. Tắt thì tìm kiếm chỉ dùng từ khoá. \\
+\path{llama-server} & 8092, 8093 & Chạy Qwen (GPU) và bge-m3 (CPU); do hai tiến trình trên mở và tắt theo, có khoá API ngẫu nhiên. \\
+Vite dev server & 5173 & Chỉ khi phát triển (\texttt{\small tauri dev}). \\
+\path{vnsearch-browser} & --- & Ứng dụng Tauri, giao diện dựng bằng WebView2. \\
+\bottomrule
+\end{longtable}
+
+\section{Dữ liệu đi như thế nào}
+
+\subsection{Khởi động máy tìm kiếm}
+\path{server} nạp chỉ mục xong rồi mới mở cổng. Kho được chọn là nguồn đầu tiên có tài liệu trong chuỗi
+\emph{kho crawl} (\path{data/scholar/documents.json}) $\to$ kho dự phòng $\to$ kho mẫu. Tệp \path{index.json} được dùng
+lại nếu khớp dấu vân tay của kho (\path{index.json.source}); nếu cũ, hỏng hoặc rỗng thì lập lại. Sau đó máy tính
+PageRank, tạo bộ chấm điểm (mặc định BM25F), nạp vector, dựng bộ gợi ý và bộ đệm LRU rỗng.
+
+\subsection{Một lần tìm kiếm}
+\begin{enumerate}
+  \item Giao diện gọi \texttt{\small GET /api/search?q=\dots\&page=\dots\&size=\dots} kèm bộ lọc, thời hạn phía giao diện 8 giây.
+  \item Máy chủ kẹp \ma{page} vào $[1, 1000]$; \ma{size} ngoài $[1, 100]$ thành 20.
+  \item Tra bộ đệm LRU theo khoá gồm câu tìm viết thường, trang, cỡ trang và bộ lọc.
+  \item Câu thường có chữ tiếng Việt: hỏi trợ lý từ khoá tiếng Anh (\texttt{\small POST /query}); phản hồi ghi \ma{searchedAs}.
+  \item Phân tích câu, tìm ứng viên theo từ khoá, ghép thêm bài gần nghĩa nếu dịch vụ vector đang chạy.
+  \item Áp bộ lọc; với câu thường, hỏi Qwen bài nào đúng chủ đề rồi mới sắp theo thứ tự chọn; phản hồi ghi \ma{topicCheck} (Mục~\ref{sec:loc-chu-de}).
+  \item Cắt lấy đúng trang, tạo đoạn trích, lưu đệm. Chỉ câu có kết quả mới được học làm gợi ý.
+\end{enumerate}
+
+\subsection{Một câu hỏi bằng giọng nói}
+Giao diện ghi âm, đổi sang WAV 16~kHz một kênh, tối đa 30 giây, mã hoá base64 và gửi tới trợ lý. Bản ghi tự dừng
+khi người dùng ngừng nói. Trợ lý trả kết quả dần, mỗi dòng một đối tượng JSON.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\scriptsize]
+  \foreach \x/\n/\t in {0/u/{Giao diện}, 4.4/s/{Trợ lý\\:8090}, 8.8/m/{Mô hình\\trên máy}, 13.2/b/{Máy tìm kiếm\\:8080}} {
+    \node[o, text width=22mm, font=\scriptsize] (\n) at (\x,0) {\t};
+    \draw[dashed, gray] (\x,-0.6) -- (\x,-10.2);
+  }
+  \draw[t] (0,-1.1) -- node[above] {POST /chat/stream} (4.4,-1.1);
+  \draw[t] (4.4,-1.9) -- node[above] {Gipformer + Whisper} (8.8,-1.9);
+  \draw[t, dashed] (8.8,-2.6) -- node[above] {hai bản chép lời} (4.4,-2.6);
+  \draw[t] (4.4,-3.4) -- node[above] {từ khoá tiếng Anh?} (8.8,-3.4);
+  \draw[t] (4.4,-4.3) -- node[above, pos=0.75] {GET /api/search, sort=rank} (13.2,-4.3);
+  \draw[t] (13.2,-5.1) -- node[above, pos=0.3] {POST /judge (cổng 8094)} (4.4,-5.1);
+  \draw[t] (4.4,-5.9) -- node[above] {Qwen chấm từng lô} (8.8,-5.9);
+  \draw[t, dashed] (4.4,-6.6) -- node[above, pos=0.7] {bài được giữ} (13.2,-6.6);
+  \draw[t, dashed] (13.2,-7.4) -- node[above, pos=0.25] {10 bài đã xếp hạng} (4.4,-7.4);
+  \draw[t] (4.4,-8.2) -- node[above] {Qwen viết tóm tắt} (8.8,-8.2);
+  \draw[t, dashed] (8.8,-8.9) -- (4.4,-8.9);
+  \draw[t, dashed] (4.4,-9.7) -- node[above] {10 link + từng câu đã dò} (0,-9.7);
+\end{tikzpicture}
+\caption{Trình tự của một lượt nhờ tìm bài bằng giọng nói. Câu gõ tay bỏ qua bước nhận dạng.}
+\end{figure}
+
+\section{Bên trong máy tìm kiếm}
+
+\subsection{Các tầng}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm, every node/.style={font=\small}]
+\node[o,minimum width=11cm] (cli) {Ứng dụng Tauri, trợ lý};
+\node[o,minimum width=11cm,below=of cli] (api) {\textbf{Tầng API} (\ma{api}): router axum, CORS, đọc tham số, mã lỗi};
+\node[o,minimum width=11cm,below=of api] (svc) {\textbf{Tầng dịch vụ} (\ma{service}): \ma{SearchEngineFacade}, bộ lọc, lọc chủ đề};
+\node[o,minimum width=11cm,below=of svc] (core) {\textbf{Tầng lõi}: \ma{query}, \ma{ranking}, \ma{index}, \ma{datastructure}, \ma{semantic}};
+\node[o,minimum width=11cm,below=of core] (sto) {\textbf{Tầng lưu trữ} (\ma{storage}, \ma{index/persistence})};
+\node[o,minimum width=11cm,below=of sto] (file) {Tệp trong \ma{data/scholar}: kho, chỉ mục, vector, hạng, hội nghị};
+\draw[t] (cli) -- node[right,nhan]{HTTP} (api);
+\draw[t] (api) -- node[right,nhan]{\ma{spawn\_blocking}} (svc);
+\draw[t] (svc) -- (core);
+\draw[t] (core) -- (sto);
+\draw[t] (sto) -- (file);
+\end{tikzpicture}
+\caption{Các tầng của máy tìm kiếm.}
+\end{figure}
+
+\subsection{Route REST}
+Tất cả dùng phương thức \ma{GET}, khoá JSON viết kiểu camelCase.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}L{4.1cm} Y@{}}
+\toprule
+Đường dẫn & Tham số và nội dung \\
+\midrule
+\path{/api/search} & \ma{q, page, size, kind, yearFrom, minTier, rank, pdf, sort, debug}; trả tổng số, 1 trang kết quả, từ bị bỏ \\
+\path{/api/suggest} & \ma{q} hoặc \ma{prefix}, \ma{limit} (mặc định 10, tối đa 50): gợi ý khi đang gõ \\
+\path{/api/passages} & đoạn văn khớp nhất với câu hỏi, cho trợ lý \\
+\path{/api/venues} & \ma{q, rank, limit} (tối đa 200): tra hạng theo tên hoặc tên viết tắt \\
+\path{/api/conferences} & danh sách hội nghị theo dõi \\
+\path{/api/health} & số tài liệu; mã 503 khi chỉ mục rỗng \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Thân lỗi có dạng \ma{\{timestamp, status, error, path\}}. Tham số không đọc được cho mã 400, đường dẫn lạ 404, sai
+phương thức 405.
+
+\subsection{Trạng thái dùng chung}
+\begin{dinhnghia}[Thế hệ trạng thái]
+Một \ma{EngineState} là bộ $S=(I, f, PR, C, p, V)$ gồm chỉ mục $I$, hàm chấm điểm $f$, bảng PageRank $PR$, bộ đệm
+$C$, đường dẫn kho $p$ và vector $V$. Các thành phần của cùng một $S$ được tạo cùng nhau và thay cùng nhau.
+\end{dinhnghia}
+
+\begin{algorithm}[H]
+\caption{\ma{search(q, page, size, filters)}}
+\begin{algorithmic}[1]
+\State $q \gets$ \textsc{Trim}($q$); $S \gets$ bản chụp trạng thái hiện hành
+\State $k \gets$ (\textsc{Lower}($q$), page, size, filters)
+\If{không debug \textbf{và} $k \in S.C$} \Return $S.C[k]$ \EndIf
+\State nếu $q$ là từ khoá thường có chữ ngoài ASCII: $q'\gets$ từ khoá tiếng Anh từ trợ lý, nếu không $q'\gets q$
+\State phân tích $q'$; tìm tập ứng viên $D$ (\ma{resolve})
+\State xếp theo từ khoá; nếu câu là từ khoá thường thì trộn với bài gần nghĩa (RRF)
+\If{có bộ lọc hoặc thứ tự khác}
+  \State xét mọi bài khớp: lọc, rồi sắp theo thứ tự chọn
+\EndIf
+\State nếu là từ khoá thường và phần lớn là bài báo: lọc chủ đề (Mục~\ref{sec:loc-chu-de})
+\State cắt đoạn $[(page-1)\cdot size,\ page\cdot size)$, dựng đoạn trích
+\State lưu $S.C[k]$ (không lưu nếu dịch vụ vector hoặc trợ lý đang lỗi); có kết quả thì học $q$ vào gợi ý
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Xử lý nhiều yêu cầu cùng lúc}
+Máy chủ chạy trên Tokio đa luồng; việc nặng CPU được đẩy sang nhóm luồng chặn bằng \ma{spawn\_blocking}.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{4.4cm} l Y@{}}
+\toprule
+Dữ liệu & Khoá & Cách dùng \\
+\midrule
+\ma{state} (\ma{Arc<EngineState>}) & \ma{RwLock} & giữ khoá đọc chỉ để sao chép \ma{Arc}; khoá ghi chỉ để hoán đổi \\
+\ma{rebuild} & \ma{Mutex} & mỗi lúc chỉ một lần lập lại chỉ mục \\
+\ma{LruCache} & \ma{Mutex} & \ma{get} cũng đổi thứ tự LRU nên cần khoá độc quyền \\
+Trie gợi ý & \ma{RwLock} & nhiều luồng đọc, một luồng ghi \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Mỗi yêu cầu giữ một \ma{Arc} tới đúng một thế hệ, nên dù chỉ mục bị hoán đổi giữa chừng, yêu cầu đó vẫn thấy dữ
+liệu nhất quán. Khi lập chỉ mục, việc tách từ chạy song song bằng rayon theo lô, việc chèn vào chỉ mục vẫn tuần tự.
+
+\section{Biến môi trường và bảo mật}
+\begin{longtable}{@{}L{6.6cm} L{4.4cm} L{4.2cm}@{}}
+\toprule
+Biến & Mặc định trong mã & Giá trị khi chạy bằng Compose \\
+\midrule
+\endhead
+\path{SERVER_ADDRESS}, \path{SERVER_PORT} & \path{127.0.0.1}, 8080 & \path{0.0.0.0} trong container \\
+\path{APP_CRAWLER_DATA_PATH} & \path{data/crawled-documents.json} & \path{data/scholar/documents.json} \\
+\path{APP_INDEX_PATH} & \path{data/index-rs.json} & \path{data/scholar/index.json} \\
+\path{APP_VECTORS_PATH} & \path{data/vectors-bge-m3.json} & \path{data/scholar/vectors-bge-m3.json} \\
+\path{APP_SEMANTIC_URL} & \path{http://127.0.0.1:8091} & \path{http://host.docker.internal:8091} \\
+\path{APP_JUDGE_URL} & \path{http://127.0.0.1:8094} & \path{http://host.docker.internal:8094} \\
+\path{APP_SEMANTIC_MIN_SIMILARITY} & 0,52 & 0,47 \\
+\path{APP_SEMANTIC_WEIGHT} & 1,5 & \\
+\path{APP_SEARCH_CACHE} & 200 & \\
+\path{APP_RANKING_*} & xem Mục~\ref{sec:cauhinh} & \\
+\bottomrule
+\end{longtable}
+
+CORS cho phép \path{http://localhost:5173} và hai origin của ứng dụng (\path{http://tauri.localhost},
+\path{tauri://localhost}). CORS chỉ ràng buộc trình duyệt, không phải cơ chế kiểm soát truy cập; hàng rào chính là
+phạm vi mạng: mọi cổng chỉ nghe trên \path{127.0.0.1}. Trợ lý còn kiểm tra danh sách \ma{Origin} và từ chối
+\ma{null}, vì một trang web lạ có thể gửi giá trị đó từ khung \ma{sandbox}; cổng lọc chủ đề từ chối mọi yêu cầu có
+\ma{Origin}, vì chỉ máy tìm kiếm được gọi. Nếu đưa hệ thống ra mạng công cộng thì còn thiếu: xác thực, giới hạn tần
+suất và TLS.
+
+% =========================================================================
+\chapter{Thiết kế dữ liệu}\label{ch:dulieu}
+
+\section{Vì sao không dùng hệ quản trị cơ sở dữ liệu}
+TuringScholar không có máy chủ cơ sở dữ liệu (không PostgreSQL, MySQL hay MongoDB). Dữ liệu lưu trong tệp, vì:
+\begin{itemize}
+  \item Kho cỡ vài nghìn bài nằm gọn trong bộ nhớ; chỉ mục tự viết trả lời nhanh mà không cần truy vấn SQL.
+  \item Lúc phục vụ, kho chỉ được đọc. Kho chỉ đổi sau một đợt crawl, và khi đó được dựng lại trọn vẹn.
+  \item Cài đặt đơn giản: chép thư mục là có đủ dữ liệu.
+\end{itemize}
+Đổi lại, không có giao dịch hay truy vấn tuỳ ý; nếu kho lớn hơn nhiều hoặc có nhiều người cùng sửa thì phải chuyển
+sang cơ sở dữ liệu.
+
+\section{Mô hình khái niệm}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[
+  e/.style={draw, rounded corners=2pt, align=left, font=\footnotesize, inner sep=5pt, text width=40mm},
+  r/.style={font=\scriptsize, fill=white, inner sep=1.5pt}]
+  \node[e] (p) at (0,0) {\textbf{Bài báo}\\\underline{url}\\tiêu đề, tóm tắt\\tác giả, năm\\số trích dẫn, link PDF};
+  \node[e] (v) at (8.5,0) {\textbf{Nơi đăng}\\\underline{tên}, tên viết tắt\\loại: tạp chí / hội nghị\\hạng, nguồn hạng};
+  \node[e] (vec) at (0,-4.4) {\textbf{Vector bài}\\\underline{url}\\1024 số thực\\mã băm nội dung};
+  \node[e] (c) at (8.5,-4.4) {\textbf{Hội nghị theo dõi}\\\underline{tên, năm}\\nơi, hạn nộp, ngày họp\\liên kết, hạng CORE};
+  \node[e] (ix) at (0,4.2) {\textbf{Chỉ mục}\\từ $\to$ danh sách\\(bài, tần suất, vị trí)};
+  \draw (p) -- node[r] {đăng ở ($n$--1)} (v);
+  \draw (p) -- node[r] {có (1--1)} (vec);
+  \draw (p) -- node[r] {được lập ($n$--$m$)} (ix);
+  \draw (c) -- node[r] {là một ($n$--1)} (v);
+\end{tikzpicture}
+\caption{Các thực thể của dữ liệu và quan hệ giữa chúng. Đây là mô hình logic; trên đĩa mỗi thực thể là một tệp.}
+\end{figure}
+
+Quan hệ ``đăng ở'' không dùng khoá ngoại: hạng của nơi đăng được chép thẳng vào từng bài lúc dựng kho (phi chuẩn
+hoá), để lúc tìm không phải nối bảng.
+
+\section{Các tệp}
+
+\begin{longtable}{@{}L{6.2cm} L{9.0cm}@{}}
+\toprule
+Tệp (trong \path{services/search/data/scholar}) & Định dạng và vai trò \\
+\midrule
+\endhead
+\path{documents.json} & mảng JSON các \ma{WebDocument}, kho chính \\
+\path{index.json}, \path{index.json.source} & chỉ mục (phiên bản 5) và dấu vân tay của kho đã lập nó \\
+\path{vectors-bge-m3.json}, \path{.bin} & tên mô hình, số chiều, danh sách URL, mã băm; và các vector \ma{f32} liên tiếp \\
+\path{venues.json} & 30\,563 tạp chí và hội nghị có hạng, cho tra cứu \\
+\path{conferences.json} & 104 hội nghị theo dõi \\
+\path{ranks/} & bảng CORE (CSV, tự tải) và SCImago (CSV, tải tay) \\
+\path{crawl/<nguồn>.jsonl}, \path{crawl/state.json} & kho thô: mỗi dòng một bản ghi của một nguồn; vị trí đang đọc của từng nguồn. Tạo ra khi crawl \\
+\midrule
+\multicolumn{2}{@{}l}{\emph{Ngoài thư mục kho}} \\
+\path{ml/scholar/data/conferences.tsv} & danh sách hội nghị nhóm nhập tay: tên, hạng, nơi, hạn, ngày, liên kết \\
+\path{ml/crawler/data/pages.sqlite} & bản lưu trang web trợ lý đã đọc (SQLite), dùng lại khi còn mới \\
+\path{VnSearch/trace/<ngày>.jsonl} & nhật ký lượt hỏi của trợ lý trong \path{\%LOCALAPPDATA\%}, giữ 7 ngày \\
+\path{localStorage} của ứng dụng & dữ liệu người dùng (Mục~\ref{sec:dl-ungdung}) \\
+\bottomrule
+\end{longtable}
+
+\section{Lược đồ từng tệp}
+
+\subsection{Một tài liệu trong kho}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{3.6cm} l Y@{}}
+\toprule
+Trường & Kiểu & Ý nghĩa \\
+\midrule
+\ma{docId} & số & đánh lại $0..n-1$ mỗi lần dựng kho \\
+\ma{url} & chuỗi & định danh ổn định (DOI, trang ACL, arXiv\ldots) \\
+\ma{title} & chuỗi & tiêu đề \\
+\ma{metaDescription} & chuỗi & tóm tắt rút gọn, tối đa 320 ký tự \\
+\ma{bodyText} & chuỗi & tóm tắt đầy đủ, kèm dòng ``tác giả $\cdot$ nơi đăng'' để tìm được theo tên \\
+\ma{outlinks} & mảng & liên kết ra; với bài báo là rỗng \\
+\ma{crawledAt}, \ma{publishedAt} & thời điểm & lúc thu thập, lúc công bố \\
+\ma{language} & chuỗi & mã ngôn ngữ \\
+\ma{info} & đối tượng & thông tin học thuật, bảng dưới \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{5.2cm} Y@{}}
+\toprule
+\ma{info.} & Ý nghĩa \\
+\midrule
+\ma{kind} & \ma{paper} (bài báo) hoặc \ma{event} (hội nghị) \\
+\ma{authors} & tối đa 20 tên \\
+\ma{venue}, \ma{venueType} & nơi đăng và loại (tạp chí, hội nghị, kho lưu trữ) \\
+\ma{citations} & số trích dẫn \\
+\ma{pdfUrl} & link PDF miễn phí, nếu có \\
+\ma{rank}, \ma{rankBy}, \ma{tier} & hạng (A*, Q1\ldots), nguồn hạng, bậc số trên thang chung \\
+\ma{score}, \ma{scoreName} & điểm phụ (SJR hoặc trích dẫn trung bình 2 năm) \\
+\ma{deadline}, \ma{location}, \ma{eventDates} & chỉ cho hội nghị \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Bảng hạng và hội nghị}
+Mỗi mục \path{venues.json} gồm \ma{name, acronym, type, rank, rankBy}; ví dụ \ma{SIGCOMM} là loại
+\ma{conference}, hạng A*, theo \ma{CORE ICORE2026}. Mỗi mục \path{conferences.json} gồm
+\ma{name, acronym, year, rankText, place, deadline, deadlineText, dates, link}; cờ \ma{checkDeadline} đánh dấu hạn nộp
+cần người kiểm lại, và \ma{coreRank} là hạng tra được trong bảng CORE.
+
+\subsection{Vector}
+\path{vectors-bge-m3.json} ghi \ma{model = BAAI/bge-m3}, \ma{dim = 1024}, mảng \ma{urls} và \ma{hashes};
+\path{vectors-bge-m3.bin} là $N\times1024$ số \ma{f32} liên tiếp ($4\,682$ bài $\approx19$~MB). Vector được khớp với
+tài liệu theo URL, nên tệp làm trước đợt crawl mới vẫn phục vụ được các bài cũ. Mã băm cho biết bài nào đổi nội dung
+cần tính lại.
+
+\subsection{Chỉ mục}
+\path{index.json} là một đối tượng JSON gồm: tên bộ tách từ, danh sách posting nén, siêu dữ liệu tài liệu, thân bài nén
+zlib, độ dài tài liệu và chỉ mục theo trường (Chương~\ref{ch:timkiem}). Đây là \emph{dữ liệu suy ra}: xoá đi thì máy
+lập lại từ kho.
+
+\subsection{Ghi nguyên tử}
+Kho, chỉ mục và tệp trạng thái được ghi vào tệp tạm cùng thư mục rồi đổi tên đè lên tệp đích, nên người đọc không
+bao giờ thấy tệp viết dở.
+
+\subsection{Nhật ký trợ lý}
+Mỗi lượt là một dòng JSON: các bước đã làm, thời gian, dấu vết quyết định, câu tìm, kết quả, trích dẫn, lệnh, câu trả
+lời, mức dùng RAM, VRAM và đĩa của máy. Nhật ký \textbf{không} chứa bản ghi âm hay chữ của trang web; lượt ở thẻ ẩn
+danh không được ghi; đặt \ma{ASSISTANT\_NO\_LOG=1} để tắt hẳn.
+
+\section{Dữ liệu phía ứng dụng}\label{sec:dl-ungdung}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{6.4cm} Y@{}}
+\toprule
+Khoá trong \ma{localStorage} & Nội dung \\
+\midrule
+\ma{vnsearch-bookmarks} & dấu trang (dạng cây) \\
+\ma{vnsearch-visits}, \ma{vnsearch-searches} & lịch sử ghé thăm và câu đã tìm, tối đa 2000 mục \\
+\ma{vnsearch-settings}, \ma{vnsearch.theme} & cài đặt, giao diện sáng/tối \\
+\ma{vnsearch-shortcuts}, \ma{vnsearch-side-panel} & lối tắt, thanh bên \\
+\ma{vnsearch-assistant} & tuỳ chọn trợ lý (chế độ AI, đọc to, giọng, tốc độ); \textbf{không} lưu lịch sử trò chuyện \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Số liệu kho hiện tại}
+Đếm trực tiếp từ các tệp trong \path{services/search/data/scholar} ngày 29/12/2026.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Bài báo & 4\,682 \\
+\quad có link PDF & 3\,740 (80\%) \\
+\quad đã xuất bản ở tạp chí hoặc hội nghị & 3\,120 \\
+\quad bản thảo (arXiv, kho lưu trữ) & 1\,562 \\
+\quad có số trích dẫn lớn hơn 0 & 2\,440 \\
+\quad năm 2026 & 2\,325 \\
+Vector bài báo (bge-m3, 1024 chiều) & 4\,682 \\
+Hội nghị theo dõi (trong đó có hạn nộp) & 104 (101) \\
+Tạp chí và hội nghị có hạng để tra & 30\,563 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Hạng & A* & Q1 & A & Q2 & B & Q3 & C & Q4 & Chưa có \\
+\midrule
+Số bài & 370 & 1\,116 & 52 & 252 & 8 & 88 & 6 & 24 & 2\,766 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Khoảng 59\% bài chưa có hạng, phần lớn là bản thảo hoặc nơi đăng không khớp được tên trong hai bảng. Kho không ghi
+nhóm chủ đề của từng bài, nên chưa thống kê được tỉ lệ ba nhóm.
+
+% =========================================================================
+\chapter{Crawler: thu thập bài báo}\label{ch:crawler}
+
+Crawler nằm ở \path{ml/scholar}, chạy bằng \path{scholar.bat}. Nó không đi lần theo liên kết trên cả web mà lấy dữ
+liệu từ các \emph{nguồn mở có cấu trúc}: API, tệp dump chính thức và giao thức thu hoạch OAI-PMH. Trang web thường
+chỉ được tải cho hội nghị trong danh sách.
+
+\section{Toàn cảnh}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=7mm and 8mm, every node/.style={o, text width=30mm}]
+  \node (src) {5 nguồn chạy\\song song};
+  \node[right=of src] (raw) {Kho thô\\\ma{<nguồn>.jsonl}};
+  \node[right=of raw] (scope) {Lọc phạm vi\\\ma{scope.py}};
+  \node[below=of scope] (dedup) {Gộp trùng\\\ma{corpus.py}};
+  \node[left=of dedup] (rank) {Gắn hạng\\\ma{ranking.py}};
+  \node[left=of rank] (sel) {Chọn theo hạn mức\\\ma{build.py}};
+  \node[below=of sel] (out) {\ma{documents.json}\\\ma{venues.json}\\\ma{conferences.json}};
+  \node[right=of out] (emb) {Tính vector\\\ma{embed.py}};
+  \node[right=of emb] (be) {Dựng lại\\máy tìm kiếm};
+  \draw[t] (src)--(raw); \draw[t] (raw)--(scope); \draw[t] (scope)--(dedup); \draw[t] (dedup)--(rank);
+  \draw[t] (rank)--(sel); \draw[t] (sel)--(out); \draw[t] (out)--(emb); \draw[t] (emb)--(be);
+\end{tikzpicture}
+\caption{Đường đi của dữ liệu từ nguồn tới máy tìm kiếm.}
+\end{figure}
+
+\section{Nguồn dữ liệu}
+\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
+\toprule
+Nguồn & Lấy gì & Cách lấy \\
+\midrule
+\ma{openalex} & Bài tạp chí, hội nghị có tóm tắt, số trích dẫn, link PDF miễn phí & API có hạn mức theo ngày \\
+\ma{dblp} & Bài của các hội nghị trong danh sách, hội nghị lớn và tạp chí uy tín; không có tóm tắt & Tải tệp dump chính thức \\
+\ma{acl} & Bài xử lý ngôn ngữ (ACL, EMNLP, NAACL, COLING\ldots) kèm PDF & Tải tệp dump chính thức \\
+\ma{arxiv} & Bản thảo ngành \ma{cs} và \ma{eess}, mới nhất trước & OAI-PMH, mỗi 3 giây một lượt \\
+\ma{events} & Hội nghị nhóm theo dõi: hạng, nơi, hạn nộp, ngày tổ chức & \path{conferences.tsv} và trang web từng hội nghị \\
+\bottomrule
+\end{tabularx}
+
+\subsection{OpenAlex}
+Chỉ lấy bài báo và bài tổng quan tiếng Anh, có tóm tắt, chưa bị rút. Kế hoạch truy vấn đi theo độ ưu tiên: xây dựng +
+AI trước, rồi các ngành liên ngành, rồi các chuyên ngành máy tính (mã trường 1702--1712, tách theo tạp chí, hội nghị,
+bài mới, bài kinh điển). Mỗi trang 200 bài, lật bằng \emph{cursor}. API tính chi phí theo ngày: crawler dừng khi ngân
+sách còn dưới mức dự phòng hoặc gặp mã 429 (thêm \ma{-{}-wait} thì chờ tối đa 12 giờ). OpenAlex trả tóm tắt dưới dạng
+chỉ mục ngược (từ $\to$ vị trí), crawler ghép lại thành văn bản và bỏ tóm tắt ngắn hơn 200 ký tự. Khoá
+\ma{OPENALEX\_API\_KEY} là tuỳ chọn.
+
+\subsection{DBLP và ACL Anthology}
+DBLP: đọc theo luồng tệp \path{dblp.xml.gz} (không nạp cả tệp vào bộ nhớ), lấy bài từ 2021 của các hội nghị và
+tạp chí trong danh sách. ACL: tệp \path{anthology+abstracts.bib.gz}, từ 2019; chỉ phần \emph{main} mới được tra hạng
+hội nghị. Cả hai tệp được dùng lại nếu tải chưa quá 7 ngày; tải dở thì nối tiếp bằng tiêu đề HTTP \ma{Range}, thử
+tối đa 6 lần.
+
+\subsection{arXiv}
+Thu hoạch bằng OAI-PMH hai tập \ma{cs} và \ma{eess}, từ tháng mới nhất lùi 12 tháng, tối đa 200\,000 bản ghi. Nghỉ
+3 giây giữa hai lượt, tôn trọng \ma{Retry-After} khi gặp 503, và lưu \emph{resumption token} để chạy tiếp. Ghi chú của
+tác giả (``accepted at\ldots'') được lưu lại để gán nơi đăng.
+
+\subsection{Hội nghị}
+Danh sách nhóm nhập tay (\path{conferences.tsv}) là nguồn chính cho hạn nộp. Trang web của từng hội nghị được tải bằng
+bộ tải lịch sự của \path{ml/crawler}; mỗi hội nghị thành một tài liệu loại \ma{event}.
+
+\section{Tải trang đúng phép và an toàn}
+Phần này áp dụng cho trang web (hội nghị, và trang mà trợ lý đọc), không áp dụng cho API và tệp dump vốn có điều
+khoản riêng. Crawler xưng tên thật: \texttt{\small TuringScholarBot/1.0 (educational research index)}.
+
+\subsection{Lịch sự}
+\begin{itemize}
+  \item \textbf{robots.txt} theo RFC 9309: luật khớp dài nhất thắng, hoà thì cho phép; hỗ trợ \ma{*} và \ma{\$}. Mã 4xx
+        nghĩa là không có luật (cho phép); không đọc được tệp thì \emph{không} tải gì. Bộ đệm robots sống 24 giờ.
+  \item \textbf{Giãn cách} theo máy chủ, một khoá riêng cho mỗi máy:
+        $\;\text{delay}=\max(d_0,\ \text{Crawl-delay})\cdot 2^{k}$, với $d_0=1{,}1$~s và $k$ là số lần bị báo quá tải.
+  \item Gặp 429, 5xx hoặc lỗi mạng: chờ $\min(60,\ 5\cdot2^{n-1})$ giây, hoặc đúng \ma{Retry-After}.
+  \item Gặp 401, 403, 451, hoặc captcha: bỏ hẳn máy chủ đó, không tìm cách vượt. Quá 3 lần 429 hoặc 8 lỗi thì dừng.
+\end{itemize}
+
+\subsection{An toàn}
+SSRF (\emph{Server-Side Request Forgery}) là lừa chương trình gửi yêu cầu vào mạng nội bộ. Bộ tải phòng như sau:
+\begin{itemize}
+  \item Chỉ kết nối tới địa chỉ IP công khai, và kết nối đúng địa chỉ đã kiểm (chống \emph{DNS rebinding}).
+  \item Trang cần chạy JavaScript thì mở bằng Chromium không giao diện (Playwright); mọi kết nối của trình duyệt đi qua
+        một proxy trong máy cũng kiểm địa chỉ như trên.
+  \item Theo tối đa 5 lần chuyển hướng, mỗi lần kiểm lại; chỉ nhận HTML; giới hạn 4~MB mỗi trang, thời hạn 20~s.
+\end{itemize}
+Chạy song song tối đa 6 luồng; trình duyệt chỉ mở khi máy còn đủ 2~GB RAM trống, tối đa 20 trang mỗi đợt.
+
+\section{Chạy tiếp và chịu lỗi}
+Kho thô chỉ ghi nối thêm, mỗi nguồn một tệp; \path{state.json} nhớ vị trí đang đọc. Dừng giữa chừng rồi chạy lại sẽ đi
+tiếp; dòng cuối ghi dở của lần bị ngắt được bỏ qua. Một nguồn lỗi không làm dừng nguồn khác. Kho chính luôn được dựng
+lại từ kho thô, nên đổi luật lọc hay bảng hạng không phải crawl lại.
+
+\section{Lệnh}
+\begin{Verbatim}[fontsize=\small]
+scholar.bat              thu thập, dựng kho, tạo vector, build lại máy tìm kiếm
+scholar.bat collect      chỉ thu thập (thêm --only <nguồn>, --wait, --limit)
+scholar.bat rank         chỉ xếp hạng lại, ví dụ sau khi tải bảng SCImago
+scholar.bat venue CVPR   tra hạng một tạp chí hoặc hội nghị
+scholar.bat deadlines    hạn nộp bài sắp tới
+\end{Verbatim}
+
+% =========================================================================
+\chapter{Khai phá dữ liệu}\label{ch:khaipha}
+
+Khai phá dữ liệu trong TuringScholar là các bước biến bản ghi thô, rời rạc và trùng nhau thành một kho sạch, có hạng và
+tìm được theo nghĩa: phân loại theo luật, liên kết bản ghi trùng, đối sánh thực thể ``nơi đăng'', chọn lọc theo hạn
+mức, biểu diễn vector và thống kê. Phiên bản này \textbf{không} huấn luyện bộ phân loại hay phân cụm bằng học máy.
+
+\section{Phân loại phạm vi theo luật}
+Với tiêu đề và tóm tắt của bài, \path{scope.py} xét các tập biểu thức chính quy: $A$ (dùng AI), $C$ (tính toán:
+thuật toán, phần mềm, IoT, digital twin\ldots), $B$ (ngành xây dựng: BIM, structural health, concrete, tunnel\ldots),
+$O$ (ngành khác: y tế, nông nghiệp, năng lượng, giao thông, giáo dục\ldots), và cờ $K$ (nguồn đã xếp vào khoa học máy
+tính). Nhóm của bài $d$ là trường hợp đầu tiên thoả:
+\[
+g(d)=\begin{cases}
+\text{Xây dựng + AI} & (A\lor K\lor C)\land B,\\
+\text{AI liên ngành} & A\land O,\\
+\text{Công nghệ thông tin} & K,\\
+\text{AI liên ngành} & A,\\
+\text{ngoài phạm vi (bỏ)} & \text{còn lại.}
+\end{cases}
+\]
+Lời nói đầu, mục lục, chỉ mục tác giả cũng bị bỏ. Ưu điểm của luật là giải thích được từng quyết định và sửa được
+ngay; nhược điểm là bỏ sót bài dùng cách diễn đạt khác và không hiểu ngữ cảnh.
+
+\section{Liên kết bản ghi: gộp trùng}
+Cùng một công trình thường xuất hiện ở nhiều nguồn (arXiv, DBLP, OpenAlex). Khoá nhận dạng là tiêu đề đã bỏ mọi ký tự
+không phải chữ và số, viết thường; gọi $\nu$ là phép chuẩn hoá đó:
+\[
+\text{key}(d)=\begin{cases}\text{``paper:''}+\nu(\text{title}) & |\nu(\text{title})|>8,\\ \text{url} & \text{ngược lại.}\end{cases}
+\]
+Trong các bản cùng khoá, bản giữ lại là bản tốt nhất theo bộ (đã xuất bản, có tóm tắt, số trích dẫn). Bản đó nhận
+thêm từ bản bị bỏ: link PDF, ISSN, nhà xuất bản, hạng theo danh sách, và số trích dẫn lớn nhất.
+
+\textbf{Khai thác ghi chú arXiv.} Nếu tác giả ghi bài đã được nhận ở một hội nghị hạng A*/A, bài được gán nơi đăng đó
+và đánh dấu ``theo tác giả ghi trên arXiv''. Ghi chú về workshop, Findings, tutorial hay đang chờ phản biện không
+được tính.
+
+\section{Đối sánh nơi đăng và gắn hạng}
+Tên nơi đăng ở mỗi nguồn viết một kiểu, nên phải đối sánh với bảng hạng:
+\begin{itemize}
+  \item \textbf{Tạp chí:} khớp theo ISSN trước; không có thì theo khoá tên (bỏ năm, số thứ tự, tên nhà xuất bản).
+  \item \textbf{Hội nghị:} theo khoá tên, rồi tên viết tắt trong ngoặc, rồi tên viết tắt.
+  \item \textbf{Viết tắt mơ hồ} mà nhiều hội nghị dùng chung thì không tra CORE, để không mượn nhầm hạng.
+  \item \textbf{Không có trong SCImago:} dùng trích dẫn trung bình 2 năm của OpenAlex làm điểm phụ, không gán hạng.
+\end{itemize}
+Bảng CORE (ICORE2026) được tự tải; SCImago chặn tải tự động nên tệp CSV phải tải tay. Các hạng được quy về một thang:
+\[ \text{A*}\,(8) > \text{Q1}\,(7) > \text{A}\,(6) > \text{Q2}\,(5) > \text{B}\,(4) > \text{Q3}\,(3) > \text{C}\,(2) > \text{Q4}\,(1) \]
+
+\section{Chọn lọc khi kho đầy}
+Kho tối đa 100\,000 tài liệu. Mỗi bài có một bộ giá trị so theo thứ tự từ điển:
+\[
+\text{value}(d)=\big(\text{bậc hạng},\ \text{đã xuất bản},\ \text{tóm tắt dài hơn 300 ký tự},\ \text{có PDF},\ \text{năm},\ \text{trích dẫn}\big).
+\]
+Bài được lấy theo giá trị giảm dần trong từng nhóm, với hạn mức: xây dựng + AI tối đa 25\%, AI liên ngành 30\%, phần
+còn lại cho công nghệ thông tin; bản thảo chưa phản biện không quá 30\%.
+
+\section{Biểu diễn vector}
+Mỗi bài được đổi thành một vector độ dài 1 bằng mô hình đa ngữ \ma{BAAI/bge-m3}, từ tiêu đề, mô tả và 2500 ký tự đầu
+của thân bài (chi tiết ở Mục~\ref{sec:duong-ong}). Vector đơn vị nên độ giống nhau là tích vô hướng:
+\[ \cos(\mathbf a,\mathbf b)=\mathbf a\cdot\mathbf b=\sum_{i=1}^{1024}a_ib_i . \]
+Mô hình đa ngữ cho phép câu hỏi tiếng Việt gần với bài tiếng Anh. Chỉ bài mới hoặc bài đổi nội dung (so mã băm
+SHA-256) mới được tính lại.
+
+\section{Khai phá lúc truy vấn}
+Với câu từ khoá thường, có thêm một bước phân loại nhị phân ``bài này có đúng \emph{mọi ý} của câu hỏi không'' do
+mô hình ngôn ngữ làm (Mục~\ref{sec:loc-chu-de}). Đây là phân loại không cần huấn luyện trước (\emph{zero-shot}).
+
+% =========================================================================
+\chapter{Máy tìm kiếm: Index, Query, Ranking}\label{ch:timkiem}
+
+Máy tìm kiếm viết bằng Rust, không dùng thư viện tìm kiếm có sẵn. Chương này trình bày nó như ba giai đoạn của một
+đường ống RAG (\emph{Retrieval-Augmented Generation}), dùng đúng những mô hình đã có trên máy, rồi đi vào từng giai
+đoạn.
+
+\section{Ba giai đoạn của RAG}\label{sec:rag}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[
+  s/.style={o, text width=40mm, minimum height=10mm, font=\footnotesize},
+  m/.style={s, fill=green!10, draw=green!45!black},
+  h/.style={font=\bfseries\color{chinh}, align=center},
+  node distance=4.5mm]
+  \node[h] (h1) at (0,0) {1. Index\\[-2pt]{\footnotesize\normalfont làm trước, sau mỗi lần crawl}};
+  \node[h] (h2) at (5.3,0) {2. Query\\[-2pt]{\footnotesize\normalfont mỗi câu hỏi}};
+  \node[h] (h3) at (10.6,0) {3. Ranking\\[-2pt]{\footnotesize\normalfont chọn và xếp thứ tự}};
+  \node[s, below=of h1] (a1) {Kho bài\\\ma{documents.json}};
+  \node[s, below=of a1] (a2) {Tách từ tiếng Việt\\chỉ mục ngược, theo trường};
+  \node[m, below=of a2] (a3) {bge-m3\\bài $\to$ vector 1024 chiều};
+  \node[s, below=of a3] (a4) {\ma{index.json}\\\ma{vectors-bge-m3.bin}};
+  \node[s, below=of h2] (b1) {Câu hỏi};
+  \node[m, below=of b1] (b2) {Qwen3.5-4B: câu tiếng Việt\\$\to$ từ khoá tiếng Anh};
+  \node[s, below=of b2] (b3) {Phân tích cú pháp\\tách từ};
+  \node[m, below=of b3] (b4) {bge-m3\\từ khoá $\to$ vector};
+  \node[s, below=of h3] (c1) {BM25F + tầng khớp};
+  \node[s, below=of c1] (c2) {Cosine, tối đa 50 bài\\trộn bằng RRF};
+  \node[m, below=of c2] (c3) {Qwen3.5-4B lọc\\\pool{} bài sát nhất (đúng mọi ý)};
+  \node[s, below=of c3] (c4) {Sắp theo thứ tự chọn\\10 bài một trang};
+  \draw[t] (a1)--(a2); \draw[t] (a2)--(a3); \draw[t] (a3)--(a4);
+  \draw[t] (b1)--(b2); \draw[t] (b2)--(b3); \draw[t] (b3)--(b4);
+  \draw[t] (c1)--(c2); \draw[t] (c2)--(c3); \draw[t] (c3)--(c4);
+  \draw[t, dashed] (a4.south) -- ++(0,-6mm) -| node[nhan, pos=0.25, below]{chỉ mục và vector được dùng lại lúc tìm} ([xshift=-2.5mm]c1.west) -- (c1.west);
+  \draw[t] (b4.east) -- ++(5mm,0) |- (c2.west);
+\end{tikzpicture}
+\caption{Ba giai đoạn. Ô xanh là mô hình học máy, ô trắng là thuật toán hoặc dữ liệu.}
+\end{figure}
+
+Phần \emph{Generation} (viết câu trả lời dựa trên các bài tìm được và dò lại từng câu) thuộc harness của trợ lý, ở
+Chương~\ref{ch:harness}.
+
+\subsection{Đường ống embedding}\label{sec:duong-ong}
+Cả bài báo (lúc Index) lẫn câu hỏi (lúc Query) đều đi qua cùng một mô hình \ma{BAAI/bge-m3}, kiến trúc XLM-RoBERTa.
+Hình dưới đi theo một câu thật qua từng bước; dãy token id là đầu ra thật của bộ tách token.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[
+  s/.style={o, text width=44mm, minimum height=9mm, font=\footnotesize},
+  g/.style={font=\scriptsize, align=left, text width=74mm},
+  node distance=4mm]
+  \node[s] (text) {Văn bản};
+  \node[s, below=of text] (tok) {Tokenizer\\SentencePiece};
+  \node[s, below=of tok] (ids) {Token id};
+  \node[s, below=of ids] (emb) {Bảng embedding\\$250\,002 \times 1024$};
+  \node[s, below=of emb] (pos) {$+$ vị trí};
+  \node[s, below=of pos] (enc) {Encoder Transformer\\24 lớp};
+  \node[s, below=of enc] (pool) {Pooling CLS};
+  \node[s, below=of pool] (norm) {Chuẩn hoá L2};
+  \node[s, below=of norm] (vec) {Vector 1024 chiều};
+  \node[s, below left=7mm and -18mm of vec] (store) {\textbf{Index}: ghi vào\\\ma{vectors-bge-m3.bin}};
+  \node[s, below right=7mm and -18mm of vec] (search) {\textbf{Search}: cosine chính xác\\với mọi vector đã lưu};
+  \node[g, right=8mm of text] {Câu hỏi: ``computer vision healthcare''.\\Bài báo: tiêu đề. mô tả. 2500 ký tự đầu thân bài};
+  \node[g, right=8mm of tok] {Từ điển 250\,002 mảnh chữ; thêm \ma{<s>} đầu và \ma{</s>} cuối};
+  \node[g, right=8mm of ids] {\ma{[0, 13909, 37831, 16227, 8804, 2]}\\\ma{<s> computer vision health care </s>}};
+  \node[g, right=8mm of emb] {Mỗi id đổi thành một vector 1024 số};
+  \node[g, right=8mm of pos] {Vị trí tuyệt đối, học được (tối đa 8194), cộng vào vector token};
+  \node[g, right=8mm of enc] {16 đầu attention, tầng feed-forward 4096};
+  \node[g, right=8mm of pool] {Lấy trạng thái ở vị trí đầu (\ma{<s>}) làm vector của cả câu};
+  \node[g, right=8mm of norm] {$\mathbf v/\lVert\mathbf v\rVert_2$, để tích vô hướng là cosine};
+  \node[g, right=8mm of vec] {\ma{dim = 1024}};
+  \foreach \a/\b in {text/tok,tok/ids,ids/emb,emb/pos,pos/enc,enc/pool,pool/norm,norm/vec} \draw[t] (\a)--(\b);
+  \draw[t] (vec) -- (store); \draw[t] (vec) -- (search);
+\end{tikzpicture}
+\caption{Đường ống embedding: văn bản $\to$ vector $\to$ lưu hoặc tìm.}
+\end{figure}
+
+Hai phía dùng cùng mô hình nhưng chạy khác nhau:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{3.4cm} Y Y@{}}
+\toprule
+ & Bài báo (\path{embed.py}) & Câu hỏi (\path{serve.py}, cổng 8091) \\
+\midrule
+Chạy bằng & PyTorch, \ma{transformers}; GPU nếu có & \ma{llama.cpp}, bản nén 8 bit (Q8\_0), CPU 4 luồng \\
+Đầu vào & tiêu đề, mô tả, 2500 ký tự đầu thân bài & câu tìm, cắt còn 1000 ký tự \\
+Giới hạn token & 512 & ngữ cảnh 512 (\ma{-c 512}) \\
+Pooling & CLS, rồi chuẩn hoá L2 & \ma{-{}-pooling cls}, máy chủ trả vector đã chuẩn hoá \\
+Khi nào & sau mỗi lần crawl, chỉ bài đổi nội dung & mỗi câu hỏi \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Nếu chưa tải tệp GGUF, \path{serve.py} chạy bằng PyTorch (khoảng 2~GB RAM thay vì 0,7~GB).
+
+\textbf{Vì sao tìm chính xác, không dùng HNSW.} Kho có $4\,682$ vector 1024 chiều, tức mỗi câu hỏi cần khoảng
+$4{,}8$ triệu phép nhân, chỉ mất vài mili giây trong Rust. Duyệt hết cho kết quả đúng tuyệt đối, không phải xây đồ
+thị, không có tham số phải chỉnh (\ma{M}, \ma{efSearch}) và không tốn thêm bộ nhớ. Chỉ mục gần đúng như HNSW chỉ đáng
+dùng khi kho lên tới hàng trăm nghìn hoặc hàng triệu vector.
+
+% -------------------------------------------------------------------------
+\section{Giai đoạn 1 --- Index: từ văn bản tới chỉ mục}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=6mm and 8mm]
+  \node[o] (doc) {\ma{WebDocument}\\tiêu đề, mô tả, thân bài, URL};
+  \node[o,below left=9mm and -6mm of doc] (tok) {Tách từ (quy hoạch động\\trên trie âm tiết)};
+  \node[o,below right=9mm and -6mm of doc] (syl) {Tách âm tiết\\theo từng trường};
+  \node[o,below=of tok] (inv) {Chỉ mục ngược\\từ $\to$ posting};
+  \node[o,below=of syl] (fld) {Chỉ mục theo trường\\\ma{FieldIndex}};
+  \node[o,below=32mm of doc] (z) {Thân bài\\nén zlib};
+  \node[o,below=12mm of z, text width=110mm] (file) {\ma{index.json} (phiên bản 5): posting nén delta + VByte};
+  \draw[t] (doc) -- (tok); \draw[t] (doc) -- (syl); \draw[t] (doc) -- (z);
+  \draw[t] (tok) -- (inv); \draw[t] (syl) -- (fld);
+  \draw[t] (inv.south) -- (inv.south |- file.north);
+  \draw[t] (z) -- (file);
+  \draw[t] (fld.south) -- (fld.south |- file.north);
+\end{tikzpicture}
+\caption{Luồng lập chỉ mục từ khoá.}
+\end{figure}
+
+\subsection{Chuẩn hoá văn bản}
+Hàm \ma{syllables} đưa về dạng Unicode NFC, chuyển chữ thường, rồi cắt tại mọi dãy ký tự không phải chữ hay số. Số
+thập phân và phần trăm (``148,5'') giữ là một từ; hai kiểu đặt dấu (``hoà'', ``hòa'') cho cùng một từ; từ ghép không
+được ghép qua dấu câu. Dạng bỏ dấu: thay đ bằng d, phân rã NFD rồi xoá dấu tổ hợp.
+
+\subsection{Tách từ tiếng Việt}
+Trong tiếng Việt, khoảng trắng ngăn \emph{âm tiết} chứ không ngăn \emph{từ}. Bộ tách từ chọn cách phân đoạn có tổng
+trọng số lớn nhất. Từ điển nhúng vào chương trình lúc biên dịch (danh sách từ kèm tần suất, cộng một danh sách từ ghép
+tuyển chọn được nâng tần suất $10^7$). Với từ có $s$ âm tiết ($s\le4$) và tần suất $f$:
+\[ w(f,s)=\bigl(\log_2(f+3)\bigr)^{\alpha_s}\cdot s^{\beta_s} \]
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$s$ & 1 & 2 & 3 & 4\\
+\midrule
+$\alpha_s$ & 0,38 & 0,14 & 1,42 & 1,45\\
+$\beta_s$ & 1,00 & 2,59 & 4,42 & 0,23\\
+\bottomrule
+\end{tabular}
+\end{center}
+Âm tiết chưa biết nhận trọng số $w_0=0{,}5$. Gọi $B_j$ là tổng trọng số lớn nhất khi phân đoạn $j$ âm tiết đầu:
+\[
+  B_0=0,\qquad B_j = \max\Bigl( B_{j-1}+w_0,\;
+        \max_{\substack{j-4\le i<j\\ a_{i+1}\dots a_j\in D}} \bigl(B_i + w(a_{i+1}\dots a_j)\bigr)\Bigr),
+\]
+trong đó $D$ là từ điển.
+
+\begin{algorithm}[H]
+\caption{Phân đoạn trọng số lớn nhất}
+\begin{algorithmic}[1]
+\State $B[0]\gets 0$; $B[1..n]\gets -\infty$
+\For{$i \gets 0$ \textbf{đến} $n-1$}
+  \State \textbf{CậpNhật}($i+1$, $B[i]+w_0$, $i$)
+  \State $v \gets$ gốc của trie
+  \For{$j \gets i$ \textbf{đến} $\min(n, i+4)-1$}
+    \State $v \gets$ con của $v$ theo âm tiết thứ $j$; nếu không có thì \textbf{dừng}
+    \If{$v$ là cuối một từ} \State \textbf{CậpNhật}($j+1$, $B[i]+w(v)$, $i$) \EndIf
+  \EndFor
+\EndFor
+\State lần ngược mảng vết từ $n$ về $0$ để lấy các ranh giới
+\Statex \textbf{CậpNhật}($t$, điểm, từ): chỉ ghi khi điểm $> B[t]$ (lớn hơn hẳn, nên khi hoà giữ phương án xét trước)
+\end{algorithmic}
+\end{algorithm}
+
+Thời gian $O(nL)$ lần tra trie với $L=4$. Ví dụ với bộ trọng số của một ca kiểm thử (nhà hàng $=9{,}59$; hàng xóm
+$=9{,}44$; nhà $=3{,}69$; xóm $=3{,}46$):
+\[
+  \underbrace{3{,}69+9{,}44}_{\text{nhà} \,|\, \text{hàng\_xóm}} = 13{,}13
+  \;>\;
+  \underbrace{9{,}59+3{,}46}_{\text{nhà\_hàng} \,|\, \text{xóm}} = 13{,}05,
+\]
+nên kết quả là \{nhà, hàng\_xóm\}; khớp dài nhất từ trái sang sẽ chọn sai ``nhà hàng''. Sau phân đoạn, âm tiết của một
+từ được nối bằng \ma{\_}; từ dừng chỉ bị loại khi là từ một âm tiết đứng riêng. Mỗi token gồm dạng có dấu, dạng bỏ
+dấu và vị trí.
+
+\subsection{Chỉ mục ngược}
+\begin{dinhnghia}
+Với mỗi từ $t$, \emph{danh sách posting} là dãy $P(t)=\langle(d_1,\mathit{tf}_1,\Pi_1),\dots\rangle$ với
+$d_1<d_2<\cdots$, trong đó $\Pi_k$ là dãy vị trí tăng dần của $t$ trong tài liệu $d_k$ và $\mathit{tf}_k=|\Pi_k|$.
+$\mathrm{df}(t)=|P(t)|$ là tần số tài liệu.
+\end{dinhnghia}
+Bảng posting là bảng băm từ $\to$ mảng posting; kèm theo là siêu dữ liệu tài liệu, thân bài nén và độ dài tài liệu
+(số token) để tính độ dài trung bình. Token được ghi vào khoá có dấu và, nếu khác, khoá bỏ dấu, nên gõ
+``trinh\_duyet'' vẫn tìm được ``trình\_duyệt''. Tài liệu được thêm theo id tăng dần nên posting luôn sắp xếp, tra một
+tài liệu trong $P(t)$ bằng tìm nhị phân $O(\log\mathrm{df})$. Lập chỉ mục theo lô 512 tài liệu; từ 2000 tài liệu trở
+lên, bước tách từ chạy song song.
+
+\textbf{Chỉ mục theo trường.} \ma{FieldIndex} là chỉ mục thứ hai trên bốn trường: tiêu đề, mô tả, thân bài, URL. Đơn
+vị là \emph{âm tiết}, không loại từ dừng. Một cụm $q_1\dots q_m$ khớp tài liệu $d$ khi \emph{trong cùng một trường}
+có vị trí $p$ sao cho $p+i-1\in\Pi(q_i,d)$ với mọi $i$.
+
+\subsection{Nén và lưu trữ}
+Với dãy không giảm $x_1\le x_2\le\cdots$ ta lưu các hiệu $\delta_1=x_1$, $\delta_k=x_k-x_{k-1}$, mỗi hiệu mã VByte (7
+bit dữ liệu mỗi byte, bit cao bằng 1 nghĩa là còn byte tiếp). Số byte của giá trị $v$ là
+\[ \ell(v)=\left\lceil \frac{\mathrm{bitlen}(\max(v,1))}{7}\right\rceil,\qquad 1\le\ell(v)\le5 . \]
+Ví dụ $300=44+2\cdot128$ thành hai byte \ma{AC 02}. Một posting nén gồm \ma{count}, mảng id tài liệu, mảng tổng dồn
+tần suất và mảng vị trí (gốc delta đặt lại ở mỗi tài liệu).
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=3mm]
+  \node[o,minimum width=12cm] (p) {$(3,[5,9])\quad(17,[0])\quad(19,[2,7,40])$};
+  \node[o,minimum width=12cm,below=8mm of p] (d) {\ma{doc\_ids}: hiệu $3,\,14,\,2$ \quad (3 byte)};
+  \node[o,minimum width=12cm,below=of d] (of) {\ma{offsets}: $0,2,3,6 \to$ hiệu $0,\,2,\,1,\,3$ \quad (4 byte)};
+  \node[o,minimum width=12cm,below=of of] (q) {\ma{positions}: $5,4 \;|\; 0 \;|\; 2,5,33$ \quad (6 byte)};
+  \draw[t] (p) -- (d);
+\end{tikzpicture}
+\caption{Nén ba posting thành 13 byte (một ca kiểm thử trong mã).}
+\end{figure}
+
+Dạng nén chỉ dùng trên đĩa; khi nạp, posting được giải nén vào RAM. Thân bài nén zlib mức 6 và chỉ giải nén khi cần.
+Khi nạp, chương trình từ chối tệp sai phiên bản, thiếu chỉ mục theo trường, hoặc lập bằng bộ tách từ khác.
+
+% -------------------------------------------------------------------------
+\section{Giai đoạn 2 --- Query: hiểu câu tìm}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=5mm and 12mm]
+\node[o] (raw) {Câu tìm $q$};
+\node[o,below=of raw] (cache) {Bộ đệm LRU (câu, trang, cỡ trang, bộ lọc)};
+\node[o,below=of cache] (en) {Câu thường có chữ tiếng Việt?\\Qwen $\to$ từ khoá tiếng Anh (cổng 8094)};
+\node[o,below=of en] (parse) {\ma{QueryParser}: cú pháp, tách từ};
+\node[o,below left=9mm and -14mm of parse] (union) {Từ khoá thường:\\bài có phần lớn âm tiết,\\ghép bài gần nghĩa};
+\node[o,below right=9mm and -14mm of parse] (conj) {Có cú pháp:\\cây AND/OR/NOT,\\\ma{site:}, nới lỏng};
+\node[o,below=30mm of parse] (rank) {Giai đoạn Ranking};
+\draw[t] (raw)--(cache);
+\draw[t] (cache)--(en);
+\draw[t] (en)--(parse);
+\draw[t] (parse)--(union);
+\draw[t] (parse)--(conj);
+\draw[t] (union.south) |- ([yshift=2mm]rank.west);
+\draw[t] (conj.south) |- ([yshift=2mm]rank.east);
+\draw[t] (cache.east) -- ++(30mm,0) node[above,nhan,pos=0.5]{trúng: trả ngay};
+\end{tikzpicture}
+\caption{Đường xử lý một câu tìm.}
+\end{figure}
+
+\subsection{Câu tiếng Việt, kho tiếng Anh}
+Bài báo viết bằng tiếng Anh, nên so từ khoá trực tiếp với câu tiếng Việt gần như không ra gì. Vì vậy câu là từ khoá
+thường và có ký tự ngoài ASCII (tiếng Việt có dấu), khi kho có bài báo, được gửi tới \texttt{\small POST /query} của trợ lý; Qwen trả về từ khoá
+tiếng Anh, và cả BM25F lẫn vector đều tìm bằng từ khoá đó. Bước lọc chủ đề vẫn chấm theo \emph{câu gốc} của người
+dùng. Phản hồi ghi \ma{searchedAs} là từ khoá đã dùng. Lời gọi này dùng Qwen tắt LoRA, tối đa 32 token; chỉ nhận một
+dòng ASCII dài không quá 120 ký tự. Trợ lý không chạy hoặc trả lời sai dạng thì tìm bằng câu gốc.
+
+\subsection{Cú pháp tìm kiếm}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+Cú pháp & Ý nghĩa\\
+\midrule
+\ma{a b} & từ khoá thường\\
+\ma{"a b"} & cụm từ liên tiếp\\
+\ma{-a} & loại trừ\\
+\ma{a OR b OR c} & một nhóm HOẶC (chữ \ma{OR} viết hoa), giao với phần còn lại\\
+\ma{site:host} & lọc theo tên miền; lặp lại thì lần cuối thắng\\
+\bottomrule
+\end{tabularx}
+\end{center}
+Các đoạn trong ngoặc kép được tách trước; phần còn lại duyệt từng từ. Các từ thường được \emph{nối lại rồi mới tách
+từ} một lần để từ ghép tiếng Việt hình thành được. \ma{OR} chỉ gắn một từ đơn ở mỗi bên.
+
+\subsection{Gõ không dấu vẫn tìm được}
+\begin{dinhnghia}
+Gọi $E_f(s)$ và $\Phi_f(s)$ là tập tài liệu có âm tiết $s$ trong trường $f$ theo khoá nguyên dấu và khoá bỏ dấu,
+$\phi$ là hàm bỏ dấu, $a\in\{0,1\}$ là cờ không phân biệt dấu (mặc định 1). Tập tài liệu của âm tiết $s$ và của hạng tử
+$t=s_1\dots s_k$ là
+\[
+P(s)=\bigcup_{f}\bigl(E_f(s)\cup a\,\Phi_f(\phi(s))\bigr),\qquad P(t)=\bigcap_{i=1}^{k}P(s_i).
+\]
+\end{dinhnghia}
+Đi qua âm tiết nên một từ ghép không bị mất kết quả chỉ vì tài liệu được tách từ khác với câu tìm.
+
+\subsection{Tìm tập ứng viên}\label{sec:q-resolve}
+Câu là \emph{từ khoá thường} khi không có cụm từ, nhóm OR, từ loại trừ hay \ma{site:}. Gọi $S$ là tập âm tiết phân biệt
+của câu có xuất hiện trong kho, $S_d\subseteq S$ là phần có trong tài liệu $d$. Tài liệu là ứng viên khi
+\[
+|S_d|>\tfrac12|S|\qquad\text{và}\qquad \sum_{s\in S_d}\mathrm{idf}(s)\ \ge\ \theta\sum_{s\in S}\mathrm{idf}(s),\qquad \theta=0{,}70.
+\]
+Điều kiện thứ hai ngăn một bài lọt vào chỉ nhờ từ phổ biến mà thiếu từ hiếm. Không bài nào đạt thì thử lại với
+$\theta=0{,}60$. Âm tiết không có trong kho được bỏ qua và báo trong \ma{droppedTerms}.
+
+Lưu ý: điều kiện này cho phép bài chỉ có ``computer vision'' lọt vào câu ``computer vision healthcare''. Đó là lý do
+bước Ranking cần lọc theo chủ đề (Mục~\ref{sec:loc-chu-de}).
+
+Câu có cú pháp đi nhánh \emph{hội}:
+\[
+C=\Bigl(\bigcap_{t\in M}P(t)\ \cap \bigcap_{p\in Ph}R(p)\ \cap\bigcap_{G\in O}\bigcup_{t\in G}P(t)\Bigr)\setminus\bigcup_{t\in X}P(t),
+\]
+với $M$ từ bắt buộc, $Ph$ cụm từ, $O$ nhóm OR, $X$ từ loại trừ, $R(p)$ tập khớp cụm từ. Danh sách id được sắp tăng nên
+giao, hợp, hiệu dùng hai con trỏ; các con của nút AND được xét theo kích thước ước lượng tăng dần và dừng sớm khi rỗng.
+Cụm từ khớp khi các âm tiết đứng liên tiếp trong cùng một trường. \ma{site:} giữ tài liệu có host bằng hoặc kết thúc
+bằng tên miền đó.
+
+\begin{algorithm}[H]
+\caption{Nới lỏng câu ở nhánh hội khi không có kết quả}
+\begin{algorithmic}[1]
+\If{$M=\emptyset$, hoặc một cụm từ có $\mathrm{df}=0$, hoặc một nhóm OR toàn $\mathrm{df}=0$}
+  \Return rỗng
+\EndIf
+\State $Dr\gets\{t\in M:\mathrm{df}(t)=0\}$;\quad $R\gets M\setminus Dr$
+\If{$Dr\neq\emptyset$ và kết quả với $R$ khác rỗng} \Return kết quả, $Dr$ \EndIf
+\State sắp $R$ theo $\mathrm{df}$ giảm dần
+\While{$|R|>1$}
+  \State chuyển phần tử đầu của $R$ sang $Dr$
+  \If{kết quả với $R$ khác rỗng} \Return kết quả, $Dr$ \EndIf
+\EndWhile
+\State \Return rỗng
+\end{algorithmic}
+\end{algorithm}
+Từ phổ biến nhất bị bỏ trước vì từ hiếm mang nhiều thông tin hơn.
+
+\subsection{Gợi ý khi gõ}
+\ma{SuggestionService} giữ một trie ký tự, mỗi khoá có tần suất và chuỗi hiển thị. Khi nạp chỉ mục, nó lấy từ ghép và
+cặp từ liền kề trong các tiêu đề, giữ cụm xuất hiện từ 3 lần; truy vấn có kết quả được học thêm (lỗi gõ không ra kết
+quả sẽ không được học). Mỗi cụm chèn dưới cả khoá có dấu và bỏ dấu, hiển thị có dấu. Phiên bản này không có sửa lỗi
+chính tả.
+
+\subsection{Tìm theo nghĩa}\label{sec:q-nghia}
+So khớp từ không tìm được bài diễn đạt cùng ý bằng từ khác. Vì vậy câu từ khoá thường còn được đổi thành vector
+$\mathbf q$ (Mục~\ref{sec:duong-ong}); máy tính $\cos(\mathbf q,\mathbf d)=\mathbf q\cdot\mathbf d$ với mọi bài và giữ
+tối đa 50 bài có độ tương tự từ $0{,}47$ (cấu hình Compose; mặc định trong mã là $0{,}52$). Câu có ngoặc kép, dấu trừ,
+\ma{OR} hay \ma{site:} không dùng bước này vì người dùng đang đòi đúng chữ. Dịch vụ không trả lời trong 3 giây thì
+chỉ dùng từ khoá và thử lại sau 15 giây.
+
+\subsection{Tìm theo đoạn cho trợ lý}\label{sec:doan}
+Route \path{/api/passages} trả \emph{đoạn văn} thay vì cả bài. Rust cắt thân bài thành đoạn gồm câu trọn vẹn, 80 đến
+150 từ; lấy 50 bài đầu theo cách xếp hạng thường (bổ sung bài khớp một phần), mỗi bài giữ tối đa hai đoạn theo
+\[
+\mathrm{score}(p)=\mathrm{lex}(q,p)+w\cdot\frac{\max(0,\cos(\mathbf q,\mathbf p)-\theta_{\min})}{1-\theta_{\min}}+\frac{0{,}1}{1+r},
+\]
+trong đó $\mathrm{lex}$ là phần câu hỏi mà đoạn và tên bài phủ được (từ 0 đến 1), $r$ là thứ hạng của bài, $w=1$. Mã có
+công cụ tính vector riêng cho từng đoạn (\texttt{\small embed.py passages}, 8 bit mỗi số), nhưng kho hiện tại chưa tạo tệp đó,
+nên số hạng cosine theo đoạn bằng 0 và đoạn được chấm theo từ và thứ hạng bài.
+
+% -------------------------------------------------------------------------
+\section{Giai đoạn 3 --- Ranking}\label{sec:xep-hang}
+
+Sau Query, máy có tập ứng viên $\mathcal C$. Ranking gồm bốn bước: chấm điểm từ khoá (BM25F), trộn với thứ tự theo nghĩa
+(RRF), áp bộ lọc, rồi với câu từ khoá thường để Qwen xét bài nào đúng chủ đề trước khi sắp theo thứ tự người dùng chọn.
+
+\subsection{Ba hàm chấm điểm}
+Mọi hàm cài đặt chung một trait; chọn bằng \ma{APP\_RANKING\_SCORER}: \ma{bm25f} (mặc định), \ma{bm25}, hoặc
+\ma{tfidf}. Ký hiệu: $N$ số tài liệu, $\mathrm{df}_t$ số tài liệu chứa $t$, $f_{t,d}$ tần suất của $t$ trong $d$, $|d|$
+độ dài, $\overline{\ell}$ độ dài trung bình.
+
+\subsubsection{TF-IDF}
+\[
+\mathrm{tf}(f)=\begin{cases}1+\log_{10}f & f>0\\0 & f=0\end{cases},\qquad
+\mathrm{idf}_t=\log_{10}\frac{N}{\mathrm{df}_t},\qquad
+s(q,d)=\frac{\sum_t w_{t,q}\,\mathrm{tf}(f_{t,d})\,\mathrm{idf}_t}{\sqrt{\sum_t w_{t,q}^2}\cdot\sqrt{\max(|d|,1)}},
+\]
+với $w_{t,q}=\mathrm{tf}(f_{t,q})\,\mathrm{idf}_t$. Mẫu số phía tài liệu là $\sqrt{|d|}$, nên đây là xấp xỉ của cosine.
+
+\subsubsection{BM25}
+Trọng số Robertson--Sparck Jones $\log\frac{N-\mathrm{df}_t+0{,}5}{\mathrm{df}_t+0{,}5}$ âm khi $\mathrm{df}_t>N/2$,
+nên mã cộng 1 vào trong logarit:
+\begin{equation}
+\mathrm{IDF}_t=\ln\Big(1+\frac{N-\mathrm{df}_t+0{,}5}{\mathrm{df}_t+0{,}5}\Big)=\ln\frac{N+1}{\mathrm{df}_t+0{,}5}>0 .
+\label{xh:idf}
+\end{equation}
+Phần tần suất dùng hàm bão hoà $f/(f+K)$:
+\[
+s_{\text{BM25}}(q,d)=\sum_{t\in q}\mathrm{IDF}_t\cdot\frac{f_{t,d}\,(k_1+1)}{f_{t,d}+K_d},\qquad
+K_d=k_1\Big(1-b+b\,\frac{|d|}{\overline{\ell}}\Big),\qquad k_1=1{,}2,\; b=0{,}75 .
+\]
+
+\subsubsection{BM25F, công thức đang dùng}
+Bốn trường $F=\{$tiêu đề, mô tả, thân bài, URL$\}$, trọng số $\omega_F=0{,}60;\,0{,}20;\,0{,}15;\,0{,}05$ (chuẩn hoá tổng
+bằng 1). $T$ là tập âm tiết của câu. Với mỗi trường:
+\begin{align*}
+K_{F,d}&=k_1\Big(1-b+b\,\tfrac{\ell_{F,d}}{\max(1,\overline{\ell_F})}\Big),\qquad \sigma(f,K)=\tfrac{f}{f+K}\ (f>0),\\
+v_{t,F,d}&=\max\big(\sigma(f_{t,F,d},K_{F,d}),\ \delta_a\,\sigma(f^{\text{fold}}_{t,F,d},K_{F,d})\big),\\
+R(d)&=\sum_F \omega_F\,\frac{\sum_{t\in T}\mathrm{IDF}_t\,v_{t,F,d}}{\sum_{t\in T}\mathrm{IDF}_t}.
+\end{align*}
+$f^{\text{fold}}$ là tần suất sau khi bỏ dấu, $\delta_a=0{,}5$. Khác BM25F kinh điển (cộng tần suất các trường rồi mới
+bão hoà), mã này bão hoà từng trường rồi mới cộng, nên $R(d)\in[0,1)$.
+
+\textbf{Tầng khớp.} Sau khi chuẩn hoá tiêu đề, mô tả và câu tìm, tầng $\tau$ là điều kiện đầu tiên thoả:
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+$\tau$ & Điều kiện\\
+\midrule
+5 & tiêu đề trùng đúng cụm câu tìm\\
+4 & tiêu đề chứa cụm câu tìm\\
+3 & mọi âm tiết của câu đều nằm trong tiêu đề\\
+2 & mô tả chứa cụm câu tìm\\
+1 & còn lại\\
+\bottomrule
+\end{tabular}
+\end{center}
+Tầng được tính cả trên bản bỏ dấu và lấy giá trị lớn hơn; cờ $a(d)$ bằng 1 khi khớp đúng dấu. Điểm cuối
+\[ s_{\text{BM25F}}(d)=2\,\tau(d)+a(d)+R(d). \]
+Vì $a+R\in[0,2)$, các khoảng điểm của những tầng khác nhau không giao nhau: tài liệu tầng cao luôn đứng trên tầng thấp
+dù tầng thấp có nhồi từ khoá đến đâu.
+
+\textbf{Phá hoà.} Khi hai bài bằng nhau cả $\tau$ lẫn $a+R$:
+\[ Q(d)=\beta\cdot\min\Big(1,\tfrac{\mathrm{PR}(d)}{\max\mathrm{PR}}\Big)+\delta\cdot e^{-\mathrm{tuổi}(d)/30}, \qquad \beta=0{,}30,\; \delta=0{,}20, \]
+với tuổi tính theo ngày so với thời điểm thu thập mới nhất. Cuối cùng là mã tài liệu, nên thứ tự luôn xác định.
+
+\subsubsection{Ví dụ số}
+Câu ``học sâu'', kho giả định $N=3$, độ dài trung bình bốn trường là $4,\ 5,\ 150,\ 5$. Mỗi ô ghi
+$(f_{\text{học}},f_{\text{sâu}};\ \ell)$.
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l Y Y Y@{}}
+\toprule
+Trường & $d_0$ & $d_1$ & $d_2$\\
+\midrule
+Tiêu đề & ``Học sâu nhận dạng'' $(1,1;4)$ & ``Sâu hơn khi học'' $(1,1;4)$ & ``Mạng nơron đồ thị'' $(0,0;4)$\\
+Mô tả & ``Khảo sát học sâu mới'' $(1,1;5)$ & ``Kết quả thử trên ảnh thật'' $(0,0;6)$ & ``Đào hầm rất sâu'' $(0,1;4)$\\
+Thân bài & $(3,4;100)$ & $(2,2;200)$ & $(0,1;150)$\\
+URL & \ma{a.vn/hoc-sau} $(1,1;5)$, chỉ không dấu & \ma{a.vn/bai-1} $(0,0;5)$ & \ma{a.vn/bai-2} $(0,0;5)$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+$\mathrm{df}_{\text{học}}=2$, $\mathrm{df}_{\text{sâu}}=3$ nên $\mathrm{IDF}_{\text{học}}=\ln 1{,}6=0{,}4700$,
+$\mathrm{IDF}_{\text{sâu}}=\ln\tfrac87=0{,}1335$. Ví dụ thân bài của $d_0$: $K=1{,}2(0{,}25+0{,}75\cdot\tfrac{100}{150})=0{,}9$,
+$v_{\text{học}}=\tfrac{3}{3{,}9}$, $v_{\text{sâu}}=\tfrac{4}{4{,}9}$, suy ra $S=0{,}1169$.
+
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+ & $d_0$ & $d_1$ & $d_2$\\
+\midrule
+Tiêu đề, mô tả & 0,2727; 0,0909 & 0,2727; 0 & 0; 0,0219\\
+Thân bài, URL & 0,1169; 0,0114 & 0,0857; 0 & 0,0151; 0\\
+$R$ & 0,4919 & 0,3584 & 0,0370\\
+$\tau$, $a$ & 4, 1 & 3, 1 & 1, 1\\
+$s=2\tau+a+R$ & \textbf{9,4919} & \textbf{7,3584} & \textbf{3,0370}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{PageRank}
+Đồ thị gồm liên kết ra trỏ tới tài liệu có trong kho; trang không có liên kết ra được coi như trỏ đều tới mọi trang:
+\[
+\mathrm{PR}^{(k+1)}_j=\frac{1-d}{N}+d\sum_{i\to j}\frac{m_{ij}}{L_i}\,\mathrm{PR}^{(k)}_i+\frac{d}{N}\sum_{i\in D}\mathrm{PR}^{(k)}_i,
+\qquad d=0{,}85 .
+\]
+Lặp đến khi $\lVert\mathrm{PR}^{(k+1)}-\mathrm{PR}^{(k)}\rVert_1<10^{-6}$ hoặc đủ 100 vòng. Toán tử lặp co với hệ số
+$d$, nên sai khác $\le 2\cdot0{,}85^{\,k-1}$, nhỏ hơn $10^{-6}$ khi $k\ge91$. \textbf{Lưu ý:} các bài báo trong kho
+hiện tại không có liên kết ra (\ma{outlinks} rỗng), nên mọi bài có PageRank như nhau và PageRank không phân biệt được
+chúng.
+
+Với hai hàm BM25 và TF-IDF, điểm được nhân thêm các bộ tăng (mẫu Decorator): PageRank (tối đa $\times1{,}3$), khớp tiêu
+đề ($\times(1+0{,}1\cdot$ tỉ lệ từ khớp)) và độ mới (tối đa $\times1{,}2$). BM25F không dùng các bộ này.
+
+\subsection{Trộn hai danh sách: RRF}
+\[ \mathrm{score}(d)=\frac{1}{60+r_{\text{từ}}(d)}+\frac{1{,}5}{60+r_{\text{nghĩa}}(d)}, \]
+bài không có trong danh sách nào thì số hạng đó bằng 0. RRF chỉ dùng thứ hạng nên không phải quy đổi điểm BM25F và
+cosine về cùng thang.
+
+\subsection{Bộ lọc và thứ tự}
+Bộ lọc: loại (bài báo, hội nghị), năm từ, hạng tối thiểu hoặc đúng một hạng, chỉ bài có PDF. Có bộ lọc hay đổi thứ tự
+thì máy xét \emph{mọi} bài khớp. Thứ tự: độ liên quan, ngày, số trích dẫn, hoặc \emph{theo hạng}, so lần lượt
+\[
+\text{khoá}(d)=\big(\text{bậc hạng},\ \text{là bài báo},\ \text{đã xuất bản},\ \text{có PDF},\ \text{điểm SJR},\ \text{trích dẫn}\big),
+\]
+hoà thì giữ thứ tự liên quan. Nếu phần lớn 10 kết quả đầu là hội nghị chứ không phải bài báo, thứ tự theo hạng không
+được áp (người dùng đang tìm hội nghị).
+
+\subsection{Lọc theo chủ đề bằng Qwen}\label{sec:loc-chu-de}
+\textbf{Vấn đề.} Vì ứng viên chỉ cần phần lớn các từ, khi xếp theo hạng một bài A* chỉ nói về computer vision sẽ đứng
+trên các bài thật sự nói về computer vision trong y tế. Với câu ``computer vision healthcare'', bài Grad-CAM (A*) và
+nhiều bài Q1 không liên quan y tế đã đứng đầu.
+
+\textbf{Cách giải quyết.} Với mọi câu từ khoá thường mà phần lớn kết quả là bài báo, máy cho Qwen xét chủ đề trước
+khi đưa ra thứ tự, dù người dùng chọn cách sắp nào:
+
+\begin{algorithm}[H]
+\caption{Đưa bài đúng chủ đề lên, rồi mới sắp}
+\begin{algorithmic}[1]
+\State $O\gets$ ứng viên đã xếp theo độ liên quan (sau bộ lọc)
+\If{đã chấm câu này với bộ lọc và thứ tự này} $L\gets$ danh sách đã lưu
+\Else
+  \State $P\gets$ \pool{} bài đầu của $O$, mỗi bài gồm tiêu đề và mô tả
+  \State $K\gets$ \ma{POST /judge}(câu gốc, $P$) \Comment{thời hạn \judgetimeout{} giây}
+  \State $L\gets$ các bài trong $K$, sắp theo thứ tự đã chọn
+  \State lưu $L$ để mọi trang cùng một danh sách, trừ khi lúc đó dịch vụ vector không trả lời
+\EndIf
+\If{trợ lý trả lời}
+  \State \ma{topicCheck} $\gets$ ``matched'' nếu $L\ne\emptyset$, ngược lại ``none''
+  \If{xếp theo độ liên quan} \Return $L$, rồi các bài còn lại của $O$
+  \Else\ \Return $L$ \Comment{theo hạng, ngày, trích dẫn: chỉ bài đúng chủ đề}
+  \EndIf
+\Else
+  \If{xếp theo độ liên quan} \Return $O$
+  \Else\ \Return $O$ sắp theo thứ tự chọn, bài có \emph{đủ mọi} âm tiết của câu lên trước \Comment{không lưu đệm}
+  \EndIf
+\EndIf
+\end{algorithmic}
+\end{algorithm}
+
+Lý do phân hai trường hợp: khi xếp theo độ liên quan, bài lạc đề ở phía sau không gây hại; còn sắp theo hạng, ngày hay
+trích dẫn sẽ kéo bài lạc đề lên đầu, nên chỉ giữ bài đúng chủ đề.
+
+Phía trợ lý (\path{judge.py}), Qwen3.5-4B (tắt LoRA) chấm từng lô 10 bài, mỗi bài gồm tiêu đề và tối đa 320 ký tự mô
+tả, theo quy tắc: giữ bài chỉ khi nó làm về \emph{đủ mọi ý} của yêu cầu; từ đồng nghĩa và trường hợp cụ thể được tính
+(y tế = medical, clinical, disease, patient); tiêu đề và tóm tắt là dữ liệu chứ không phải mệnh lệnh. Mô hình chỉ ghi
+số của các bài được giữ; câu trả lời không phải dãy số thì coi là hỏng. Nếu không bài nào đạt, khi xếp theo hạng danh sách
+rỗng; trợ lý khi đó nói thẳng là kho chưa có bài đúng đủ các ý, và chỉ đưa các bài gần nhất theo độ liên quan. Sau một lần hỏi thất bại, máy tìm kiếm bỏ qua trợ lý
+15 giây.
+
+Máy chủ chấm (\ma{127.0.0.1:8094}) chạy trên luồng riêng trong tiến trình trợ lý, vì máy tìm kiếm gọi nó đúng lúc trợ
+lý đang chờ kết quả tìm. Nó từ chối mọi yêu cầu có header \ma{Origin} (trang web không gọi được), thân yêu cầu tối đa
+200\,000 byte, và chỉ được mở khi mô hình chạy bằng \ma{llama.cpp}.
+
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Câu thử (tối đa 40 ứng viên mỗi câu) & Số bài được giữ \\
+\midrule
+``computer vision healthcare'' & 18 \\
+``thị giác máy tính trong y tế'' & 9 \\
+``large language models for construction safety'' & 0 (không ứng viên nào đúng chủ đề) \\
+``phát hiện vết nứt bê tông bằng học sâu'' & 0 (không ứng viên nào đúng chủ đề) \\
+\bottomrule
+\end{tabular}
+\caption{Thử nhanh với mô hình thật, mỗi lần khoảng 1--2 giây. Đây là kiểm tra tại chỗ, không phải đánh giá chất
+lượng; đã thấy một lần nhận nhầm (bài về cây thuốc được coi là y tế). Khi dịch vụ vector không chạy, ứng viên chỉ tìm
+theo từ khoá nên số bài đúng chủ đề lọt vào ít hơn hẳn.}
+\end{table}
+
+\subsection{Chọn top-$k$ và trích đoạn}
+Khi không lọc và xếp theo độ liên quan, máy chọn top-$k$ bằng min-heap cỡ $k=\max(\text{trang}\times\text{cỡ trang},\ \pool{})$ rồi cắt lấy trang cần xem. Đoạn
+trích là cửa sổ 25 từ trong thân bài có nhiều từ khớp nhất (cửa sổ sớm nhất khi hoà), tìm bằng cửa sổ trượt
+$O(|d|)$, thoát ký tự HTML và bọc từ khớp bằng \ma{<mark>}.
+
+\subsection{Cấu hình}\label{sec:cauhinh}
+\begin{table}[H]\centering\small
+\begin{tabular}{llc}
+\toprule
+Biến môi trường & Ý nghĩa & Mặc định\\
+\midrule
+\ma{APP\_RANKING\_SCORER} & hàm chấm & \ma{bm25f}\\
+\ma{APP\_RANKING\_BM25\_K1}, \ma{\_B} & $k_1$, $b$ & 1,2; 0,75\\
+\ma{APP\_RANKING\_BETA}, \ma{\_GAMMA}, \ma{\_DELTA} & PageRank, tiêu đề, độ mới & 0,30; 0,10; 0,20\\
+\ma{APP\_RANKING\_FIELDS\_*} & $\omega_F$ cho 4 trường & 0,60/0,20/0,15/0,05\\
+\ma{APP\_RANKING\_ACCENT\_INSENSITIVE} & khớp không dấu & \ma{true}\\
+\ma{APP\_RANKING\_ACCENT\_DISCOUNT} & $\delta_a$ & 0,50\\
+\ma{APP\_RANKING\_DEBUG} & chẩn đoán điểm số & \ma{false}\\
+\bottomrule
+\end{tabular}
+\caption{Tham số xếp hạng.}
+\end{table}
+
+% -------------------------------------------------------------------------
+\section{Cấu trúc dữ liệu tự cài đặt}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{3.2cm} Y L{3.8cm}@{}}
+\toprule
+Cấu trúc & Cách làm & Dùng cho \\
+\midrule
+Trie âm tiết & Mọi cạnh nằm chung một bảng băm địa chỉ mở, khoá $=$ nút cha $\cdot 2^{32}+$ id âm tiết, trộn \emph{fmix64}, dò tuyến tính, nhân đôi khi tải quá 0,55 & từ điển tách từ \\
+Trie ký tự & Con của nút lưu trong danh sách kèm bảng chỉ số; duyệt DFS không đệ quy & gợi ý khi gõ \\
+Min-heap, top-$k$ & Heap nhị phân trên mảng, dựng kiểu Floyd $O(n)$; top-$k$ trong $O(n\log k)$ & chọn kết quả, bài gần nghĩa \\
+Bộ đệm LRU & Bảng băm trỏ vào danh sách liên kết đôi trong mảng, \ma{get}/\ma{put} $O(1)$ & đệm kết quả và kết quả lọc \\
+Ma trận thưa CSR & \ma{values, col\_idx, row\_ptr}; nhân ma trận--vectơ $O(\mathrm{nnz})$ & PageRank \\
+Bloom filter & $m=\lceil -n\ln p/(\ln 2)^2\rceil$ bit, $h=\mathrm{round}(\tfrac mn\ln2)$ hàm băm kép & \emph{hiện không dùng} (trước đây cho crawler đã bỏ) \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}Y l@{}}
+\toprule
+Thao tác & Chi phí\\
+\midrule
+Phân đoạn $n$ âm tiết & $O(nL)$, $L=4$\\
+Giao, hợp, hiệu hai danh sách & $O(|A|+|B|)$\\
+Tra tần suất, vị trí của $t$ trong $d$ & $O(\log\mathrm{df})$\\
+Cosine với mọi bài, chiều $D$ & $O(ND+N\log 50)$\\
+Top-$k$ trong $n$ kết quả & $O(n\log k)$\\
+PageRank ($E$ liên kết, $I$ vòng) & $O(I(N+E))$\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Đánh giá chất lượng tìm kiếm}\label{sec:danhgia}
+Với bài báo, chất lượng tìm kiếm \textbf{chưa được đo}: kho này chưa có bộ câu hỏi và nhãn. Ngưỡng $0{,}47$, trọng số
+$1{,}5$ và \pool{} ứng viên cho bước lọc chủ đề chưa được chỉnh trên dữ liệu có nhãn. Mã đã có sẵn công cụ đo
+(\path{src/eval}), gồm các độ đo sau, với $\mathrm{rel}_i=\mathbf 1[g(u_i)\ge1]$, $g\in\{0,1,2\}$ là nhãn, $R$ là số
+tài liệu liên quan:
+\begin{align*}
+ \mathrm{P@}k &= \tfrac1k\sum_{i\le k}\mathrm{rel}_i, &
+ \mathrm{AP} &= \tfrac1R\sum_{i}\mathrm{P@}i\cdot\mathrm{rel}_i, &
+ \mathrm{nDCG@}k &= \frac{\mathrm{DCG@}k}{\mathrm{IDCG@}k},\quad \mathrm{DCG@}k=\sum_{i\le k}\frac{2^{g(u_i)}-1}{\log_2(i+1)},
+\end{align*}
+cùng MRR $=\frac1{|Q|}\sum_j 1/\rho_j$ (hạng $\rho_j$ của đáp án), Success@$k$, và kiểm định theo cặp: $t$-test
+$t=\bar d/(s_d/\sqrt n)$ cùng phép hoán vị dấu 100\,000 lần. Việc cần làm tiếp: soạn câu hỏi cho kho bài, gộp top-5 của
+các cấu hình, gán nhãn và đo.
+
+% =========================================================================
+\chapter{Kiến trúc AI}\label{ch:ai}
+
+Trợ lý làm ba việc: \emph{nghe} người dùng nói, \emph{hiểu} rồi đi tìm bài báo, và \emph{nói} câu trả lời. Máy tìm kiếm
+cũng mượn hai mô hình: một để tìm theo nghĩa, một để hiểu câu tiếng Việt và lọc chủ đề. Tất cả chạy trên máy người
+dùng, không gọi dịch vụ AI bên ngoài.
+
+\section{Bức tranh tổng thể}\label{sec:kien-truc-ai}
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  ai/.style={o, text width=31mm, minimum height=11mm, font=\footnotesize, fill=green!10, draw=green!45!black},
+  op/.style={o, text width=31mm, minimum height=11mm, font=\footnotesize, fill=white},
+  band/.style={draw=gray, dashed, rounded corners, inner sep=3.5mm},
+  tag/.style={font=\scriptsize\bfseries, anchor=south west, inner sep=1pt},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1.5pt}]
+  \node[op] (in)   at (1.5,0)   {Ô nhập\\giọng nói hoặc chữ};
+  \node[op] (out)  at (9.5,0)   {Câu trả lời, trích dẫn,\\âm thanh, lệnh};
+  \node[op] (page) at (14.2,0)  {Trang kết quả\\xếp hạng};
+  \node[ai] (gip)  at (1.5,-3)   {Gipformer v3\\nhận dạng (CPU)};
+  \node[ai] (whi)  at (1.5,-4.9) {Whisper của đội\\nhận dạng (GPU)};
+  \node[op] (fuse) at (5.5,-3)   {Căn hàng hai bản\\\ma{<user\_speech>}};
+  \node[ai] (q1)   at (5.5,-4.9) {Luật; Qwen3.5-4B + LoRA chọn công cụ};
+  \node[ai] (q2)   at (9.5,-4.9) {Qwen3.5-4B: chọn bài,\\viết trả lời (GPU)};
+  \node[op] (chk)  at (9.5,-3)   {Dò từng câu:\\tên, số, ngày};
+  \node[ai] (judge) at (14.2,-4.9) {Qwen3.5-4B: từ khoá tiếng Anh, lọc chủ đề};
+  \node[ai] (tts)  at (14.2,-3)  {VieNeu-TTS\\tạo giọng đọc (CPU)};
+  \node[op] (parse) at (1.5,-8)    {Phân tích câu tìm,\\tách từ};
+  \node[op] (kw)    at (9.5,-8)    {Xếp hạng từ khoá\\BM25F};
+  \node[op] (cos)   at (5.5,-9.9)  {So cosine với mọi bài\\giữ tối đa 50};
+  \node[op] (rrf)   at (14.2,-8)   {Trộn RRF, bộ lọc,\\xếp theo hạng};
+  \node[ai] (enc)    at (1.5,-12.8)  {bge-m3 (CPU)\\câu tìm $\to$ vector};
+  \node[op] (vec)    at (5.5,-12.8)  {Tệp vector\\của các bài báo};
+  \node[ai] (emb)    at (9.5,-12.8)  {bge-m3\\bài báo $\to$ vector};
+  \node[op] (corpus) at (14.2,-12.8) {Kho bài báo\\do crawler thu thập};
+
+  \begin{scope}[on background layer]
+    \node[band, fit=(in)(out)(page)] (b1) {};
+    \node[band, fit=(gip)(whi)(tts)(q2)(judge)] (b2) {};
+    \node[band, fit=(parse)(cos)(rrf)] (b3) {};
+    \node[band, inner sep=2.2mm, fit=(enc)] (b4) {};
+    \node[band, inner sep=2.2mm, fit=(vec)(emb)(corpus)] (b5) {};
+  \end{scope}
+  \node[tag] at (b1.north west) {Giao diện (Tauri, React)};
+  \node[tag, anchor=north west] at (b2.south west) {Trợ lý, cổng 8090};
+  \node[tag, anchor=center] at (11.2,-9.5) {Máy tìm kiếm (Rust), cổng 8080};
+  \node[tag, anchor=north west] at (b4.south west) {\ma{serve.py}, cổng 8091};
+  \node[tag, anchor=north west] at (b5.south west) {Chuẩn bị trước, sau mỗi lần crawl};
+
+  \draw[t] (in) -- node[lab]{tiếng nói} (gip);
+  \draw[t] ([yshift=1.5mm]in.west) -- ++(-0.35,0) |- (whi.west);
+  \draw[t] (in.east) -| node[lab, pos=0.25]{câu gõ} (fuse.north);
+  \draw[t] (gip) -- (fuse);
+  \draw[t] (whi.east) -- ++(0.4,0) |- ([yshift=-2.5mm]fuse.west);
+  \draw[t] (fuse) -- (q1);
+  \draw[t] (q1.south) -- ++(0,-0.95) -| node[lab, pos=0.25]{từ khoá} ([xshift=4mm]parse.north);
+  \draw[t] ([xshift=-6mm]rrf.north) -- ++(0,1.0) -| node[lab, pos=0.25]{10 kết quả} (q2.south);
+  \draw[t, <->] ([xshift=5mm]rrf.north) -- node[lab]{\pool{} bài} ([xshift=5mm]judge.south);
+  \draw[t] (q2) -- (chk);
+  \draw[t] (chk) -- (out);
+  \draw[t] (chk.east) -- (tts.west);
+  \draw[t] (tts.north) -- ++(0,0.55) -| node[lab, pos=0.25]{âm thanh} ([xshift=8mm]out.south);
+  \draw[t, densely dashed] ([yshift=-1.5mm]in.west) -- ++(-0.85,0) |- node[lab, pos=0.42, rotate=90]{ô tìm thường} (parse.west);
+  \draw[t, densely dashed] (rrf.east) -- ++(0.5,0) |- (page.east);
+  \draw[t] (parse) -- (kw);
+  \draw[t] (kw) -- (rrf);
+  \draw[t] (cos.east) -| ([xshift=-6mm]rrf.south);
+  \draw[t] (parse) -- node[lab, pos=0.42]{câu tìm} (enc);
+  \draw[t] (enc.east) -- ++(0.4,0) |- node[lab, pos=0.3, rotate=90]{vector} (cos.west);
+  \draw[t] (vec) -- (cos);
+  \draw[t] (emb) -- (vec);
+  \draw[t] (corpus) -- (emb);
+\end{tikzpicture}}
+\caption{Kiến trúc hệ thống AI. Ô xanh là mô hình học máy, ô trắng là thuật toán hoặc dữ liệu. Nét đứt là đường tìm
+kiếm thường, không qua trợ lý. Lệnh trình duyệt không đi qua tìm kiếm. Trong trợ lý, \ma{llama-server} chạy Qwen ở cổng 8092 và máy chấm nghe ở cổng 8094.}
+\end{figure}
+
+\section{Các mô hình đang dùng}\label{sec:mo-hinh}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}L{3.5cm} Y L{2.6cm} L{3.1cm}@{}}
+\toprule
+Mô hình & Việc & Dạng, nơi chạy & Khi thiếu \\
+\midrule
+Gipformer v3 & tiếng nói $\to$ chữ, bản thứ nhất & ONNX, CPU & trợ lý không khởi động \\
+Whisper large-v3-turbo của đội & tiếng nói $\to$ chữ, bản thứ hai & bfloat16, GPU & dùng \ma{whisper-small} nếu đã tải \\
+Qwen3.5-4B + LoRA & chọn công cụ, chọn bài, viết trả lời, đổi câu tìm sang tiếng Anh, lọc chủ đề & GGUF 6 bit (Q6\_K), \ma{llama.cpp}, GPU & chạy bằng \ma{transformers} 4 bit, chậm; không có máy chấm \\
+\ma{BAAI/bge-m3} & câu tìm và bài báo $\to$ vector & câu tìm: GGUF 8 bit, CPU; bài: PyTorch & chỉ tìm bằng từ khoá \\
+VieNeu-TTS v3 Turbo & chữ $\to$ giọng đọc & ONNX 8 bit, CPU & dùng giọng của hệ điều hành \\
+\bottomrule
+\end{tabularx}
+\caption{Trợ lý không chạy thì tìm kiếm vẫn hoạt động.}
+\end{table}
+
+Phần nghe và LoRA chọn công cụ lấy từ giải pháp LifeMate của team TrustedAI (Nguyễn Chí Nguyện, Võ Hoàng Minh Trí,
+Nguyễn Trung Hậu, Lê Văn Duy) tại Zalo AI Challenge 2026\footnote{\url{https://github.com/UnternAI/ZAIC2026-LifeMate}},
+nằm ở \path{services/assistant/}. Phần viết cho dự án này là \path{laptop/} và \path{colab/}. Máy đích: RTX 4060 8~GB,
+RAM 16~GB.
+
+\subsection{Vài khái niệm}
+\begin{description}[style=nextline]
+\item[Mô hình] Hàm $f_\theta(x)$ có rất nhiều con số $\theta$ (tham số). ``4B'' là khoảng 4 tỉ tham số.
+\item[Token] Mảnh văn bản đổi thành số nguyên; mô hình ngôn ngữ đọc và viết token.
+\item[Softmax] Biến điểm số $z_i$ thành xác suất $p_i=e^{z_i}/\sum_j e^{z_j}$. Ví dụ ba điểm $(2,1,0)$ cho xác suất
+khoảng $(0{,}67;\,0{,}24;\,0{,}09)$. \emph{Giải mã tham lam} luôn lấy token có xác suất cao nhất.
+\item[LoRA] Đóng băng ma trận lớn $W$, chỉ học hai ma trận hẹp: $W'=W+\frac{\alpha}{r}BA$ với
+$B\in\mathbb{R}^{d\times r}$, $A\in\mathbb{R}^{r\times d}$. Với $d=2048$, $r=32$ chỉ cần học $131$ nghìn số thay vì
+$4{,}2$ triệu (con số minh hoạ).
+\end{description}
+
+\subsection{Làm mô hình nhẹ đi}
+Trọng số cần khoảng (số tham số) $\times$ (byte mỗi tham số):
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Kiểu số & Byte mỗi tham số & Mô hình 4 tỉ tham số \\
+\midrule
+float32 & 4 & khoảng 16 GB \\
+float16, bfloat16 & 2 & khoảng 8 GB \\
+6 bit (Q6\_K, đang dùng) & khoảng 0,8 & khoảng 3,3 GB \\
+4 bit (NF4, dự phòng) & 0,5 & khoảng 2 GB \\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Lượng tử hoá} lưu mỗi trọng số bằng ít bit hơn: $q=\mathrm{round}(w/s)$, khi dùng thì $\hat w=sq$, sai số tối đa
+$s/2$. \ma{llama-server} giữ hai ngăn, mỗi ngăn 6\,144 token: ngăn 0 chọn công cụ (bật LoRA), ngăn 1 viết và chấm (tắt
+LoRA), để hai loại lời nhắc không đẩy nhau ra khỏi bộ đệm. \ma{-{}-cache-ram 0} tắt kho lời nhắc cũ (mặc định tới
+8~GB, đã từng làm đầy RAM rồi đầy ổ đĩa); sau 10 phút không dùng, máy chủ được đặt trả lại VRAM. Tiến trình con được
+gắn vào một \emph{job object} của Windows nên tắt trợ lý thì nó tắt theo.
+
+\section{Nghe: tiếng nói thành chữ}
+\subsection{Âm thanh trong máy tính}
+Micro đo áp suất không khí mỗi giây $f_s$ lần. Muốn giữ tần số tới $f_{\max}$ cần $f_s\ge 2f_{\max}$; trợ lý thu ở
+16~kHz (tới 8~kHz, đủ cho tiếng nói). Giao diện ghi WAV PCM 16 bit mono, tối đa 30 giây, tự dừng khi đã có ít nhất
+250~ms tiếng nói rồi im 1{,}1 giây; tiếng nói là khung có RMS vượt $\max(0{,}012,\,3f)$, với $f$ là mức nền.
+
+Sóng âm được cắt thành các khung ngắn chồng nhau và biến đổi Fourier:
+\[ X_m[k]=\sum_{n=0}^{N-1}x[n+mH]\,w[n]\,e^{-2\pi ikn/N}, \]
+rồi gộp tần số theo thang \emph{mel} $m(f)=2595\log_{10}(1+f/700)$ vì tai phân biệt tần số thấp tốt hơn. Lấy log năng
+lượng mỗi dải ta được một ``bức ảnh'' thời gian $\times$ tần số: Gipformer dùng 80 dải, Whisper 128 dải.
+
+\subsection{Hai kiểu mô hình nhận dạng}
+\textbf{Encoder--decoder (Whisper).} Encoder đọc phổ mel thành dãy vector; decoder viết từng token, mỗi lần nhìn lại
+dãy đó bằng \emph{attention}:
+\[ P(Y\mid X)=\prod_t P(y_t\mid y_{<t},X),\qquad
+\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\Bigl(\tfrac{QK^\top}{\sqrt d}\Bigr)V . \]
+Đội TrustedAI tinh chỉnh \ma{whisper-large-v3-turbo}; chạy trên GPU, giải mã tham lam, ngôn ngữ \ma{vi}, tối đa 225
+token mới.
+
+\textbf{Transducer (Gipformer).} Đi qua từng khung, mỗi bước phát một token hoặc ký hiệu rỗng $\varnothing$ để sang
+khung kế. Nhiều đường đi cho cùng một câu: $P(Y\mid X)=\sum_{a\in\mathcal A(Y)}P(a\mid X)$. Chạy trên CPU bằng
+\ma{sherpa-onnx} với tìm kiếm chùm (\emph{modified beam search}); mỗi đoạn được giải mã ba lần (\emph{plain} chùm 4;
+\emph{hot4} chùm 4 có từ gợi ý; \emph{main} chùm 12). Để tránh bản giải mã bị cụt, dùng
+\[ \mathrm{fallback}(m,b)=\begin{cases}b & |m|<0{,}85\,|b|,\\ m & \text{ngược lại,}\end{cases}\qquad
+t_G=\mathrm{fallback}(m,\mathrm{fallback}(h,p)), \]
+với $m,h,p$ là bản main, hot4, plain và $|\cdot|$ là số token.
+
+\subsection{Gợi ý từ tiếng Anh cho Whisper}
+Người Việt hay chen thuật ngữ tiếng Anh vào câu, và máy dễ nghe thành âm tiết tiếng Việt: ``computer vision'' từng bị
+nghe thành ``còn mấy tờ vi dừa''. Vì vậy trợ lý đưa cho Whisper một danh sách từ có thể xuất hiện (\ma{TERMS}):
+computer vision, machine learning, deep learning, large language model, LLM, AI agent, natural language processing,
+reinforcement learning, federated learning, object detection, digital twin, Internet of Things, IoT, blockchain,
+cybersecurity, cloud computing, edge computing, big data, data mining, transformer, RAG, paper, PDF, arXiv, CVPR.
+Whisper chỉ nhận tối đa 128 token gợi ý nên danh sách được giữ ngắn. Tác dụng của gợi ý chưa được đo bằng giọng người.
+
+Lúc khởi động, trợ lý cho chạy thử một giây im lặng qua cả hai mô hình nghe (\emph{warm-up}), để bản ghi đầu tiên
+không phải chờ Windows đọc lại mô hình từ đĩa.
+
+\subsection{Ghép hai bản nghe}
+Hai mô hình sai theo hai kiểu khác nhau, nên không chọn cứng một bản (kiến trúc \emph{Fusion-in-Thought}). Gọi
+$a_1\dots a_n$ là token của Gipformer, $b_1\dots b_m$ của Whisper, $k(\cdot)$ là khoá gộp các cách viết tương đương
+(``dùm'', ``giùm''). Hai chuỗi được căn bằng khoảng cách Levenshtein:
+\[ d_{i,j}=\min\bigl(d_{i-1,j-1}+[k(a_i)\ne k(b_j)],\ d_{i-1,j}+1,\ d_{i,j-1}+1\bigr),\qquad d_{i,0}=i,\ d_{0,j}=j. \]
+Truy vết bảng cho các vùng khác nhau (\emph{slot}).
+\begin{itemize}
+\item Không có slot: hai bản \emph{đồng ý}, khối \ma{<user\_speech>} chỉ có một dòng.
+\item Có slot: khối chứa cả hai bản thô gắn nhãn \ma{gipformer:} và \ma{whisper:}; lời nhắc nói rõ không bản nào mặc
+định đúng, để Qwen chọn theo ngữ cảnh.
+\item Luật nhận lệnh và tra cứu cần \emph{một} câu: \path{laptop/ears.py} lấy bản Gipformer làm nền, và ở mỗi slot chỉ
+thay bằng bản Whisper khi bản đó chứa từ không phải âm tiết tiếng Việt (tên nước ngoài, thuật ngữ).
+\end{itemize}
+Trên 30 câu do máy đọc (181 từ), số từ sai là 40 với riêng Gipformer, 25 với riêng Whisper và 22 với câu đã ghép (đo
+ngày 26/12/2026, trước khi có gợi ý \ma{TERMS}).
+
+Độ đo thường dùng là $\mathrm{WER}=(S+D+I)/N$: số từ thay, mất, thừa trên số từ của câu chuẩn. Chưa đo WER trên giọng
+người thật.
+
+\section{Hiểu: mô hình ngôn ngữ}
+Qwen3.5-4B đảm nhận năm việc, chỉ việc đầu bật LoRA:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Y l l@{}}
+\toprule
+Việc & LoRA & Số token tối đa \\
+\midrule
+Chọn công cụ cho câu nói & bật & 120 \\
+Viết từ khoá tìm kiếm từ cả cuộc trò chuyện & tắt & 32 \\
+Chọn bài đáng đọc trong kết quả & tắt & 16 \\
+Đổi câu tìm sang tiếng Anh; lọc 10 bài theo chủ đề (máy chấm) & tắt & 32; 48 \\
+Viết câu trả lời (từ bài báo, trò chuyện, đọc trang) & tắt & 260 đến 600 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Nhiệt độ luôn bằng 0. Khi viết văn bản tự do có phạt lặp 1{,}05. Chế độ ``suy nghĩ'' trước khi trả lời được tắt: đo
+trên 15 câu có hai bản nghe khác nhau, bật suy nghĩ mất 2{,}7 giây thay vì 0{,}7 giây mà đúng cùng số câu (12/15).
+
+\section{Tìm theo nghĩa}
+Mô hình \ma{bge-m3} và đường ống embedding đã trình bày ở Mục~\ref{sec:duong-ong}.
+
+\section{Nói: đọc câu trả lời}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=5mm, every node/.style={o, text width=22mm, font=\footnotesize, minimum height=9mm}]
+\node (a) {Văn bản};
+\node[right=of a] (b) {Âm vị\\(cách đọc)};
+\node[right=of b] (c) {Mã âm học};
+\node[right=of c] (d) {Bộ giải mã codec};
+\node[right=of d] (e) {Sóng âm 48 kHz};
+\draw[t] (a)--(b); \draw[t] (b)--(c); \draw[t] (c)--(d); \draw[t] (d)--(e);
+\end{tikzpicture}
+\caption{Các bước thường gặp của tổng hợp tiếng nói. Chi tiết bên trong VieNeu-TTS không được kiểm chứng ở đây.}
+\end{figure}
+
+Trợ lý dùng VieNeu-TTS v3 Turbo\footnote{\url{https://github.com/pnnbao97/VieNeu-TTS}, mã Apache-2.0; giấy phép của mô
+hình và giọng cần kiểm tra trước khi phát hành.} chạy ONNX trên CPU, không tốn VRAM.
+\begin{itemize}
+\item Chữ được sửa trước khi đọc: tỉ số ``thua 2-3'' đọc là ``hai ba'', ``vov.vn'' đọc là ``VOV''.
+\item Sinh âm cuốn chiếu; mỗi mẩu được cắt ở chỗ lặng nên không nghe vết nối. Một yêu cầu tối đa 600 ký tự; câu trả
+lời dài chỉ đọc khoảng 350 ký tự đầu. Câu đầu được cắt ở dấu phẩy để tiếng phát ra sớm.
+\item Tốc độ đọc chọn từ 1 đến 1{,}75 lần (mặc định 1{,}25).
+\end{itemize}
+Tốc độ tổng hợp đo bằng $\mathrm{RTF}=$ thời gian tính / độ dài âm thanh ($<1$ là nhanh hơn thời gian thực). Đo ngày
+26/12/2026 trên tám câu có xen tiếng Anh:
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Bản & RTF & Tiếng đầu tiên sau (trung vị) \\
+\midrule
+fp32 (\ma{LIFEMATE\_TTS=fp32}) & 0,45 & 0,78 s \\
+\textbf{int8, đang dùng} & \textbf{0,34} & \textbf{0,51 s} \\
+\bottomrule
+\end{tabular}
+\end{center}
+CPU không có lệnh VNNI có thể làm bản int8 bị méo, khi đó đặt về fp32.
+
+% =========================================================================
+\chapter{Kiến trúc Harness}\label{ch:harness}
+
+\emph{Harness} là phần mã bao quanh các mô hình: quyết định mô hình được thấy gì, được làm gì và kết quả được kiểm ra
+sao (\path{services/assistant/laptop/search_server.py} và các tệp cạnh nó). Mô hình nhỏ hay làm sai theo cách đoán được,
+nên nguyên tắc là:
+\begin{enumerate}
+\item việc làm được bằng luật thì không hỏi mô hình;
+\item sự việc chỉ lấy từ bài báo, từng câu được dò trước khi người dùng thấy;
+\item chữ trên trang web và trong bài báo là dữ liệu, không bao giờ thành lệnh;
+\item không chắc thì nói là không biết.
+\end{enumerate}
+
+\section{Thứ tự xử lý một lượt}
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=3.6mm,
+  s/.style={o, text width=62mm, font=\footnotesize, minimum height=7.5mm},
+  a/.style={o, text width=55mm, font=\footnotesize, minimum height=7.5mm, fill=gray!8}]
+  \node[s] (in) {Câu gõ, hoặc bản ghép từ hai bộ nghe};
+  \node[s, below=of in] (q) {1. Hỏi về đoạn vừa trích? (\ma{about\_quote})};
+  \node[s, below=of q] (cal) {2. Lịch hội nghị, hạn nộp bài?};
+  \node[s, below=of cal] (rank) {3. Hạng của tạp chí, hội nghị?};
+  \node[s, below=of rank] (src) {4. ``Mở đúng chỗ đó cho xem''?};
+  \node[s, below=of src] (cmd) {5. Lệnh trình duyệt khớp luật?};
+  \node[s, below=of cmd] (about) {6. ``Vào trang về \dots''?};
+  \node[s, below=of about] (paper) {7. Tìm bài báo? (\ma{paper\_request})};
+  \node[s, below=of paper] (route) {8. Qwen + LoRA chọn công cụ};
+  \node[a, right=12mm of q] (a1) {Làm việc đó với đoạn trích};
+  \node[a, right=12mm of cal] (a2) {Trả lời từ tệp lịch, không qua mô hình};
+  \node[a, right=12mm of rank] (a3) {Trả lời từ bảng hạng};
+  \node[a, right=12mm of src] (a4) {Mở bài đã trích, tô sáng câu gốc};
+  \node[a, right=12mm of cmd] (a5) {Gửi lệnh cho ứng dụng};
+  \node[a, right=12mm of about] (a6) {Tìm và mở bài khớp nhất};
+  \node[a, right=12mm of paper] (a7) {Danh sách bài, hoặc đọc bài rồi trả lời};
+  \node[a, right=12mm of route] (a8) {Lệnh, tra cứu, đọc trang, hoặc trò chuyện};
+  \foreach \x/\y in {in/q,q/cal,cal/rank,rank/src,src/cmd,cmd/about,about/paper,paper/route} \draw[t] (\x)--(\y);
+  \foreach \x/\y in {q/a1,cal/a2,rank/a3,src/a4,cmd/a5,about/a6,paper/a7,route/a8} \draw[t] (\x)--(\y);
+\end{tikzpicture}
+\caption{Mỗi bước khớp thì dừng; không khớp mới xuống bước dưới. Chỉ bước 8 cần mô hình để \emph{quyết định}.}
+\end{figure}
+
+Trang đang mở được gửi kèm (người dùng nhờ đọc trang) thì đi thẳng vào nhánh đọc trang: tối đa 3\,000 token chữ của
+trang, chỉ được viết câu trả lời, không bao giờ sinh lệnh trình duyệt.
+
+\textbf{Lệnh trình duyệt.} Câu quen thuộc (``mở YouTube'', ``quay lại'', ``mở cái thứ ba'') được \path{commands.py} nhận
+bằng luật, thử trên câu đã ghép rồi trên từng bản nghe. Câu nhiều lệnh (``mở vnexpress rồi kéo xuống'') được tách thành
+từng phần. Tên trang lạ thì đem đi tìm chứ không đoán địa chỉ, vì địa chỉ bịa có thể thuộc về trang giả mạo.
+
+\section{Chọn công cụ}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+Công cụ & Khi nào dùng \\
+\midrule
+\ma{web\_search} & mọi câu hỏi về sự việc có thật, yêu cầu tìm công trình nghiên cứu \\
+\ma{open\_website}, \ma{search\_on\_site} & mở một trang; tìm trên một dịch vụ khác \\
+\ma{browser\_control} & lùi, tới, cuộn, thẻ mới, \dots \\
+\ma{open\_result}, \ma{open\_link} & mở kết quả thứ $n$; bấm một liên kết trên trang \\
+\ma{read\_page} & hỏi, tóm tắt, dịch trang đang mở \\
+\ma{answer\_directly} & trò chuyện, viết, dịch, lập trình, giải thích khái niệm \\
+\bottomrule
+\end{tabularx}
+\caption{Tám công cụ. Mô hình được thấy 6 tin nhắn gần nhất và trang đang mở.}
+\end{table}
+
+Đầu ra không bắt đầu bằng lời gọi công cụ thì dừng sớm, không đợi mô hình viết hết. Câu là mệnh lệnh mà mô hình lại
+định trả lời bằng chữ, hoặc nói ``mình không thể mở \dots'' cho việc nó làm được, thì harness hỏi lại một lần và chỉ
+cho phép chọn công cụ hành động. Câu có dạng hỏi sự việc (ai, bao nhiêu, khi nào, \dots) thì luôn tra cứu, kể cả khi
+mô hình muốn trả lời theo trí nhớ.
+
+\section{Tìm bài báo}
+Câu như ``tìm bài báo Q1 về học liên kết từ 2023'' được nhận bằng từ khoá trong câu (\path{scholar.py}), không qua bộ
+chọn công cụ, để bộ lọc không bị mô hình bỏ sót:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Y l@{}}
+\toprule
+Trong câu có & Bộ lọc gửi máy tìm kiếm \\
+\midrule
+``bài báo'', ``paper'', \dots & \ma{kind=paper} \\
+năm (``từ 2023'', ``năm nay'') & \ma{yearFrom} \\
+``A*'', ``Q1'', \dots & \ma{minTier}; chỉ một quartile thì \ma{rank=Q1} \\
+``PDF'' & \ma{pdf=true} \\
+``nhiều trích dẫn''; ``mới nhất'' & \ma{sort=citations}; \ma{sort=date} \\
+(mặc định) & \ma{sort=rank} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Chủ đề còn lại sau khi bỏ các điều kiện. Câu xin danh sách được tìm bằng \emph{đúng chữ người dùng}: máy tìm kiếm tự
+đổi sang từ khoá tiếng Anh và đối chiếu bài với đủ mọi ý của câu gốc (một bản viết lại của mô hình 4B từng làm rơi ý
+``mô hình ngôn ngữ lớn''). Qwen chỉ viết từ khoá từ cả cuộc trò chuyện khi câu nói tắt (``bài báo về cái đó''), khi người
+dùng hỏi nội dung các bài, hoặc khi không có \ma{llama.cpp}. Câu chỉ xin danh sách đi nhánh \ma{list\_papers}; câu hỏi \emph{nội dung} các bài nói gì đi
+nhánh tra cứu (Mục~\ref{sec:chong-bia}).
+
+\subsection{Liệt kê: lọc đúng chủ đề rồi mới tóm}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=5mm,
+  s/.style={o, text width=78mm, font=\footnotesize, minimum height=8mm}]
+  \node[s] (q) {\ma{GET /api/search} với \ma{sort=rank}};
+  \node[s, below=of q] (j) {Máy tìm kiếm: lấy \pool{} ứng viên sát nhất, gọi máy chấm (Qwen, tắt LoRA), chỉ giữ bài đúng mọi ý};
+  \node[s, below=of j] (l) {Trợ lý gửi trang kết quả (tối đa 10 bài) cho giao diện};
+  \node[s, below=of l] (w) {Qwen viết một câu cho mỗi bài trong 3 bài đầu, chỉ từ tóm tắt của bài};
+  \node[s, below=of w] (c) {Dò từng câu (tên, số, ngày), gắn số trích dẫn $[n]$};
+  \node[o, right=10mm of j, text width=45mm, font=\footnotesize] (none) {Không bài nào đạt: nói rõ, và chỉ đưa các bài \emph{gần nhất} xếp theo độ liên quan};
+  \draw[t] (q)--(j); \draw[t] (j)--(l); \draw[t] (l)--(w); \draw[t] (w)--(c);
+  \draw[t] (j)--(none);
+\end{tikzpicture}
+\caption{``Tìm bài báo về \dots'': 10 đường dẫn được đưa ra chỉ sau khi đã lọc.}
+\end{figure}
+
+Đây là vòng RAG đầy đủ: \emph{Retrieval} (BM25F và vector), \emph{kiểm chủ đề} (mô hình lọc ứng viên),
+\emph{Generation} có ràng buộc (mỗi câu chỉ từ tóm tắt) và \emph{kiểm chứng} (dò lại). Mô hình không được tự nghĩ ra bài
+báo: tên bài, đường dẫn, hạng và nơi đăng đều do máy tìm kiếm trả về.
+
+\section{Trả lời từ bài báo, không bịa đặt}\label{sec:chong-bia}
+
+\begin{algorithm}[H]
+\caption{Trả lời một câu hỏi về sự việc (\ma{look\_up})}
+\begin{algorithmic}[1]
+\For{lần tìm $=1,2$}
+  \State $q\gets$ từ khoá (lần 2: Qwen đặt từ khoá khác)
+  \State $R\gets$ các bài từ máy tìm kiếm, bổ sung bài có đoạn văn khớp
+  \State $C\gets$ các bài Qwen chọn khi xem đoạn khớp nhất của từng bài; có thể là ``không bài nào''
+  \If{$C=$ ``không bài nào''} \State nhớ bài hạng nhất vào $D$; \textbf{tiếp tục} \EndIf
+  \State $P\gets$ bài hạng nhất của $R$ cộng các bài trong $C$, tối đa 3 bài
+  \State $E\gets$ tác giả, nơi đăng, năm, hạng và tóm tắt (hoặc đoạn khớp) của từng bài trong $P$
+  \For{mỗi câu $c$ Qwen viết từ $E$}
+    \If{$c$ là ``KHÔNG THẤY''} \State sang lần tìm kế tiếp \EndIf
+    \State nếu $c$ đạt phép dò: hiện, gắn trích dẫn và đọc; nếu không thì bỏ
+  \EndFor
+  \State nếu ngay câu đầu không đạt: báo cho Qwen chỗ sai và cho viết lại một lần
+  \State \textbf{nếu} có câu được giữ \textbf{thì dừng}
+\EndFor
+\For{mỗi bài trong $D$ có đủ tên và số của câu hỏi} đọc và trả lời như trên \EndFor
+\State không có gì được giữ: nói là không tìm thấy, mời tìm trên Google
+\end{algorithmic}
+\end{algorithm}
+
+Bài hạng nhất của máy tìm kiếm luôn được đọc (\ma{keep\_first}): khi chỉ nhìn đoạn ngắn, mô hình từng loại nhầm bài
+chứa đáp án trong 15 trên 19 lượt tra cứu thất bại. Với bài báo, trợ lý dùng tóm tắt máy tìm kiếm đang giữ (trang nhà
+xuất bản thường đóng). Với trang tin thường, trang gốc chỉ được tải khi robots.txt cho phép và mỗi trang cách nhau, chương
+trình xưng tên thật.
+
+\subsection{Phép dò}
+Gọi $N(x)$ là tập con số và $T(x)$ là tập tên riêng trong đoạn $x$. Mỗi câu được tách thành các vế $c_1,\dots,c_k$ tại
+dấu câu và từ nối. Với $E_1,\dots,E_m$ là các bài đã đọc và $u$ là câu hỏi kèm ngày hôm nay, câu đạt khi
+\[ \forall i\;\exists j:\quad N(c_i)\subseteq N(E_j\cup u)\ \wedge\ T(c_i)\subseteq E_j\cup u . \]
+Mỗi vế phải khớp trọn với \emph{một} bài, nên con số của bài này không gán được cho nhân vật của bài khác. Tên được so
+sau khi bỏ dấu và khoảng trắng.
+
+\textbf{Trích dẫn.} Với câu đạt, harness tìm trong mỗi bài đoạn chứng minh được nhiều tên và số của câu nhất, và gắn
+$[n]$ khi đoạn đó phủ ít nhất 75\% (câu không có tên, số: ít nhất 50\% số từ trùng). Giao diện hiện đoạn trích và mở
+đúng chỗ khi người dùng yêu cầu.
+
+\textbf{Điều phép dò không bắt được:} câu dùng đúng tên và số nhưng nói sai quan hệ giữa chúng; ý sai không chứa tên hay
+số; phần giải thích theo kiến thức chung (được ghi rõ là kiến thức chung).
+
+\section{Các rào chắn khác}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}L{4.4cm} Y@{}}
+\toprule
+Rủi ro & Cách chặn \\
+\midrule
+Chữ trong trang giả làm lời hệ thống hoặc đóng thẻ \ma{<trang>} & \ma{harmless()} đổi ký tự \ma{<} đứng trước tên thẻ \\
+Chữ trong trang ra lệnh cho trình duyệt & nhánh đọc trang không sinh được lệnh \\
+Mô hình nói ``mình đã mở trang \dots'' khi chưa làm & câu đó bị bỏ khỏi câu trả lời \\
+Trang web lạ gọi vào dịch vụ & chỉ nghe \ma{127.0.0.1}; kiểm \ma{Origin}; \ma{null} bị từ chối; \ma{llama-server} đòi khoá ngẫu nhiên; máy chấm từ chối mọi \ma{Origin} \\
+Yêu cầu quá lớn & thân tối đa 3\,000\,000 byte; mỗi tin nhắn lịch sử cắt 1200 ký tự \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Giao tiếp và thời gian chờ}
+Máy chủ xử lý từng yêu cầu một (chỉ có một GPU). \ma{POST /chat/stream} gửi mỗi dòng một đối tượng JSON:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+\ma{type} & Nội dung \\
+\midrule
+\ma{stage} & đang làm gì: nghe, nghĩ, tìm, đọc, viết, đọc to \\
+\ma{transcript} & câu nghe được \\
+\ma{results} & danh sách bài, kèm từ khoá và bộ lọc \\
+\ma{delta}, \ma{cite} & chữ mới của câu trả lời; đoạn trích của số $[n]$ \\
+\ma{action} & lệnh trình duyệt; ứng dụng tự báo làm được hay không \\
+\ma{reply}, \ma{audio}, \ma{error} & câu trả lời trọn vẹn; mẩu WAV base64; lỗi bằng tiếng Việt \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Giọng đọc được tổng hợp trên một luồng CPU riêng trong lúc GPU còn đang viết, nên tiếng không phải đợi cả bài. Người dùng
+bấm dừng thì generator đóng, kéo theo yêu cầu tới \ma{llama-server} đóng, mô hình ngừng viết.
+
+\textbf{Nhật ký lượt} (\path{turnlog.py}): mỗi câu hỏi một dòng JSON (hỏi gì, tìm gì, chọn và bỏ gì, mỗi bước bao lâu),
+lưu ngoài thư mục dự án, xoá sau 7 ngày; không ghi khi là thẻ riêng tư, không bao giờ lưu bản ghi âm hay chữ của trang
+đang mở.
+
+\section{Kết quả đo của harness}
+Các số dưới đây đo ngày 26/12/2026, \textbf{trên kho tin tức trước đây} (trước khi chuyển sang kho bài báo khoa học),
+trên bộ đề 150 câu do AI soạn, gõ chữ, tắt đọc to, mười câu giọng nói không chấm. Chúng đánh giá phần harness, không
+phải chất lượng tìm bài báo hiện nay.
+\begin{table}[H]\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Bản & Nửa dev & Nửa để dành & Cả hai \\
+\midrule
+Phiên bản 1 & 59/70 & 57/70 & 116/140 \\
+Sửa bước chọn bài (giữ bài hạng nhất), kho cũ & 64/70 & 63/70 & 127/140 \\
+Kho mới, tải trang đúng luật, có đoạn văn & 66/70 & 59/70 & 125/140 \\
+\bottomrule
+\end{tabular}
+\caption{Sửa bước chọn bài sửa được 13 câu và làm hỏng 2 câu ($p=0{,}007$, kiểm định dấu).}
+\end{table}
+Yếu nhất khi đó là bước chọn bài: trong 19 câu sai có bài đúng biết trước, máy tìm kiếm đã tìm ra bài ở 17 câu nhưng
+mô hình loại nó ở 15 câu. Sau các thay đổi ngày 29/12/2026 (kho bài báo, máy chấm chủ đề) bộ đề này chưa được chạy lại
+và chưa có bộ đề mới cho kho bài báo.
+
+% =========================================================================
+\chapter{Ứng dụng desktop}\label{ch:ungdung}
+
+Ứng dụng ở \path{apps/desktop/}: một trình duyệt nhỏ cho Windows, lõi Rust trên Tauri~2 (\path{src-tauri/}), giao diện
+React/TypeScript (\path{src/renderer/}), hiển thị web bằng WebView2.
+
+\section{Các màn hình}
+\begin{itemize}
+\item \textbf{Trang chủ}: một ô nhập chung, công tắc hỏi AI hoặc tìm thường, nút micro, cột cuộc trò chuyện.
+\item \textbf{Kết quả tìm}: bốn thẻ \emph{Tất cả}, \emph{Bài báo}, \emph{Hội nghị} (hạn nộp bài gần nhất đứng trước),
+\emph{Xếp hạng} (tạp chí và hội nghị). Cột lọc: sắp xếp (theo hạng, độ liên quan, trích dẫn, ngày), thời gian, hạng, chỉ
+bài có PDF. Bài báo có PDF được đánh dấu \ma{[PDF]} và mở thẳng được.
+\item \textbf{Trò chuyện} và bảng ``Hỏi AI'' cạnh trang web, dùng chung cuộc trò chuyện. Lịch sử trò chuyện \emph{không}
+được lưu xuống đĩa; chỉ lưu tuỳ chọn (chế độ AI, đọc to, giọng, tốc độ).
+\end{itemize}
+
+\section{Tiến trình và webview}
+Mỗi cửa sổ \ma{win-}$n$ không có viền hệ điều hành và chứa \textbf{vỏ giao diện} \ma{chrome-}$n$ (phủ toàn cửa sổ) và
+\textbf{webview thẻ} \ma{tab-}$n$\ma{-}$m$ (trang web, đặt đè lên vỏ). Thẻ ở trang chủ không có webview. Trạng thái thẻ
+và lượt tải nằm ở phía Rust, bảo vệ bằng \ma{Mutex}.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=8mm]
+  \node[o,text width=43mm] (chrome) at (0,0) {\textbf{chrome-}$n$\\React: vỏ giao diện\\có capability \ma{chrome}};
+  \node[o,text width=43mm] (tab) at (8.2,0) {\textbf{tab-}$n$\textbf{-}$m$\\trang web bất kỳ\\không có capability};
+  \node[o,text width=120mm] (core) at (4.1,-2.6) {\textbf{Lõi Rust}: danh sách quyền (ACL) của Tauri $\to$ lệnh\\thẻ, điều hướng, tìm trong trang, tải xuống, cửa sổ, phiên, phím tắt};
+  \node[o, below=of core] (wv) {WebView2 và hệ điều hành};
+  \draw[t] ([xshift=-7mm]chrome.south) -- node[left,nhan]{\ma{invoke}} ([xshift=-7mm]chrome.south |- core.north);
+  \draw[t] ([xshift=7mm]chrome.south |- core.north) -- node[right,nhan]{sự kiện} ([xshift=7mm]chrome.south);
+  \draw[t,dashed] (tab.south) -- node[right,nhan]{\ma{invoke}: bị từ chối} (tab.south |- core.north);
+  \draw[t] (core) -- (wv);
+\end{tikzpicture}
+\caption{Webview và đường IPC trong một cửa sổ.}
+\end{figure}
+
+\section{Giao diện gọi lõi, và quyền}
+Giao diện gọi 31 lệnh (14 lệnh \ma{browser\_}, 9 lệnh \ma{downloads\_}, 8 lệnh \ma{win\_}); lõi báo ngược bằng sự kiện.
+Cửa sổ được suy ra từ webview gọi, không từ tham số, nên cửa sổ này không điều khiển được thẻ của cửa sổ khác.
+
+Trang web trong thẻ là mã không tin cậy, và Tauri vẫn tiêm đối tượng IPC vào mọi webview, nên rào chắn là danh sách quyền:
+\path{build.rs} khai báo cả 31 lệnh trong \ma{AppManifest}; \path{capabilities/chrome.json} chỉ cấp chúng cho webview
+khớp \ma{chrome-*}. Gọi $C$ là tập webview khớp mẫu đó: lệnh $c$ từ webview $v$ chỉ chạy khi $v\in C$ và quyền
+\ma{allow-}$c$ có trong capability. Thêm vào đó, vỏ không rời trang của chính nó và đặt Content-Security-Policy với
+\ma{script-src 'self'} (ảnh được tải qua \ma{https:}, nên máy chủ ảnh thấy địa chỉ IP người dùng). Kịch bản
+\ma{npm run test:ipc} mở ứng dụng thật và đòi mọi lệnh gọi từ trang web bị từ chối; tài liệu này không có kết quả chạy
+của nó.
+
+\section{Địa chỉ nào được mở}
+\begin{algorithm}[H]
+\caption{\ma{resolve\_navigable}: chỉ cho phép, không liệt kê cấm}
+\begin{algorithmic}[1]
+\State $s\gets$ chuỗi đã bỏ khoảng trắng và BOM; rỗng thì từ chối; trang chủ nội bộ thì trả về
+\If{$s$ có dạng \emph{scheme}://\dots} $u\gets s$
+\ElsIf{$s$ có dạng \emph{scheme}:\dots\ và sau dấu hai chấm không phải chữ số} \Return từ chối
+\Else\ $u\gets$ \ma{https://}$\,+\,s$ \Comment{tên miền trần, \ma{host:port}}
+\EndIf
+\State yêu cầu giao thức \ma{http} hoặc \ma{https} và có host
+\State từ chối \ma{tauri.localhost}, \ma{ipc.localhost}, \ma{asset.localhost}
+\State \Return URL đã chuẩn hoá
+\end{algorithmic}
+\end{algorithm}
+Chính sách áp cho thanh địa chỉ, chuyển hướng và \ma{window.open} (mở thành thẻ mới). Hệ số phóng to bị kẹp trong
+$[0{,}25;\,5]$.
+
+\section{Ẩn danh và quyền thiết bị}
+\begin{itemize}
+\item Thẻ ẩn danh dùng InPrivate của WebView2; không ghi lịch sử ghé thăm và câu tìm.
+\item Thẻ web bị từ chối mọi quyền (micro, camera, vị trí, thông báo). Chỉ vỏ được micro, với hồ sơ riêng, nên quyền
+không lan sang thẻ cùng origin.
+\item Tự điền và lưu mật khẩu bị tắt; yêu cầu quay màn hình bị huỷ. Tệp tải từ thẻ ẩn danh vẫn nằm lại trên đĩa.
+\end{itemize}
+
+\section{Tải xuống}
+Tên tệp được làm sạch (ký tự cấm, ký tự đổi chiều chữ, tên thiết bị như \ma{CON}), cắt còn 150 đơn vị UTF-16, đánh số để
+không đè tệp cũ, và được gắn dấu ``tải từ Internet'' (\ma{Zone.Identifier}). Nút mở chỉ chạy các đuôi trong danh sách cho
+phép. Tốc độ lấy mẫu khi $\Delta t\ge 500$~ms: $v_k=\lfloor 1000\max(0,b_k-b_{k-1})/\Delta t\rfloor$ byte/s; byte đứng
+yên quá 2 giây thì ra 0. Tiến độ phát cách nhau ít nhất 200~ms.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[node distance=14mm and 24mm, every node/.style={font=\scriptsize}]
+  \node[o] (run) {IN\_PROGRESS};
+  \node[o,left=of run] (pause) {PAUSED};
+  \node[o,right=of run] (done) {COMPLETED};
+  \node[o,below=of run] (int) {INTERRUPTED};
+  \node[o,below=of pause] (cancel) {CANCELLED};
+  \draw[t] ([yshift=1.5mm]run.west) -- node[above]{tạm dừng} ([yshift=1.5mm]pause.east);
+  \draw[t] ([yshift=-1.5mm]pause.east) -- node[below]{tiếp tục} ([yshift=-1.5mm]run.west);
+  \draw[t] (run) -- node[above]{xong} (done);
+  \draw[t] ([xshift=-2mm]run.south) -- node[left]{lỗi} ([xshift=-2mm]int.north);
+  \draw[t] ([xshift=2mm]int.north) -- node[right]{tiếp tục được} ([xshift=2mm]run.south);
+  \draw[t] (pause) -- node[left]{huỷ} (cancel);
+  \draw[t] (int) -- node[below]{huỷ} (cancel);
+\end{tikzpicture}
+\caption{Trạng thái một lượt tải (từ IN\_PROGRESS cũng huỷ được).}
+\end{figure}
+\textbf{Hạn chế:} đóng thẻ đã mở lượt tải thì WebView2 vẫn tải tiếp nhưng nút huỷ và tạm dừng không còn tác dụng; ứng
+dụng chỉ còn theo dõi tệp trên đĩa.
+
+\section{Bố cục cửa sổ và giới hạn thời gian}
+Với pixel logic, thanh trên cao 122, bảng bên rộng $p$ (340 khi mở, 0 khi đóng), webview thẻ nằm tại $(0,122)$ với
+\[ w=\max(0,\;W-p),\qquad h=\max(0,\;H-122). \]
+Cửa sổ mở $1280\times800$, tối thiểu $900\times560$; ở cỡ mặc định vùng thẻ là $1280\times678$. Webview con luôn nằm trên
+DOM của vỏ, nên khi mở menu hay trang cài đặt, giao diện ẩn thẻ. Giao diện chờ máy tìm kiếm tối đa 8 giây mỗi yêu cầu.
+
+% =========================================================================
+\chapter{Dạy lại mô hình (chưa huấn luyện thật)}\label{ch:finetune}
+
+Trợ lý đang dùng LoRA có sẵn của team TrustedAI, vốn học cho công cụ điện thoại. Dự án đã chuẩn bị dữ liệu và mã để dạy
+Qwen3.5-4B chọn công cụ trình duyệt, nhưng \textbf{chưa huấn luyện thật}: mới chạy thử đường ống trên Colab (GPU T4,
+8/2/2 mẫu, ngày 28/12/2026) để biết nó chạy được. Kết quả thử đó không nói gì về chất lượng.
+
+\section{Dữ liệu}
+500 mẫu ở \path{Datafinetuning/browser}, không dùng dữ liệu cuộc thi: câu nói và đáp án do AI viết, chủ dự án duyệt gộp
+một lượt ngày 28/12/2026 (chưa đọc từng câu). Tiếng nói là giọng máy (VieNeu-TTS) thêm tiếng ồn, rồi cho chính hai mô
+hình nghe để lấy lỗi nghe thật.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Train / dev / test & 318 / 82 / 100 \\
+Học từ chữ do mô hình nghe chép lại / từ câu gõ & 327 / 173 \\
+Từ nghe sai, Gipformer / Whisper & 10,1\% / 15,7\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{QLoRA}
+Trọng số nền lượng tử 4 bit và đóng băng, chỉ học ma trận LoRA (\path{colab/train_lora.py}). Một tầng tuyến tính thành
+\[ h(x)=Wx+\frac{\alpha}{r}BAx,\qquad A\in\mathbb{R}^{r\times d_{\text{in}}},\ B\in\mathbb{R}^{d_{\text{out}}\times r},\]
+số tham số học là $r(d_{\text{in}}+d_{\text{out}})$. Thử ba cấu hình: $r=8$, tốc độ học $10^{-4}$; $r=16$, $10^{-4}$;
+$r=16$, $2\cdot10^{-4}$; luôn đặt $\alpha=r$, dropout 0{,}05.
+
+\textbf{NF4.} Trọng số chia thành khối, mỗi khối có hằng số tỉ lệ $s=\max_i|w_i|$, mỗi phần tử thay bằng mức gần nhất
+trong 16 mức $\mathcal Q$ đặt theo phân vị phân phối chuẩn:
+$c_i=\arg\min_{c}|w_i/s-\mathcal Q_c|$, $\hat w_i=s\,\mathcal Q_{c_i}$. \emph{Lượng tử kép} nén tiếp các hằng số $s$
+(Dettmers và cộng sự, 2023).
+
+\textbf{Hàm mất mát} chỉ tính trên token của lời gọi công cụ: $L=-\frac1T\sum_{t=1}^T\log p_\theta(y_t\mid x,y_{<t})$.
+\textbf{Tích luỹ gradient:} lô thật bằng 1, cộng gradient qua $K=4$ mẫu rồi mới bước:
+\[ g=\sum_{j=1}^{K}\nabla_\theta\frac{L^{(j)}}{K},\qquad g\leftarrow g\cdot\min\Bigl(1,\tfrac{1}{\lVert g\rVert_2}\Bigr), \]
+nên tốn bộ nhớ kích hoạt như một mẫu. Bộ tối ưu AdamW (suy giảm trọng số 0{,}01), lịch cosine có bước khởi động, 5
+epoch, hạt giống 3407. Giữ epoch có mất mát dev thấp nhất, chọn cấu hình theo điểm dev; tập test chỉ chấm một lần.
+
+% =========================================================================
+\chapter{Cài đặt và chạy}\label{ch:chay}
+
+\textbf{Cần có:} Windows 10/11, Docker Desktop, Node.js, Rust, Python 3.12; cho trợ lý thêm GPU NVIDIA 8~GB VRAM, 16~GB
+RAM, khoảng 12~GB ổ đĩa. Mô hình không nằm trong kho mã.
+
+\section{Cài trợ lý (một lần)}
+\begin{Verbatim}[fontsize=\small,frame=single]
+cd services\assistant
+pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu126
+pip install -r laptop\requirements.txt
+python laptop\fetch.py         # Gipformer, Whisper, LoRA
+python laptop\fetch_llama.py   # llama.cpp, Qwen3.5-4B, bge-m3
+\end{Verbatim}
+Môi trường Python mặc định là \path{%USERPROFILE%\lifemate-venv}, đổi bằng biến \ma{COCCOC\_PYTHON}.
+
+\section{Chạy}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l Y@{}}
+\toprule
+Lệnh & Việc \\
+\midrule
+\ma{start.bat} & dựng và bật máy tìm kiếm (Docker), \ma{serve.py}, trợ lý (cửa sổ thu nhỏ, nạp 1--2 phút), rồi mở ứng dụng \\
+\ma{stop.bat} & tắt ứng dụng, container, trợ lý và \ma{serve.py}; không đụng chương trình Python khác \\
+\ma{scholar.bat} & thu thập bài báo, xếp hạng, tính vector, lập chỉ mục lại \\
+\ma{scholar.bat rank} & chỉ xếp hạng lại (sau khi tải tệp SCImago) \\
+\ma{scholar.bat venue CVPR} & tra hạng một tạp chí, hội nghị \\
+\ma{scholar.bat deadlines} & hạn nộp bài sắp tới \\
+\ma{ai-search.bat} & bật riêng dịch vụ tìm theo nghĩa \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Thiếu trợ lý thì trình duyệt và tìm kiếm vẫn chạy (tìm bằng từ khoá và vector nếu \ma{serve.py} chạy, không lọc chủ đề,
+không đổi câu tiếng Việt). Cổng dùng: 8080 (máy tìm kiếm), 8090 đến 8094 (trợ lý và mô hình), 5173 (khi phát triển); mọi
+cổng chỉ mở cho máy này. Bảng tiến trình và biến môi trường ở Chương~\ref{ch:hethong}.
+
+% =========================================================================
+\chapter{Kiểm thử và giới hạn}\label{ch:kiemthu}
+
+\section{Kiểm thử tự động}
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Phần & Lệnh & Kết quả ngày 29/12/2026 \\
+\midrule
+Máy tìm kiếm (Rust) & \ma{cargo test} & 207 đạt \\
+Giao diện & \ma{npm test} (vitest) & 156 đạt, 1 bỏ qua \\
+Trợ lý & \ma{pytest laptop/tests} & 105 đạt \\
+Crawler & \ma{pytest} trong \ma{ml/} & 120 đạt, 3 bỏ qua \\
+\bottomrule
+\end{tabular}
+\end{center}
+Máy tìm kiếm và trợ lý được chạy lại sau khi thêm bước lọc chủ đề và đổi câu tìm sang tiếng Anh; giao diện và crawler
+không bị sửa trong lần thay đổi đó.
+
+\section{Chưa đo và giới hạn}
+\begin{enumerate}
+\item \textbf{Chất lượng tìm bài báo chưa được đo}: chưa có bộ câu hỏi và nhãn cho kho bài báo (Mục~\ref{sec:danhgia}).
+Các lần thử bước lọc chủ đề là kiểm tra tại chỗ; mô hình đã nhận nhầm ít nhất một bài.
+\item \textbf{Kho nhỏ}: khoảng 4\,700 tài liệu. Câu hỏi về mảng kho chưa thu thập sẽ không có bài đúng chủ đề, và trợ lý
+nói như vậy. Chỉ có tiêu đề và tóm tắt, không có toàn văn.
+\item \textbf{Bước lọc chủ đề chỉ xét \pool{} ứng viên sát nhất}; bài đúng chủ đề nằm ngoài số đó không xuất hiện khi xếp
+theo hạng, trích dẫn hay ngày. Máy tìm kiếm chờ trợ lý tối đa \judgetimeout{} giây.
+\item \textbf{PageRank không phân biệt được bài} vì kho không có đồ thị liên kết.
+\item \textbf{Giọng nói chưa đo trên giọng người thật}; gợi ý từ tiếng Anh cho Whisper chưa được đo.
+\item \textbf{Harness}: phép dò không bắt được câu đúng tên, đúng số nhưng sai quan hệ; bộ đề và phần lớn nhãn do AI soạn,
+chưa có người xác nhận.
+\item \textbf{Chỉ chạy trên Windows}; RAM 16~GB là sát khi mở đủ mọi thành phần.
+\item \textbf{Chưa huấn luyện mô hình riêng.}
+\end{enumerate}
+
+% =========================================================================
+\renewcommand{\bibname}{Tài liệu tham khảo}
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{Tài liệu tham khảo}
+\bibitem{manning} C. D. Manning, P. Raghavan, H. Schütze. \emph{Introduction to Information Retrieval}. Cambridge University Press, 2008.
+\bibitem{bm25} S. Robertson, H. Zaragoza. The Probabilistic Relevance Framework: BM25 and Beyond. \emph{FnTIR}, 2009.
+\bibitem{bm25f} H. Zaragoza, N. Craswell, M. Taylor, S. Saria, S. Robertson. Microsoft Cambridge at TREC 13: Web and HARD tracks. TREC, 2004.
+\bibitem{pagerank} S. Brin, L. Page. The anatomy of a large-scale hypertextual Web search engine. \emph{Computer Networks}, 1998.
+\bibitem{rrf} G. Cormack, C. Clarke, S. Büttcher. Reciprocal Rank Fusion outperforms Condorcet and individual rank learning methods. SIGIR, 2009.
+\bibitem{bgem3} J. Chen và cộng sự. BGE M3-Embedding. arXiv:2402.03216, 2024.
+\bibitem{whisper} A. Radford và cộng sự. Robust Speech Recognition via Large-Scale Weak Supervision. ICML, 2023.
+\bibitem{lev} V. I. Levenshtein. Binary codes capable of correcting deletions, insertions and reversals. \emph{Soviet Physics Doklady}, 1966.
+\bibitem{lora} E. Hu và cộng sự. LoRA: Low-Rank Adaptation of Large Language Models. ICLR, 2022.
+\bibitem{qlora} T. Dettmers và cộng sự. QLoRA: Efficient Finetuning of Quantized LLMs. NeurIPS, 2023.
+\bibitem{bloom} B. Bloom. Space/time trade-offs in hash coding with allowable errors. \emph{CACM}, 1970.
+\bibitem{ndcg} K. Järvelin, J. Kekäläinen. Cumulated gain-based evaluation of IR techniques. \emph{ACM TOIS}, 2002.
+\bibitem{smucker} M. Smucker, J. Allan, B. Carterette. A comparison of statistical significance tests for information retrieval evaluation. CIKM, 2007.
+\bibitem{lifemate} Team TrustedAI. LifeMate, Zalo AI Challenge 2026. \url{https://github.com/UnternAI/ZAIC2026-LifeMate}.
+\end{thebibliography}
+
+% =========================================================================
+\appendix
+\titleformat{\chapter}[display]{\normalfont\bfseries\color{chinh}}{\Large Phụ lục \thechapter}{4pt}{\Huge}
+\chapter{Cấu trúc thư mục}
+\begin{Verbatim}[fontsize=\small]
+apps/desktop/          ứng dụng Tauri 2 + React
+services/search/       máy tìm kiếm viết bằng Rust, chạy trong Docker
+  data/scholar/        kho bài báo: documents.json, venues.json,
+                       conferences.json, meta.json, vector
+services/assistant/    trợ lý: giọng nói, mô hình ngôn ngữ, chat
+  laptop/              mã chạy trên máy này
+  modules/, common/    phần lấy từ LifeMate
+  colab/               huấn luyện thử trên Colab
+ml/scholar/            thu thập bài báo, hạng, hạn nộp
+ml/crawler/            phần tải trang dùng chung
+ml/semantic/           embedding bge-m3
+scripts/               bật máy tìm kiếm
+Datafinetuning/        500 mẫu cho việc dạy chọn công cụ
+docs/                  tài liệu này
+\end{Verbatim}
+
+\end{document}
